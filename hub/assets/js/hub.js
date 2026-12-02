@@ -958,6 +958,7 @@
         '<button type="button" class="btn btn-primary" data-cart-pdf>Print PDF</button>' +
         '<button type="button" class="btn btn-ghost" data-cart-csv>Download CSV</button>' +
         '<button type="button" class="btn btn-ghost" data-cart-import>Import CSV</button>' +
+        '<button type="button" class="btn btn-ghost" data-cart-clear>Remove all</button>' +
       '</div>' +
       '<input type="file" accept=".csv,text/csv" data-cart-import-file hidden>' +
       '<p class="fine saved-cart-export-note">Print opens the browser dialog. Choose Save as PDF there. Import CSV reads a file this cart exported.</p>' +
@@ -990,6 +991,7 @@
   var pdfBtn = root.querySelector("[data-cart-pdf]");
   var csvBtn = root.querySelector("[data-cart-csv]");
   var importBtn = root.querySelector("[data-cart-import]");
+  var clearBtn = root.querySelector("[data-cart-clear]");
   var importInput = root.querySelector("[data-cart-import-file]");
   var selectAdd = selectMenu.querySelector("[data-cart-add-selection]");
   var selectNote = selectMenu.querySelector("[data-cart-selection-note]");
@@ -1021,6 +1023,7 @@
     toggle.setAttribute("aria-label", action + " saved clauses cart, " + items.length + " " + noun);
     pdfBtn.disabled = items.length === 0;
     csvBtn.disabled = items.length === 0;
+    clearBtn.disabled = items.length === 0;
     empty.hidden = items.length !== 0;
   }
 
@@ -1221,6 +1224,22 @@
     render();
     changed();
     announce("Removed “" + title + "”.");
+    return true;
+  }
+
+  function clearAll() {
+    if (!items.length) return false;
+    var n = items.length;
+    var noun = n === 1 ? "saved clause" : "saved clauses";
+    if (!window.confirm("Remove all " + n + " " + noun + " stored in this browser?")) {
+      return false;
+    }
+    items = [];
+    persist();
+    render();
+    changed();
+    announce("Removed all saved clauses.");
+    closeBtn.focus();
     return true;
   }
 
@@ -2072,6 +2091,7 @@
   closeBtn.addEventListener("click", closePanel);
   pdfBtn.addEventListener("click", printPdf);
   csvBtn.addEventListener("click", downloadCsv);
+  clearBtn.addEventListener("click", clearAll);
   document.addEventListener("keydown", function (event) {
     if (event.key === "Escape" && !panel.hidden && selectMenu.hidden) closePanel();
   });
