@@ -1974,6 +1974,14 @@ body:has(.return-float) .saved-cart { bottom: 7.25rem; }
   padding-left: 0.55rem;
   border-left: 3px solid #fde68a;
 }
+.saved-cart-snippet mark,
+.saved-cart-snippet .find-hit {
+  background: #fde68a;
+  color: inherit;
+  padding: 0 0.08em;
+  border-radius: 0.15rem;
+  font-weight: 700;
+}
 .saved-cart-clause { margin: 0.35rem 0 0; font-size: 0.82rem; }
 .saved-cart-clause-label { font-weight: 700; color: var(--navy-2); }
 .saved-cart-item-actions {

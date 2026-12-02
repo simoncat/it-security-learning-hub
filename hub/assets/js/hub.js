@@ -1364,10 +1364,11 @@
       highlightText(link, titleText, [item.find, item.query]);
       body.appendChild(kicker);
       body.appendChild(link);
-      var secondary = item.snippet || item.find || "";
+      var secondary = displaySnippet(item);
       if (secondary) {
         var snippet = document.createElement("p");
         snippet.className = "saved-cart-snippet is-quote";
+        // Keep the saved highlight visually marked inside the sentence/context.
         highlightText(snippet, secondary, [item.find, item.query]);
         body.appendChild(snippet);
       }
@@ -2009,6 +2010,44 @@
     return occ ? "1" : "";
   }
 
+  function sentenceBounds(hay, at, end) {
+    var start = 0;
+    var i;
+    for (i = at - 1; i >= 0; i -= 1) {
+      var ch = hay.charAt(i);
+      if (
+        (ch === "." || ch === "!" || ch === "?" || ch === "\u3002") &&
+        (i + 1 >= hay.length || /\s/.test(hay.charAt(i + 1)))
+      ) {
+        start = i + 1;
+        while (start < at && /\s/.test(hay.charAt(start))) start += 1;
+        break;
+      }
+      if (ch === "\n") {
+        start = i + 1;
+        while (start < at && /\s/.test(hay.charAt(start))) start += 1;
+        break;
+      }
+    }
+    var sentEnd = hay.length;
+    for (i = Math.max(end - 1, 0); i < hay.length; i += 1) {
+      var c = hay.charAt(i);
+      if (
+        (c === "." || c === "!" || c === "?" || c === "\u3002") &&
+        (i + 1 >= hay.length || /\s/.test(hay.charAt(i + 1)))
+      ) {
+        sentEnd = i + 1;
+        break;
+      }
+      if (c === "\n") {
+        sentEnd = i;
+        break;
+      }
+    }
+    if (sentEnd < end) sentEnd = end;
+    return { start: start, end: sentEnd };
+  }
+
   function contextSnippet(source, highlight, beforeCount, afterCount) {
     var hay = plainText(source);
     var needle = plainText(highlight);
@@ -2017,18 +2056,29 @@
     var at = hay.toLowerCase().indexOf(needle.toLowerCase());
     if (at < 0) return needle;
     var end = at + needle.length;
-    var beforeWords = hay.slice(0, at).trim().split(/\s+/).filter(Boolean);
-    var afterWords = hay.slice(end).trim().split(/\s+/).filter(Boolean);
-    var head = beforeWords.slice(Math.max(0, beforeWords.length - beforeCount)).join(" ");
-    var tail = afterWords.slice(0, afterCount).join(" ");
-    var mid = hay.slice(at, end);
+    // Full sentence that contains the highlight, plus a little surrounding text.
+    var bounds = sentenceBounds(hay, at, end);
+    var sentence = hay.slice(bounds.start, bounds.end).replace(/\s+/g, " ").trim();
+    var beforeWords = hay.slice(0, bounds.start).trim().split(/\s+/).filter(Boolean);
+    var afterWords = hay.slice(bounds.end).trim().split(/\s+/).filter(Boolean);
+    var headCount = beforeCount == null ? 8 : beforeCount;
+    var tailCount = afterCount == null ? 8 : afterCount;
+    var head = beforeWords.slice(Math.max(0, beforeWords.length - headCount)).join(" ");
+    var tail = afterWords.slice(0, tailCount).join(" ");
     var out = "";
-    if (beforeWords.length > beforeCount) out += "\u2026";
+    if (beforeWords.length > headCount) out += "\u2026";
     if (head) out += head + " ";
-    out += mid;
+    out += sentence;
     if (tail) out += " " + tail;
-    if (afterWords.length > afterCount) out += "\u2026";
-    return out;
+    if (afterWords.length > tailCount) out += "\u2026";
+    return out.replace(/\s+/g, " ").trim();
+  }
+
+  function displaySnippet(item) {
+    if (item && item.clauseText && item.find) {
+      return contextSnippet(item.clauseText, item.find, 8, 8);
+    }
+    return String((item && (item.snippet || item.find)) || "");
   }
 
   function selectedPassage() {
@@ -2056,7 +2106,7 @@
       find: text,
       n: n,
       title: title,
-      snippet: contextSnippet(passage.text, text, 5, 5),
+      snippet: contextSnippet(passage.text, text, 8, 8),
       clause: passage.number,
       clauseText: passage.text,
       anchor: anchor,
