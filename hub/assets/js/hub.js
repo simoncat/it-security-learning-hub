@@ -953,12 +953,19 @@
       '<p class="fine">Saved passages stay in this browser. On a source page, select words with the cursor and choose Highlight and add to cart. Drag a handle, or use Up and Down, to reorder.</p>' +
       '<p class="visually-hidden" data-cart-status aria-live="polite"></p>' +
       '<p class="saved-cart-empty" data-cart-empty>Nothing saved yet. Save a search result, or highlight source text and right-click.</p>' +
+      '<div class="saved-cart-clear-row">' +
+        '<button type="button" class="saved-cart-clear" data-cart-clear>' +
+          '<svg class="saved-cart-clear-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+            '<path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4.5 7.2h15M9.2 7.2V5.6A1.4 1.4 0 0 1 10.6 4.2h2.8a1.4 1.4 0 0 1 1.4 1.4v1.6M8.4 10.2v7.2M12 10.2v7.2M15.6 10.2v7.2M6.6 7.2l.7 12.1a1.5 1.5 0 0 0 1.5 1.4h6.4a1.5 1.5 0 0 0 1.5-1.4l.7-12.1"/>' +
+          '</svg>' +
+          '<span>Remove all</span>' +
+        '</button>' +
+      '</div>' +
       '<ol class="saved-cart-list" data-cart-list></ol>' +
       '<div class="saved-cart-actions">' +
         '<button type="button" class="btn btn-primary" data-cart-pdf>Print PDF</button>' +
         '<button type="button" class="btn btn-ghost" data-cart-csv>Download CSV</button>' +
         '<button type="button" class="btn btn-ghost" data-cart-import>Import CSV</button>' +
-        '<button type="button" class="btn btn-ghost" data-cart-clear>Remove all</button>' +
       '</div>' +
       '<input type="file" accept=".csv,text/csv" data-cart-import-file hidden>' +
       '<p class="fine saved-cart-export-note">Print opens the browser dialog. Choose Save as PDF there. Import CSV reads a file this cart exported.</p>' +
@@ -992,6 +999,7 @@
   var csvBtn = root.querySelector("[data-cart-csv]");
   var importBtn = root.querySelector("[data-cart-import]");
   var clearBtn = root.querySelector("[data-cart-clear]");
+  var clearRow = root.querySelector(".saved-cart-clear-row");
   var importInput = root.querySelector("[data-cart-import-file]");
   var selectAdd = selectMenu.querySelector("[data-cart-add-selection]");
   var selectNote = selectMenu.querySelector("[data-cart-selection-note]");
@@ -1024,6 +1032,7 @@
     pdfBtn.disabled = items.length === 0;
     csvBtn.disabled = items.length === 0;
     clearBtn.disabled = items.length === 0;
+    if (clearRow) clearRow.hidden = items.length === 0;
     empty.hidden = items.length !== 0;
   }
 
