@@ -623,7 +623,38 @@
       if (created.length) marks.unshift(created[0]);
     }
     if (!marks.length) return;
-    var focus = marks[Math.min(focusOcc, marks.length) - 1] || marks[0];
+    // Prefer the match inside the hash section so ?find= does not jump to an earlier
+    // same-text hit elsewhere on the page (saved-clause links include both).
+    var pool = marks;
+    var hashId = "";
+    try { hashId = decodeURIComponent((location.hash || "").replace(/^#/, "")); } catch (err) {
+      hashId = String(location.hash || "").replace(/^#/, "");
+    }
+    var heading = hashId ? document.getElementById(hashId) : null;
+    if (heading && root.contains(heading)) {
+      function isPolicySectionHeading(el) {
+        return !!(
+          el &&
+          el.classList &&
+          el.classList.contains("policy-h") &&
+          !el.classList.contains("policy-clause")
+        );
+      }
+      function markInHashSection(mark) {
+        if (!mark) return false;
+        if (heading.contains(mark)) return true;
+        var cur = heading.nextElementSibling;
+        while (cur) {
+          if (isPolicySectionHeading(cur)) break;
+          if (cur.contains(mark)) return true;
+          cur = cur.nextElementSibling;
+        }
+        return false;
+      }
+      var scoped = marks.filter(markInHashSection);
+      if (scoped.length) pool = scoped;
+    }
+    var focus = pool[Math.min(focusOcc, pool.length) - 1] || pool[0];
     focus.id = "find-hit";
     window.setTimeout(function () { focus.scrollIntoView({ block: "center" }); }, 0);
   })();
@@ -1515,21 +1546,88 @@
     );
   }
 
-  function sectionTitleFor(block, policy) {
+  function sectionHeadingFor(block, policy) {
     var cur = block;
     var guard = 0;
     while (cur && policy.contains(cur) && guard < 500) {
-      if (isSectionHeading(cur)) {
-        var heading = plainText(cur.textContent);
-        if (heading) return heading;
-      }
+      if (isSectionHeading(cur)) return cur;
       cur = cur.previousElementSibling;
       guard += 1;
+    }
+    return null;
+  }
+
+  function sectionTitleFor(block, policy) {
+    var heading = sectionHeadingFor(block, policy);
+    if (heading) {
+      var title = plainText(heading.textContent);
+      if (title) return title;
     }
     var pageHeading =
       document.querySelector(".source-head h1") ||
       document.querySelector("main h1");
     return pageHeading ? plainText(pageHeading.textContent) : "";
+  }
+
+  function sectionAnchorFor(block, policy) {
+    var cur = block;
+    var guard = 0;
+    while (cur && policy.contains(cur) && guard < 500) {
+      if (
+        isSectionHeading(cur) &&
+        cur.id &&
+        /^[A-Za-z0-9_-]{1,64}$/.test(cur.id)
+      ) {
+        return cur.id;
+      }
+      cur = cur.previousElementSibling;
+      guard += 1;
+    }
+    return anchorOf(block, policy);
+  }
+
+  function selectionOccurrence(heading, policy, needle, range) {
+    if (!policy || !needle || !range) return "";
+    var roots = [];
+    if (heading && policy.contains(heading)) {
+      roots.push(heading);
+      var sib = heading.nextElementSibling;
+      while (sib && policy.contains(sib) && !isSectionHeading(sib)) {
+        roots.push(sib);
+        sib = sib.nextElementSibling;
+      }
+    } else {
+      roots.push(policy);
+    }
+    var occ = 0;
+    for (var r = 0; r < roots.length; r += 1) {
+      var walker = document.createTreeWalker(roots[r], NodeFilter.SHOW_TEXT);
+      var node;
+      while ((node = walker.nextNode())) {
+        var value = String(node.nodeValue || "");
+        var lower = value.toLowerCase();
+        var from = 0;
+        var want = needle.toLowerCase();
+        while (from <= lower.length - want.length) {
+          var at = lower.indexOf(want, from);
+          if (at < 0) break;
+          occ += 1;
+          try {
+            var probe = document.createRange();
+            probe.setStart(node, at);
+            probe.setEnd(node, at + needle.length);
+            if (
+              range.compareBoundaryPoints(Range.END_TO_START, probe) > 0 &&
+              range.compareBoundaryPoints(Range.START_TO_END, probe) < 0
+            ) {
+              return String(occ);
+            }
+          } catch (err) {}
+          from = at + Math.max(1, want.length);
+        }
+      }
+    }
+    return occ ? "1" : "";
   }
 
   function contextSnippet(source, highlight, beforeCount, afterCount) {
@@ -1569,16 +1667,20 @@
     if (!block || !policy.contains(block)) return null;
     var passage = passageFor(block, policy);
     if (!passage.text) return null;
+    var heading = sectionHeadingFor(block, policy);
     var title = sectionTitleFor(block, policy);
     if (!title) return null;
+    var anchor = sectionAnchorFor(block, policy) || passage.anchor;
+    var n = selectionOccurrence(heading, policy, text, range);
     return cleanItem({
       href: page.href,
       find: text,
+      n: n,
       title: title,
       snippet: contextSnippet(passage.text, text, 5, 5),
       clause: passage.number,
       clauseText: passage.text,
-      anchor: passage.anchor,
+      anchor: anchor,
       doc: page.doc,
       number: page.number
     });
