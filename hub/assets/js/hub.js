@@ -835,6 +835,7 @@
 
 (function () {
   var KEY = "hksarg-hub:saved-cart";
+  var SIZE_KEY = "hksarg-hub:saved-cart-size";
   var MAX_ITEMS = 80;
   var HREF_OK = /^core4\/(?:s17|g3)\/(?:index|appendix-c|s\d{2})\.html$/;
   var items = [];
@@ -948,33 +949,36 @@
   root.className = "saved-cart no-print";
   root.innerHTML =
     '<section class="saved-cart-panel" id="saved-cart-panel" hidden aria-labelledby="saved-cart-title">' +
-      '<div class="saved-cart-print-head">' +
-        '<h1>Saved clauses</h1>' +
-        '<p>HKSARG IT Security Learning Hub. Learning aid only. Authoritative text remains S17, G3, Security Regulations, and B/D local policies.</p>' +
+      '<div class="saved-cart-panel-scroll">' +
+        '<div class="saved-cart-print-head">' +
+          '<h1>Saved clauses</h1>' +
+          '<p>HKSARG IT Security Learning Hub. Learning aid only. Authoritative text remains S17, G3, Security Regulations, and B/D local policies.</p>' +
+        '</div>' +
+        '<div class="saved-cart-head">' +
+          '<h2 id="saved-cart-title">Saved clauses</h2>' +
+          '<button type="button" class="btn btn-ghost" data-cart-close>Close</button>' +
+        '</div>' +
+        '<p class="fine">Saved passages stay in this browser.</p>' +
+        '<p class="visually-hidden" data-cart-status aria-live="polite"></p>' +
+        '<p class="saved-cart-empty" data-cart-empty>Nothing saved yet. Save a search result, or highlight source text and right-click.</p>' +
+        '<div class="saved-cart-clear-row">' +
+          '<button type="button" class="saved-cart-clear" data-cart-clear>' +
+            '<svg class="saved-cart-clear-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+              '<path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4.5 7.2h15M9.2 7.2V5.6A1.4 1.4 0 0 1 10.6 4.2h2.8a1.4 1.4 0 0 1 1.4 1.4v1.6M8.4 10.2v7.2M12 10.2v7.2M15.6 10.2v7.2M6.6 7.2l.7 12.1a1.5 1.5 0 0 0 1.5 1.4h6.4a1.5 1.5 0 0 0 1.5-1.4l.7-12.1"/>' +
+            '</svg>' +
+            '<span>Remove all</span>' +
+          '</button>' +
+        '</div>' +
+        '<ol class="saved-cart-list" data-cart-list></ol>' +
+        '<div class="saved-cart-actions">' +
+          '<button type="button" class="btn btn-primary" data-cart-pdf>Print PDF</button>' +
+          '<button type="button" class="btn btn-ghost" data-cart-csv>Download CSV</button>' +
+          '<button type="button" class="btn btn-ghost" data-cart-import>Import CSV</button>' +
+        '</div>' +
+        '<input type="file" accept=".csv,text/csv" data-cart-import-file hidden>' +
+        '<p class="fine saved-cart-export-note">Print opens the browser print dialog. Import CSV restores a file this cart exported.</p>' +
       '</div>' +
-      '<div class="saved-cart-head">' +
-        '<h2 id="saved-cart-title">Saved clauses</h2>' +
-        '<button type="button" class="btn btn-ghost" data-cart-close>Close</button>' +
-      '</div>' +
-      '<p class="fine">Saved passages stay in this browser.</p>' +
-      '<p class="visually-hidden" data-cart-status aria-live="polite"></p>' +
-      '<p class="saved-cart-empty" data-cart-empty>Nothing saved yet. Save a search result, or highlight source text and right-click.</p>' +
-      '<div class="saved-cart-clear-row">' +
-        '<button type="button" class="saved-cart-clear" data-cart-clear>' +
-          '<svg class="saved-cart-clear-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
-            '<path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4.5 7.2h15M9.2 7.2V5.6A1.4 1.4 0 0 1 10.6 4.2h2.8a1.4 1.4 0 0 1 1.4 1.4v1.6M8.4 10.2v7.2M12 10.2v7.2M15.6 10.2v7.2M6.6 7.2l.7 12.1a1.5 1.5 0 0 0 1.5 1.4h6.4a1.5 1.5 0 0 0 1.5-1.4l.7-12.1"/>' +
-          '</svg>' +
-          '<span>Remove all</span>' +
-        '</button>' +
-      '</div>' +
-      '<ol class="saved-cart-list" data-cart-list></ol>' +
-      '<div class="saved-cart-actions">' +
-        '<button type="button" class="btn btn-primary" data-cart-pdf>Print PDF</button>' +
-        '<button type="button" class="btn btn-ghost" data-cart-csv>Download CSV</button>' +
-        '<button type="button" class="btn btn-ghost" data-cart-import>Import CSV</button>' +
-      '</div>' +
-      '<input type="file" accept=".csv,text/csv" data-cart-import-file hidden>' +
-      '<p class="fine saved-cart-export-note">Print opens the browser print dialog. Import CSV restores a file this cart exported.</p>' +
+      '<button type="button" class="saved-cart-resize" data-cart-resize aria-label="Resize saved clauses panel" title="Drag to resize"></button>' +
     '</section>' +
     '<button type="button" class="saved-cart-toggle" aria-expanded="false" aria-controls="saved-cart-panel">' +
       '<svg class="saved-cart-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
@@ -996,6 +1000,7 @@
 
   var panel = root.querySelector(".saved-cart-panel");
   var toggle = root.querySelector(".saved-cart-toggle");
+  var resizeHandle = root.querySelector("[data-cart-resize]");
   var list = root.querySelector("[data-cart-list]");
   var empty = root.querySelector("[data-cart-empty]");
   var count = root.querySelector("[data-cart-count]");
@@ -1012,6 +1017,100 @@
   var dragFrom = -1;
   var pendingSelection = null;
   var suspendMenuDismiss = false;
+  var resizeState = null;
+
+  function sizeLimits() {
+    var styles = window.getComputedStyle(panel);
+    var minW = parseFloat(styles.minWidth) || 256;
+    var minH = parseFloat(styles.minHeight) || 192;
+    var maxW = Math.min(window.innerWidth * 0.9, 48 * 16, window.innerWidth - 24);
+    var maxH = Math.min(window.innerHeight * 0.9, window.innerHeight - 120);
+    if (!(maxW > minW)) maxW = Math.max(minW, window.innerWidth - 24);
+    if (!(maxH > minH)) maxH = Math.max(minH, window.innerHeight - 120);
+    return { minW: minW, minH: minH, maxW: maxW, maxH: maxH };
+  }
+
+  function clampSize(width, height) {
+    var limits = sizeLimits();
+    return {
+      width: Math.round(Math.min(limits.maxW, Math.max(limits.minW, width))),
+      height: Math.round(Math.min(limits.maxH, Math.max(limits.minH, height)))
+    };
+  }
+
+  function applyPanelSize(size, persistSize) {
+    if (!size || !(size.width > 0) || !(size.height > 0)) return;
+    var next = clampSize(size.width, size.height);
+    panel.style.width = next.width + "px";
+    panel.style.height = next.height + "px";
+    panel.style.maxHeight = "none";
+    if (persistSize) {
+      try { localStorage.setItem(SIZE_KEY, JSON.stringify(next)); } catch (err) {}
+    }
+  }
+
+  function loadPanelSize() {
+    try {
+      var raw = localStorage.getItem(SIZE_KEY);
+      if (!raw) return null;
+      var parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== "object") return null;
+      var width = Number(parsed.width);
+      var height = Number(parsed.height);
+      if (!(width > 0) || !(height > 0)) return null;
+      return clampSize(width, height);
+    } catch (err) {
+      return null;
+    }
+  }
+
+  function stopResize(event) {
+    if (!resizeState) return;
+    if (event && resizeState.pointerId != null) {
+      try { resizeHandle.releasePointerCapture(resizeState.pointerId); } catch (err) {}
+    }
+    var finalSize = {
+      width: panel.getBoundingClientRect().width,
+      height: panel.getBoundingClientRect().height
+    };
+    applyPanelSize(finalSize, true);
+    panel.classList.remove("is-resizing");
+    resizeState = null;
+  }
+
+  function onResizeMove(event) {
+    if (!resizeState) return;
+    // Bottom-left handle: drag left/up grows, right/down shrinks width/height accordingly.
+    var width = resizeState.startW + (resizeState.startX - event.clientX);
+    var height = resizeState.startH + (event.clientY - resizeState.startY);
+    applyPanelSize({ width: width, height: height }, false);
+  }
+
+  if (resizeHandle) {
+    resizeHandle.addEventListener("pointerdown", function (event) {
+      if (event.button != null && event.button !== 0) return;
+      event.preventDefault();
+      event.stopPropagation();
+      var rect = panel.getBoundingClientRect();
+      resizeState = {
+        pointerId: event.pointerId,
+        startX: event.clientX,
+        startY: event.clientY,
+        startW: rect.width,
+        startH: rect.height
+      };
+      panel.classList.add("is-resizing");
+      try { resizeHandle.setPointerCapture(event.pointerId); } catch (err) {}
+    });
+    resizeHandle.addEventListener("pointermove", onResizeMove);
+    resizeHandle.addEventListener("pointerup", stopResize);
+    resizeHandle.addEventListener("pointercancel", stopResize);
+    resizeHandle.addEventListener("lostpointercapture", function () {
+      if (resizeState) stopResize();
+    });
+  }
+
+  applyPanelSize(loadPanelSize(), false);
 
   function indexOf(id) {
     for (var i = 0; i < items.length; i += 1) {
