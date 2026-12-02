@@ -1342,6 +1342,7 @@ caption { text-align: left; font-weight: 700; color: var(--navy); margin-bottom:
 article[id],
 tr[id] { scroll-margin-top: 8rem; }
 
+.page-float,
 .return-float {
   position: fixed;
   z-index: 40;
@@ -1349,30 +1350,75 @@ tr[id] { scroll-margin-top: 8rem; }
   bottom: 1rem;
   display: flex;
   flex-direction: column;
+  align-items: stretch;
+  gap: 0.4rem;
+  max-width: min(22rem, calc(100vw - 5.5rem));
+}
+.page-float-btn {
+  display: flex;
+  flex-direction: column;
   align-items: flex-start;
-  gap: 0.12rem;
-  max-width: min(22rem, calc(100vw - 2rem));
-  padding: 0.65rem 0.95rem 0.75rem;
+  gap: 0.1rem;
+  margin: 0;
+  padding: 0.55rem 0.85rem 0.6rem;
   background: var(--navy);
   color: #fff;
   text-decoration: none;
-  border-radius: 0.8rem;
+  border-radius: 0.75rem;
   border: 2px solid #fff;
   box-shadow: 0 10px 28px rgba(14, 39, 68, 0.28);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
 }
-.return-float:hover { background: var(--navy-2); color: #fff; }
-.return-kicker {
+a.page-float-btn { color: #fff; }
+.page-float-btn:hover,
+.page-float-btn:focus-visible {
+  background: var(--navy-2);
+  color: #fff;
+}
+.page-float-btn:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.page-float-top {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.85rem;
+}
+.page-float-top:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.page-float-back:not(a) {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.85rem;
+}
+.page-float-icon {
+  font-weight: 700;
+  line-height: 1;
+}
+.page-float-text {
+  font-weight: 700;
+  line-height: 1.2;
+}
+.page-float-kicker {
   color: #fde68a;
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
+.page-float-label,
 .return-label {
   color: #fff;
   font-weight: 600;
   line-height: 1.3;
 }
+.return-kicker { color: #fde68a; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
 .is-return-target {
   outline: 3px solid var(--focus);
   outline-offset: 4px;
@@ -1392,10 +1438,11 @@ tr[id] { scroll-margin-top: 8rem; }
   .hub-search-modal { padding-top: 1.25rem; }
   .hub-search-dialog { max-height: min(88vh, 40rem); }
   .legend-bar { top: 0; }
+  .page-float,
   .return-float {
-    left: 0.75rem;
     right: 0.75rem;
-    max-width: none;
+    left: auto;
+    max-width: min(18rem, calc(100vw - 5rem));
   }
 }
 
@@ -1681,7 +1728,9 @@ tr[id] { scroll-margin-top: 8rem; }
   gap: 0.55rem;
   max-width: calc(100vw - 1.5rem);
 }
-body:has(.return-float) .saved-cart { bottom: 6.75rem; }
+/* Page float is always present; keep the saved-cart toggle above it. */
+body:has(.page-float) .saved-cart,
+body:has(.return-float) .saved-cart { bottom: 7.25rem; }
 .saved-cart-toggle {
   position: relative;
   display: inline-flex;
@@ -1925,7 +1974,8 @@ body:has(.return-float) .saved-cart { bottom: 6.75rem; }
 @media print {
   .source-rail { display: contents; }
 }
-body:has(.return-float) .cart-add-float { bottom: 6.75rem; }
+body:has(.page-float) .cart-add-float,
+body:has(.return-float) .cart-add-float { bottom: 7.25rem; }
 .cart-select-menu {
   position: fixed;
   z-index: 80;
@@ -1955,9 +2005,11 @@ body:has(.return-float) .cart-add-float { bottom: 6.75rem; }
   }
   .saved-cart-panel { width: auto; max-height: min(20rem, 48vh); }
   .saved-cart-toggle { align-self: flex-end; }
-  body:has(.return-float) .saved-cart { bottom: 7rem; }
+  body:has(.page-float) .saved-cart,
+  body:has(.return-float) .saved-cart { bottom: 7.5rem; }
   .cart-add-float { left: 0.75rem; bottom: 5.25rem; max-width: calc(100vw - 1.5rem); }
-  body:has(.return-float) .cart-add-float { bottom: 11.25rem; }
+  body:has(.page-float) .cart-add-float,
+  body:has(.return-float) .cart-add-float { bottom: 11.75rem; }
   .source-rail {
     position: static;
     max-height: none;
@@ -1973,6 +2025,7 @@ body:has(.return-float) .cart-add-float { bottom: 6.75rem; }
   body.is-cart-print .crumb,
   body.is-cart-print .shell,
   body.is-cart-print .site-footer,
+  body.is-cart-print .page-float,
   body.is-cart-print .return-float { display: none !important; }
   body.is-cart-print .saved-cart.no-print {
     display: block !important;

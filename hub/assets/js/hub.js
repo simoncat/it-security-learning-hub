@@ -416,28 +416,91 @@
     if (drawer && drawer.tagName === "DETAILS") drawer.open = false;
   }
 
-  var fromParams = new URLSearchParams(location.search);
-  var fromHref = safeReturn(fromParams.get("from") || "");
-  if (fromHref) {
-    var fromLabel = (fromParams.get("fromLabel") || "where you were")
-      .replace(/[\u0000-\u001f\u007f]/g, "")
-      .replace(/\s+/g, " ")
-      .trim()
-      .slice(0, MAX_LABEL) || "where you were";
-    var back = document.createElement("a");
-    back.className = "return-float no-print";
-    back.href = fromHref;
-    back.setAttribute("aria-label", "Back to " + fromLabel);
-    var kicker = document.createElement("span");
-    kicker.className = "return-kicker";
-    kicker.textContent = "Back";
-    var label = document.createElement("span");
-    label.className = "return-label";
-    label.textContent = fromLabel;
-    back.appendChild(kicker);
-    back.appendChild(label);
-    document.body.appendChild(back);
-  }
+  (function installPageFloat() {
+    // 3.1.3 / ISLH-11: floating control to return to the previous page or the top.
+    var dock = document.createElement("div");
+    dock.className = "page-float return-float no-print";
+    dock.setAttribute("role", "navigation");
+    dock.setAttribute("aria-label", "Page navigation");
+
+    function prefersReducedMotion() {
+      try { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (err) {
+        return false;
+      }
+    }
+
+    var topBtn = document.createElement("button");
+    topBtn.type = "button";
+    topBtn.className = "page-float-btn page-float-top";
+    topBtn.setAttribute("aria-label", "Back to top of page");
+    topBtn.innerHTML =
+      '<span class="page-float-icon" aria-hidden="true">↑</span>' +
+      '<span class="page-float-text">Top</span>';
+    topBtn.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+      try {
+        var skip = document.querySelector(".skip, #main, main h1, h1");
+        if (skip && skip.focus) skip.focus({ preventScroll: true });
+      } catch (err) {}
+    });
+
+    function sameOriginReferrer() {
+      try {
+        if (!document.referrer) return null;
+        var ref = new URL(document.referrer);
+        if (ref.origin !== location.origin) return null;
+        var here = location.pathname + location.search + location.hash;
+        var there = ref.pathname + ref.search + ref.hash;
+        if (there === here) return null;
+        return ref;
+      } catch (err) {
+        return null;
+      }
+    }
+
+    var fromParams = new URLSearchParams(location.search);
+    var fromHref = safeReturn(fromParams.get("from") || "");
+    var backControl = null;
+
+    if (fromHref) {
+      var fromLabel = (fromParams.get("fromLabel") || "where you were")
+        .replace(/[\u0000-\u001f\u007f]/g, "")
+        .replace(/\s+/g, " ")
+        .trim()
+        .slice(0, MAX_LABEL) || "where you were";
+      backControl = document.createElement("a");
+      backControl.className = "page-float-btn page-float-back";
+      backControl.href = fromHref;
+      backControl.setAttribute("aria-label", "Back to " + fromLabel);
+      backControl.innerHTML =
+        '<span class="page-float-kicker">Back</span>' +
+        '<span class="page-float-label"></span>';
+      backControl.querySelector(".page-float-label").textContent = fromLabel;
+    } else if (sameOriginReferrer()) {
+      backControl = document.createElement("button");
+      backControl.type = "button";
+      backControl.className = "page-float-btn page-float-back";
+      backControl.setAttribute("aria-label", "Return to previous page");
+      backControl.innerHTML =
+        '<span class="page-float-icon" aria-hidden="true">←</span>' +
+        '<span class="page-float-text">Back</span>';
+      backControl.addEventListener("click", function () { history.back(); });
+    }
+
+    // Top sits above Back so Back stays nearest the bottom edge for thumb reach.
+    dock.appendChild(topBtn);
+    if (backControl) dock.appendChild(backControl);
+    document.body.appendChild(dock);
+
+    function syncTopState() {
+      var atTop = window.scrollY < 40;
+      topBtn.disabled = atTop;
+      topBtn.setAttribute("aria-disabled", atTop ? "true" : "false");
+      dock.classList.toggle("is-at-top", atTop);
+    }
+    syncTopState();
+    window.addEventListener("scroll", syncTopState, { passive: true });
+  })();
 
   document.querySelectorAll("[data-aid-filter]").forEach(function (button) {
     button.addEventListener("click", function () {
@@ -1688,7 +1751,7 @@
       var cartPanel = cart.querySelector(".saved-cart-panel");
       if (cartPanel && !cartPanel.hidden) rects.push(cartPanel.getBoundingClientRect());
     }
-    var back = document.querySelector(".return-float");
+    var back = document.querySelector(".page-float, .return-float");
     if (back) rects.push(back.getBoundingClientRect());
     var guide = document.querySelector(".source-cart-guide");
     if (guide) rects.push(guide.getBoundingClientRect());
