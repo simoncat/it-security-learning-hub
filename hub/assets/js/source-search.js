@@ -179,7 +179,8 @@
         if (!href) return;
         link.href = href;
         var title = document.createElement("strong");
-        title.textContent = hit.row.doc + " §" + hit.row.number + " — " + hit.row.title;
+        var sectionTitle = hit.row.doc + " §" + hit.row.number + " " + hit.row.title;
+        title.textContent = sectionTitle;
         if (hit.occTotal > 1) title.textContent += " (match " + hit.occ + " of " + hit.occTotal + ")";
         var text = document.createElement("span");
         var parts = snippet(hit.found);
@@ -200,7 +201,7 @@
             href: hit.row.href,
             find: hit.found.query,
             n: hit.occ > 1 ? String(hit.occ) : "",
-            title: title.textContent,
+            title: sectionTitle,
             snippet: parts.before + parts.mid + parts.after,
             query: parsed.q,
             doc: hit.row.doc,

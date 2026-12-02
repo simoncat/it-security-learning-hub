@@ -1378,6 +1378,15 @@ tr[id] { scroll-margin-top: 8rem; }
   outline-offset: 4px;
   border-radius: 0.45rem;
 }
+/* Saved-clause jump target: keep the yellow highlight, never a red focus box. */
+#find-hit,
+#find-hit:focus,
+#find-hit:focus-visible,
+.find-hit:focus,
+.find-hit:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
 
 @media (max-width: 900px) {
   .shell, .home-grid, .track-split, .role-grid, .card-grid, .choice-grid, .field-grid, .tiles, .page-index,

@@ -660,8 +660,8 @@
     }
     var focus = pool[Math.min(focusOcc, pool.length) - 1] || pool[0];
     focus.id = "find-hit";
-    if (!focus.hasAttribute("tabindex")) focus.setAttribute("tabindex", "-1");
     // Point the hash at the highlighted sentence so the page does not stick on the section heading.
+    // Do not focus the mark — :focus-visible would draw a red outline box Snow asked to remove.
     try {
       var jumpUrl = new URL(location.href);
       jumpUrl.hash = "find-hit";
@@ -669,7 +669,6 @@
     } catch (err) {}
     function scrollToHighlight() {
       focus.scrollIntoView({ block: "center" });
-      try { focus.focus({ preventScroll: true }); } catch (err) { focus.focus(); }
     }
     window.requestAnimationFrame(function () {
       scrollToHighlight();
@@ -1599,38 +1598,73 @@
     if (!pageHeading) return "";
     var pageTitle = plainText(pageHeading.textContent);
     // "S17 §5 — Organisation" → "Organisation"
-    return pageTitle.replace(/^(?:S17|G3)\s*§\s*\d+\s*[—–-]\s*/i, "").trim() || pageTitle;
+    return pageTitle.replace(/^(?:S17|G3)\s*§\s*\d+\s*[—–-]?\s*/i, "").trim() || pageTitle;
   }
 
   function sectionTitleFor(block, policy) {
+    var page = pageIdentity();
+    var pageName = pageSectionLabel();
+    if (page && page.doc && page.number && pageName) {
+      return page.doc + " §" + page.number + " " + pageName;
+    }
+    if (page && page.doc && page.number) {
+      var indexed = sectionNameFromIndex(page);
+      if (indexed) return page.doc + " §" + page.number + " " + indexed;
+      return page.doc + " §" + page.number;
+    }
     var heading = sectionHeadingFor(block, policy);
     var title = heading ? plainText(heading.textContent) : "";
-    var pageName = pageSectionLabel();
-    if (title) {
-      var rest = title.replace(/^§?\d+(?:\.\d+)*\.?\s*/, "").trim();
-      if (!rest && pageName) {
-        return title.replace(/\.$/, "") + " " + pageName;
-      }
-      return title;
-    }
+    if (title) return title;
     var pageHeading =
       document.querySelector(".source-head h1") ||
       document.querySelector("main h1");
     return pageHeading ? plainText(pageHeading.textContent) : pageName;
   }
 
-  function cartTitle(item) {
-    var name = String(item.title || "").trim();
-    if (!name) {
-      return (item.doc || "") + (item.number ? " §" + item.number : "");
+  function sectionNameFromIndex(item) {
+    var rows = window.SOURCE_INDEX;
+    if (!Array.isArray(rows) || !item) return "";
+    var doc = String(item.doc || "").toUpperCase();
+    var number = String(item.number || "");
+    var href = String(item.href || "").replace(/^\.\//, "").toLowerCase();
+    for (var i = 0; i < rows.length; i++) {
+      var row = rows[i];
+      if (!row) continue;
+      if (doc && number && String(row.doc || "").toUpperCase() === doc && String(row.number) === number) {
+        return String(row.title || "").trim();
+      }
+      if (href && String(row.href || "").toLowerCase() === href) {
+        return String(row.title || "").trim();
+      }
     }
-    // Search saves already look like "S17 §1 — Purpose".
-    if (/^(?:S17|G3)\s*§/i.test(name)) return name;
-    // Policy headings already carry number + name, e.g. "5.1.1. …" or "1. PURPOSE".
-    if (/^\d+(?:\.\d+)*\.?\s+\S/.test(name)) return name;
-    // Bare name — prefix document/section when available.
-    var head = (item.doc || "") + (item.number ? " §" + item.number : "");
-    return head ? head + " — " + name : name;
+    return "";
+  }
+
+  function sectionNameFromStoredTitle(title) {
+    var name = String(title || "").trim();
+    if (!name) return "";
+    name = name.replace(/\s*\(match\s+\d+\s+of\s+\d+\)\s*$/i, "").trim();
+    name = name.replace(/^(?:S17|G3)\s*§\s*\d+\s*[—–-]?\s*/i, "").trim();
+    // Nested policy headings belong under the § page name, not as the § label itself.
+    if (/^\d+(?:\.\d+)+\.?\s+\S/.test(name)) return "";
+    if (/^\d+\.\s+[A-Z0-9]/.test(name) && name === name.toUpperCase()) {
+      // "8. IT SECURITY POLICIES" → "IT SECURITY POLICIES"
+      return name.replace(/^\d+\.\s+/, "").trim();
+    }
+    if (/^§?\d+$/.test(name)) return "";
+    return name;
+  }
+
+  function cartTitle(item) {
+    var doc = item && item.doc ? String(item.doc) : "";
+    var num = item && item.number ? String(item.number) : "";
+    var head = doc + (num ? " §" + num : "");
+    var name =
+      sectionNameFromIndex(item) ||
+      sectionNameFromStoredTitle(item && item.title);
+    if (head && name) return head + " " + name;
+    if (head) return head;
+    return String((item && item.title) || "").trim();
   }
 
   function sectionAnchorFor(block, policy) {
