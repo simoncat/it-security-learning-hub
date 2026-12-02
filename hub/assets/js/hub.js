@@ -1075,11 +1075,11 @@
       highlightText(link, item.title, [item.find, item.query]);
       body.appendChild(kicker);
       body.appendChild(link);
-      var highlight = item.find || item.snippet || "";
-      if (highlight) {
+      var secondary = item.snippet || item.find || "";
+      if (secondary) {
         var snippet = document.createElement("p");
         snippet.className = "saved-cart-snippet is-quote";
-        highlightText(snippet, highlight, [item.find, item.query]);
+        highlightText(snippet, secondary, [item.find, item.query]);
         body.appendChild(snippet);
       }
 
@@ -1532,6 +1532,28 @@
     return pageHeading ? plainText(pageHeading.textContent) : "";
   }
 
+  function contextSnippet(source, highlight, beforeCount, afterCount) {
+    var hay = plainText(source);
+    var needle = plainText(highlight);
+    if (!needle) return hay;
+    if (!hay) return needle;
+    var at = hay.toLowerCase().indexOf(needle.toLowerCase());
+    if (at < 0) return needle;
+    var end = at + needle.length;
+    var beforeWords = hay.slice(0, at).trim().split(/\s+/).filter(Boolean);
+    var afterWords = hay.slice(end).trim().split(/\s+/).filter(Boolean);
+    var head = beforeWords.slice(Math.max(0, beforeWords.length - beforeCount)).join(" ");
+    var tail = afterWords.slice(0, afterCount).join(" ");
+    var mid = hay.slice(at, end);
+    var out = "";
+    if (beforeWords.length > beforeCount) out += "\u2026";
+    if (head) out += head + " ";
+    out += mid;
+    if (tail) out += " " + tail;
+    if (afterWords.length > afterCount) out += "\u2026";
+    return out;
+  }
+
   function selectedPassage() {
     var policy = document.querySelector(".policy-text");
     var page = pageIdentity();
@@ -1553,7 +1575,7 @@
       href: page.href,
       find: text,
       title: title,
-      snippet: text,
+      snippet: contextSnippet(passage.text, text, 5, 5),
       clause: passage.number,
       clauseText: passage.text,
       anchor: passage.anchor,
