@@ -1069,30 +1069,18 @@
       var kicker = document.createElement("p");
       kicker.className = "saved-cart-kicker";
       kicker.textContent = String(index + 1) + ". " + item.doc +
-        (item.number ? " §" + item.number : "") +
-        (item.clause ? " · " + item.clause : "");
+        (item.number ? " §" + item.number : "");
       var link = document.createElement("a");
       link.href = itemUrl(item);
       highlightText(link, item.title, [item.find, item.query]);
       body.appendChild(kicker);
       body.appendChild(link);
-      var samePassage = item.clauseText &&
-        item.clauseText.toLowerCase() === String(item.snippet || "").toLowerCase();
-      if (item.snippet && !samePassage) {
+      var highlight = item.find || item.snippet || "";
+      if (highlight) {
         var snippet = document.createElement("p");
-        snippet.className = item.clauseText ? "saved-cart-snippet is-quote" : "saved-cart-snippet";
-        highlightText(snippet, item.snippet, [item.find, item.query]);
+        snippet.className = "saved-cart-snippet is-quote";
+        highlightText(snippet, highlight, [item.find, item.query]);
         body.appendChild(snippet);
-      }
-      if (item.clauseText) {
-        var clause = document.createElement("p");
-        clause.className = "saved-cart-clause";
-        var label = document.createElement("span");
-        label.className = "saved-cart-clause-label";
-        label.textContent = "Clause" + (item.clause ? " " + item.clause : "") + ": ";
-        clause.appendChild(label);
-        highlightText(clause, item.clauseText, [item.find, item.query]);
-        body.appendChild(clause);
       }
 
       var actions = document.createElement("div");
@@ -1584,9 +1572,7 @@
     var saved = indexOf(item.id) >= 0;
     selectAdd.textContent = saved ? "Already in the cart" : "Add highlight to cart";
     selectAdd.disabled = saved;
-    selectNote.textContent = item.clause
-      ? "Saves the highlight with clause " + item.clause + "."
-      : "Saves the highlight with this passage.";
+    selectNote.textContent = "Saves the highlight under this section title.";
     selectMenu.hidden = false;
     selectMenu.style.left = "0px";
     selectMenu.style.top = "0px";
@@ -1668,7 +1654,7 @@
       addFloat.classList.remove("is-ready");
       addFloat.classList.remove("is-following");
       addFloat.setAttribute("aria-pressed", "false");
-      addFloat.setAttribute("aria-label", "Select words in the source with the cursor, then add that clause to the cart");
+      addFloat.setAttribute("aria-label", "Select words in the source with the cursor, then add the highlight to the cart");
       return;
     }
     var saved = indexOf(item.id) >= 0;
@@ -1679,8 +1665,8 @@
     addFloat.setAttribute("aria-pressed", saved ? "true" : "false");
     addFloat.setAttribute("title", saved ? "Added" : ADD_FLOAT_LABEL);
     addFloat.setAttribute("aria-label", saved
-      ? "Added to the cart, clause " + (item.clause || "text")
-      : "Highlight and add to cart, clause " + (item.clause || "text"));
+      ? "Added to the cart under “" + item.title + "”"
+      : "Highlight and add to cart under “" + item.title + "”");
     queuePlaceAddFloat();
   }
 
