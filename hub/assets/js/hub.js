@@ -901,6 +901,28 @@
   var SIZE_KEY = "hksarg-hub:saved-cart-size";
   var SORT_KEY = "hksarg-hub:saved-cart-sort";
   var MAX_ITEMS = 80;
+  var CSV_MAX_BYTES = 500000;
+  var CSV_MAGIC = "HKSARG-HUB-SAVED-CLAUSES";
+  var CSV_VERSION = "v1";
+  var CSV_HEADERS = [
+    "Order",
+    "Document",
+    "Section",
+    "Clause",
+    "Title",
+    "Highlight",
+    "Snippet",
+    "Clause text",
+    "Search",
+    "Link"
+  ];
+  var CSV_MIME_OK = {
+    "": true,
+    "text/csv": true,
+    "application/csv": true,
+    "text/plain": true,
+    "application/vnd.ms-excel": true
+  };
   var HREF_OK = /^core4\/(?:s17|g3)\/(?:index|appendix-c|s\d{2})\.html$/;
   var items = [];
 
@@ -1054,7 +1076,7 @@
           '<button type="button" class="btn btn-ghost" data-cart-import>Import CSV</button>' +
         '</div>' +
         '<input type="file" accept=".csv,text/csv" data-cart-import-file hidden>' +
-        '<p class="fine saved-cart-export-note">Print opens the browser print dialog. Import CSV restores a file this cart exported.</p>' +
+        '<p class="fine saved-cart-export-note">Print opens the browser print dialog. Import CSV only accepts a .csv this cart exported.</p>' +
       '</div>' +
       '<button type="button" class="saved-cart-resize" data-cart-resize aria-label="Resize saved clauses panel" title="Drag to resize"></button>' +
     '</section>' +
@@ -1512,8 +1534,10 @@
 
   function downloadCsv() {
     if (!items.length) return;
-    var header = ["Order", "Document", "Section", "Clause", "Title", "Highlight", "Snippet", "Clause text", "Search", "Link"];
-    var lines = [header.map(csvCell).join(",")];
+    var lines = [
+      [CSV_MAGIC, CSV_VERSION].map(csvCell).join(","),
+      CSV_HEADERS.map(csvCell).join(",")
+    ];
     items.forEach(function (item, index) {
       lines.push([
         String(index + 1),
@@ -1557,6 +1581,7 @@
 
   function parseCsv(text) {
     var source = String(text || "").replace(/^\uFEFF/, "");
+    if (/\u0000/.test(source)) throw new Error("binary");
     var rows = [];
     var row = [];
     var cell = "";
@@ -1588,6 +1613,7 @@
         cell += ch;
       }
     }
+    if (quoted) throw new Error("parse");
     if (cell.length || row.length) {
       row.push(cell);
       rows.push(row);
@@ -1622,11 +1648,13 @@
     if (!text) return null;
     try {
       var url = new URL(text, location.href);
+      if (url.protocol !== "http:" && url.protocol !== "https:") return null;
       var path = decodeURIComponent(url.pathname).replace(/\\/g, "/");
       var match = path.match(/(core4\/(?:s17|g3)\/(?:index|appendix-c|s(\d{2}))\.html)$/i);
       if (!match) return null;
       var hash = (url.hash || "").replace(/^#/, "");
       try { hash = decodeURIComponent(hash); } catch (err) {}
+      if (hash && !/^[A-Za-z0-9_-]{1,64}$/.test(hash)) hash = "";
       return {
         href: match[1].toLowerCase(),
         find: url.searchParams.get("find") || "",
@@ -1640,41 +1668,91 @@
     }
   }
 
+  function isCsvFile(file) {
+    if (!file || !file.name) return false;
+    if (!/\.csv$/i.test(file.name)) return false;
+    var mime = String(file.type || "").trim().toLowerCase();
+    if (mime.indexOf(";") >= 0) mime = mime.slice(0, mime.indexOf(";")).trim();
+    return !!CSV_MIME_OK[mime];
+  }
+
+  function importRejectMessage(code) {
+    if (code === "extension" || code === "mime") {
+      return "Only a .csv file exported from this hub can be imported. The cart was not changed.";
+    }
+    if (code === "size") {
+      return "That file is too large to import. The cart was not changed.";
+    }
+    if (code === "binary") {
+      return "That file is not plain CSV text. The cart was not changed.";
+    }
+    if (code === "parse") {
+      return "That CSV could not be read safely (broken quotes or unexpected structure). The cart was not changed.";
+    }
+    if (code === "magic" || code === "header" || code === "columns" || code === "rows") {
+      return "That CSV does not look like a saved-clauses export from this hub. The cart was not changed.";
+    }
+    return "Could not import that CSV. The cart was not changed.";
+  }
+
+  function assertHubCsvShape(rows) {
+    if (!rows.length) throw new Error("magic");
+    var magic = rows[0];
+    if (String(magic[0] || "").trim() !== CSV_MAGIC) throw new Error("magic");
+    if (String(magic[1] || "").trim() !== CSV_VERSION) throw new Error("magic");
+    for (var i = 2; i < magic.length; i += 1) {
+      if (String(magic[i] || "").trim()) throw new Error("magic");
+    }
+    if (rows.length < 2) throw new Error("header");
+    var header = rows[1];
+    if (header.length !== CSV_HEADERS.length) throw new Error("header");
+    for (var h = 0; h < CSV_HEADERS.length; h += 1) {
+      if (String(header[h] || "").trim().toLowerCase() !== CSV_HEADERS[h].toLowerCase()) {
+        throw new Error("header");
+      }
+    }
+    var dataRows = rows.slice(2);
+    if (dataRows.length > MAX_ITEMS) throw new Error("rows");
+    dataRows.forEach(function (row) {
+      if (row.length > CSV_HEADERS.length) throw new Error("columns");
+    });
+    return dataRows;
+  }
+
   function importCsvText(text) {
     var rows = parseCsv(text);
-    if (rows.length < 2) return { added: 0, duplicate: 0, skipped: 0, empty: true };
+    var dataRows = assertHubCsvShape(rows);
+    if (!dataRows.length) return { added: 0, duplicate: 0, skipped: 0, empty: true };
     var map = {};
-    rows[0].forEach(function (header, index) {
-      map[String(header || "").trim().toLowerCase()] = index;
+    CSV_HEADERS.forEach(function (header, index) {
+      map[header.toLowerCase()] = index;
     });
-    var known = ["document", "doc", "title", "link", "snippet", "highlight", "section", "clause", "clause text", "search"];
-    var recognized = known.some(function (name) { return map[name] != null; });
-    if (!recognized) throw new Error("header");
     var added = 0;
     var duplicate = 0;
     var skipped = 0;
-    rows.slice(1).forEach(function (row) {
+    dataRows.forEach(function (row) {
+      while (row.length < CSV_HEADERS.length) row.push("");
       var linked = fromCsvLink(csvValue(map, row, ["link"]));
+      if (!linked) {
+        skipped += 1;
+        return;
+      }
       var highlight = unguardCsv(csvValue(map, row, ["highlight"]));
       var search = unguardCsv(csvValue(map, row, ["search"]));
       var snippet = unguardCsv(csvValue(map, row, ["snippet"]));
       var clause = unguardCsv(csvValue(map, row, ["clause"]));
-      var clauseText = unguardCsv(csvValue(map, row, ["clause text", "clausetext"]));
+      var clauseText = unguardCsv(csvValue(map, row, ["clause text"]));
       var title = unguardCsv(csvValue(map, row, ["title"]));
-      var doc = unguardCsv(csvValue(map, row, ["document", "doc"]));
-      var number = sectionNumber(csvValue(map, row, ["section"]));
-      if (linked) {
-        doc = linked.doc;
-        number = linked.number || number;
-      }
+      var doc = unguardCsv(csvValue(map, row, ["document"])) || linked.doc;
+      var number = sectionNumber(csvValue(map, row, ["section"])) || linked.number;
       if (!title) {
         title = [doc, number ? "§" + number : "", clause].filter(Boolean).join(" ");
       }
       var item = cleanItem({
-        href: linked ? linked.href : "",
-        find: highlight || (linked && linked.find) || search,
-        n: linked ? linked.n : "",
-        anchor: linked ? linked.anchor : "",
+        href: linked.href,
+        find: highlight || linked.find || search,
+        n: linked.n,
+        anchor: linked.anchor,
         title: title,
         snippet: snippet || highlight || clauseText,
         query: search,
@@ -2446,8 +2524,16 @@
     var file = importInput.files && importInput.files[0];
     importInput.value = "";
     if (!file) return;
-    if (file.size > 500000) {
-      window.alert("That file is too large to import. The cart was not changed.");
+    if (!/\.csv$/i.test(file.name || "")) {
+      window.alert(importRejectMessage("extension"));
+      return;
+    }
+    if (!isCsvFile(file)) {
+      window.alert(importRejectMessage("mime"));
+      return;
+    }
+    if (file.size > CSV_MAX_BYTES) {
+      window.alert(importRejectMessage("size"));
       return;
     }
     var reader = new FileReader();
@@ -2455,7 +2541,7 @@
       try {
         reportImport(importCsvText(String(reader.result || "")));
       } catch (err) {
-        window.alert("Could not import that CSV. The cart was not changed.");
+        window.alert(importRejectMessage(err && err.message));
       }
     };
     reader.onerror = function () {
