@@ -775,13 +775,20 @@ def quiz_index():
         )
     return f"""
 <h1>Self-check quizzes</h1>
-<p>Pick your answers and check your score to reveal detailed rationales. Reset anytime to try again. This quiz runs entirely in your browser—no score or attempt data is submitted or stored.</p>
+<p>Pick your answers and check your score to reveal detailed rationales. Reset anytime to try again. Score 80% or higher and you can download a completion certificate PDF with your name, the date, and the corresponding chapter. This quiz runs entirely in your browser—no score or attempt data is submitted or stored.</p>
 <div class="card-grid">{''.join(cards)}</div>
 """
 
 
 def quiz_page(quiz):
-    payload = json_for_script({"questions": quiz["questions"]})
+    payload = json_for_script(
+        {
+            "id": quiz["id"],
+            "title": quiz["title"],
+            "chapter": quiz["source"],
+            "questions": quiz["questions"],
+        }
+    )
     return f"""
 <h1>{esc(quiz["title"])}</h1>
 <p>{esc(quiz["intro"])}</p>

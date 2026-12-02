@@ -1041,6 +1041,51 @@ caption { text-align: left; font-weight: 700; color: var(--navy); margin-bottom:
   margin: 0.6rem 0;
 }
 .score-box p { margin: 0.2rem 0; }
+.score-box .cert-panel {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.28);
+}
+.score-box .cert-panel p { margin: 0.25rem 0 0.55rem; }
+.score-box .cert-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 0.65rem;
+  align-items: end;
+}
+.score-box .cert-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: min(100%, 14rem);
+  flex: 1 1 12rem;
+}
+.score-box .cert-field label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+}
+.score-box .cert-field input {
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 0.45rem;
+  padding: 0.45rem 0.55rem;
+  font: inherit;
+  color: var(--ink);
+  background: #fff;
+}
+.score-box .cert-field input:focus {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+.score-box .cert-form .btn {
+  flex: 0 0 auto;
+}
+.score-box .cert-note {
+  margin: 0.55rem 0 0;
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.82);
+}
 
 .page-index { columns: 2; gap: 1.2rem; }
 .page-index a { display: block; margin: 0.15rem 0; }
