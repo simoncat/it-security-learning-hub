@@ -2471,8 +2471,46 @@
     },
     has: function (id) { return indexOf(id) >= 0; },
     add: add,
-    remove: remove
+    remove: remove,
+    reload: reloadFromStorage
   };
+
+  function cartFingerprint(list) {
+    return list.map(function (item) {
+      return [
+        item.id,
+        item.addedAt || 0,
+        item.sectionName || "",
+        item.title || ""
+      ].join("\u0001");
+    }).join("\u0002");
+  }
+
+  function reloadFromStorage() {
+    var next = load();
+    if (sortMode === "section") next.sort(compareBySection);
+    else next.sort(compareByAdded);
+    if (cartFingerprint(next) === cartFingerprint(items)) return false;
+    items = next;
+    render();
+    syncChrome();
+    changed();
+    return true;
+  }
+
+  function onCartPageResume() {
+    reloadFromStorage();
+  }
+
+  // bfcache / Back restore keeps the old in-memory cart; re-read storage when the page returns.
+  window.addEventListener("pageshow", onCartPageResume);
+  window.addEventListener("popstate", onCartPageResume);
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible") onCartPageResume();
+  });
+  window.addEventListener("storage", function (event) {
+    if (event.key === KEY || event.key === null) onCartPageResume();
+  });
 
   if (sortMode === "section") items.sort(compareBySection);
   render();
