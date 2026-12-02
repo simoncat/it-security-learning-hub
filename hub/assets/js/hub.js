@@ -1518,6 +1518,32 @@
     };
   }
 
+  function isSectionHeading(el) {
+    return !!(
+      el &&
+      el.classList &&
+      el.classList.contains("policy-h") &&
+      !el.classList.contains("policy-clause")
+    );
+  }
+
+  function sectionTitleFor(block, policy) {
+    var cur = block;
+    var guard = 0;
+    while (cur && policy.contains(cur) && guard < 500) {
+      if (isSectionHeading(cur)) {
+        var heading = plainText(cur.textContent);
+        if (heading) return heading;
+      }
+      cur = cur.previousElementSibling;
+      guard += 1;
+    }
+    var pageHeading =
+      document.querySelector(".source-head h1") ||
+      document.querySelector("main h1");
+    return pageHeading ? plainText(pageHeading.textContent) : "";
+  }
+
   function selectedPassage() {
     var policy = document.querySelector(".policy-text");
     var page = pageIdentity();
@@ -1533,7 +1559,8 @@
     if (!block || !policy.contains(block)) return null;
     var passage = passageFor(block, policy);
     if (!passage.text) return null;
-    var title = passage.number ? passage.number + " — " + passage.text : passage.text;
+    var title = sectionTitleFor(block, policy);
+    if (!title) return null;
     return cleanItem({
       href: page.href,
       find: text,
