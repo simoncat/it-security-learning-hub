@@ -462,10 +462,33 @@ html.hub-search-open { overflow: hidden; }
   max-height: calc(100vh - 4.2rem);
   overflow: auto;
 }
+.matrix {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  font-size: 0.92rem;
+}
+.matrix th,
+.matrix td {
+  border: 1px solid var(--line);
+  padding: 0.7rem 0.75rem;
+  vertical-align: top;
+  text-align: left;
+}
+.matrix thead th {
+  background: var(--navy);
+  color: #fff;
+}
 .matrix tbody th {
   background: #f8fafc;
   color: var(--navy);
+  min-width: 11rem;
 }
+.matrix-control {
+  margin: 0 0 0.65rem;
+  line-height: 1.45;
+}
+.matrix-control:last-child { margin-bottom: 0; }
 .sidenav summary {
   font-weight: 700;
   cursor: pointer;

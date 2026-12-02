@@ -792,6 +792,17 @@ def quiz_page(quiz):
 """
 
 
+def matrix_cell(text):
+    """Render an Appendix C cell. Exact G3 wording; lettered items stay as separate blocks."""
+    value = str(text or "")
+    if value == "—":
+        return "—"
+    parts = [part.strip() for part in value.split("\n\n") if part.strip()]
+    if not parts:
+        return esc(value)
+    return "".join(f'<p class="matrix-control">{esc(part)}</p>' for part in parts)
+
+
 def matrix_main():
     rows = []
     for row in MATRIX:
@@ -799,15 +810,16 @@ def matrix_main():
         t3_flag = "0" if row["t3"] == "—" else "1"
         rows.append(
             f'<tr id="area-{row["section"]}" data-section="{row["section"]}" data-tier2="{t2_flag}" data-tier3="{t3_flag}">'
-            f'<th scope="row">{esc(row["area"])}</th><td>{esc(row["t2"])}</td><td>{esc(row["t3"])}</td></tr>'
+            f'<th scope="row">{esc(row["area"])}</th>'
+            f'<td>{matrix_cell(row["t2"])}</td><td>{matrix_cell(row["t3"])}</td></tr>'
         )
     options = ['<option value="all">All sections</option>']
     for row in MATRIX:
         options.append(f'<option value="{row["section"]}">Section {row["section"]}</option>')
     return f"""
 <h1>Appendix C — Tier 2 and Tier 3</h1>
-<p class="lede" id="inheritance">Tier 3 includes Tier 2. Every Tier 2 Appendix C control also applies to Tier 3. Then add the Tier 3-only column. Always verify the row against the official G3 Appendix C text.</p>
-<div class="callout">This is a learning map, not a reproduction of the appendix. Baseline S17/G3 still applies to Tier 1, and it still applies underneath Tier 2 and Tier 3.</div>
+<p class="lede" id="inheritance">The following more stringent security controls shall be adopted by Tier 2 and Tier 3 information systems respectively to achieve classified protection of IT security for information systems according to their system classifications. The security controls for Tier 2 information systems shall also be adopted by Tier 3 information systems.</p>
+<div class="callout">Exact control wording from G3 v10.2 Appendix C. Baseline S17/G3 still applies to Tier 1, and it still applies underneath Tier 2 and Tier 3. Learning aid only — authoritative text remains the official G3 PDF.</div>
 <div class="toolbar no-print">
   <button type="button" class="btn btn-ghost" data-tier-filter="2" aria-pressed="false">Tier 2 controls</button>
   <button type="button" class="btn btn-ghost" data-tier-filter="3" aria-pressed="true">Tier 3 controls (In addition to Tier 2 controls)</button>
@@ -816,11 +828,11 @@ def matrix_main():
   <button type="button" class="btn btn-primary" data-action="print">Print this matrix</button>
 </div>
 <table class="matrix" id="appc-matrix">
-  <caption>G3 Appendix C learning map</caption>
+  <caption>G3 Appendix C — exact control wording</caption>
   <thead><tr><th>Area</th><th>Tier 2 (also required for Tier 3)</th><th>Tier 3 only</th></tr></thead>
   <tbody>{''.join(rows)}</tbody>
 </table>
-<p><a href="{href("core2/quiz-app-c.html")}">App C quiz</a> · <a href="{href("cheatsheets/tier.html")}">Tier cheat sheet</a> · <a href="{href("core4/g3/appendix-c.html")}">Appendix C source map</a></p>
+<p><a href="{href("core2/quiz-app-c.html")}">App C quiz</a> · <a href="{href("cheatsheets/tier.html")}">Tier cheat sheet</a> · <a href="{href("core4/g3/appendix-c.html")}">Appendix C source</a></p>
 """
 
 
@@ -1431,10 +1443,10 @@ def appendix_rows():
         rows.append(
             f'<tr id="area-{esc(row["section"])}">'
             f'<th scope="row">{esc(row["area"])}</th>'
-            f'<td>{esc(row["t2"])}</td><td>{esc(row["t3"])}</td></tr>'
+            f'<td>{matrix_cell(row["t2"])}</td><td>{matrix_cell(row["t3"])}</td></tr>'
         )
     return (
-        '<table class="matrix"><caption>Appendix C learning map. Tier 3 inherits every Tier 2 control.</caption>'
+        '<table class="matrix"><caption>G3 Appendix C — exact control wording. Tier 3 inherits every Tier 2 control.</caption>'
         "<thead><tr><th>Area</th><th>Tier 2 (also required for Tier 3)</th><th>Tier 3 only</th></tr></thead>"
         f"<tbody>{''.join(rows)}</tbody></table>"
     )

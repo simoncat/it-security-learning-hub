@@ -751,10 +751,10 @@ def appendix_page(h, esc, rows_html, back_links):
     <div><dt>Last reviewed</dt><dd>2026-10-26</dd></div>
     <div><dt>Owner</dt><dd>Hub Content Owner</dd></div>
   </dl>
-  <p class="fine">Assumed if the PDFs were not re-checked for this build. This page lists the areas. It does not invent clause numbers inside the appendix.</p>
+  <p class="fine">Control text below is the exact wording from G3 v10.2 Appendix C (Digital Policy Office, April 2025). Learning aid only — authoritative publication remains the official G3 PDF.</p>
 </header>
-<p id="inheritance" class="callout"><strong>Tier 3 includes Tier 2.</strong> Every Tier 2 Appendix C control also applies to Tier 3.</p>
-<p>The official appendix text stays in the G3 PDF. The matrix is a learning map of those areas. Confirm a row against the PDF before you quote it.</p>
+<p id="inheritance" class="callout"><strong>Tier 3 includes Tier 2.</strong> The security controls for Tier 2 information systems shall also be adopted by Tier 3 information systems.</p>
+<p>The following more stringent security controls shall be adopted by Tier 2 and Tier 3 information systems respectively to achieve classified protection of IT security for information systems according to their system classifications.</p>
 {rows_html}
 <h2>Back to curated pages</h2>
 <ul>{backs}</ul>
