@@ -1803,7 +1803,8 @@ body:has(.return-float) .saved-cart { bottom: 6.75rem; }
 .saved-cart-empty[hidden] { display: none !important; }
 .saved-cart-toolbar {
   display: flex;
-  flex-wrap: wrap;
+  /* wrap-reverse: when Remove all can't fit, it moves to the row above Arrange by */
+  flex-wrap: wrap-reverse;
   align-items: center;
   justify-content: space-between;
   gap: 0.45rem 0.75rem;
