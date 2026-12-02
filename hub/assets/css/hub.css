@@ -2121,11 +2121,13 @@ body:has(.return-float) .cart-add-float { bottom: 7.25rem; }
   .saved-cart {
     right: 0.75rem;
     left: 0.75rem;
-    align-items: stretch;
+    align-items: flex-end;
     max-width: none;
   }
   .saved-cart-panel {
-    width: auto;
+    /* Keep the open cart box on the left edge on narrow widths. */
+    align-self: flex-start;
+    width: min(26rem, calc(100vw - 1.5rem));
     max-height: min(20rem, 48vh);
     min-width: 14rem;
     min-height: 10rem;
