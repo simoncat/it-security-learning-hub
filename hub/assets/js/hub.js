@@ -1216,7 +1216,8 @@
       body.className = "saved-cart-body";
       var kicker = document.createElement("p");
       kicker.className = "saved-cart-kicker";
-      kicker.textContent = String(index + 1) + ".";
+      var parentLabel = parentSectionLabel(item);
+      kicker.textContent = String(index + 1) + "." + (parentLabel ? " " + parentLabel : "");
       var link = document.createElement("a");
       link.href = itemUrl(item);
       var titleText = cartTitle(item);
@@ -1701,19 +1702,17 @@
   }
 
   function sectionTitleFor(block, policy) {
-    var page = pageIdentity();
-    var pageName = pageSectionLabel();
-    if (page && page.doc && page.number && pageName) {
-      return page.doc + " §" + page.number + " " + pageName;
-    }
-    if (page && page.doc && page.number) {
-      var indexed = sectionNameFromIndex(page);
-      if (indexed) return page.doc + " §" + page.number + " " + indexed;
-      return page.doc + " §" + page.number;
-    }
+    // Main cart title = nearest subsection heading, e.g. "8.1 Management Direction for IT Security".
     var heading = sectionHeadingFor(block, policy);
-    var title = heading ? plainText(heading.textContent) : "";
-    if (title) return title;
+    if (heading) {
+      var title = plainText(heading.textContent);
+      if (title) return title;
+    }
+    var pageName = pageSectionLabel();
+    var page = pageIdentity();
+    if (page && page.doc && page.number && pageName) {
+      return page.number + ". " + pageName;
+    }
     var pageHeading =
       document.querySelector(".source-head h1") ||
       document.querySelector("main h1");
@@ -1739,31 +1738,32 @@
     return "";
   }
 
-  function sectionNameFromStoredTitle(title) {
-    var name = String(title || "").trim();
-    if (!name) return "";
-    name = name.replace(/\s*\(match\s+\d+\s+of\s+\d+\)\s*$/i, "").trim();
-    name = name.replace(/^(?:S17|G3)\s*§\s*\d+\s*[—–-]?\s*/i, "").trim();
-    // Nested policy headings belong under the § page name, not as the § label itself.
-    if (/^\d+(?:\.\d+)+\.?\s+\S/.test(name)) return "";
-    if (/^\d+\.\s+[A-Z0-9]/.test(name) && name === name.toUpperCase()) {
-      // "8. IT SECURITY POLICIES" → "IT SECURITY POLICIES"
-      return name.replace(/^\d+\.\s+/, "").trim();
+  function parentSectionLabel(item) {
+    var doc = item && item.doc ? String(item.doc) : "";
+    var num = item && item.number ? String(item.number) : "";
+    var name = sectionNameFromIndex(item);
+    if (!name) {
+      var stored = String((item && item.title) || "").trim()
+        .replace(/\s*\(match\s+\d+\s+of\s+\d+\)\s*$/i, "")
+        .trim();
+      if (/^(?:S17|G3)\s*§\s*\d+/i.test(stored)) {
+        name = stored.replace(/^(?:S17|G3)\s*§\s*\d+\s*[.—–-]?\s*/i, "").trim();
+      }
     }
-    if (/^§?\d+$/.test(name)) return "";
+    if (doc && num && name) return doc + " §" + num + ". " + name;
+    if (doc && num) return doc + " §" + num;
     return name;
   }
 
   function cartTitle(item) {
-    var doc = item && item.doc ? String(item.doc) : "";
-    var num = item && item.number ? String(item.number) : "";
-    var head = doc + (num ? " §" + num : "");
-    var name =
-      sectionNameFromIndex(item) ||
-      sectionNameFromStoredTitle(item && item.title);
-    if (head && name) return head + " " + name;
-    if (head) return head;
-    return String((item && item.title) || "").trim();
+    // Bold link = subsection title (not the parent G3/S17 § label).
+    var title = String((item && item.title) || "").trim()
+      .replace(/\s*\(match\s+\d+\s+of\s+\d+\)\s*$/i, "")
+      .trim();
+    if (/^(?:S17|G3)\s*§\s*\d+/i.test(title)) {
+      return title.replace(/^(?:S17|G3)\s*§\s*\d+\s*[.—–-]?\s*/i, "").trim() || title;
+    }
+    return title || parentSectionLabel(item);
   }
 
   function sectionAnchorFor(block, policy) {
