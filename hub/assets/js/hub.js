@@ -966,23 +966,23 @@
           '<h2 id="saved-cart-title">Saved clauses</h2>' +
           '<button type="button" class="btn btn-ghost" data-cart-close>Close</button>' +
         '</div>' +
-        '<p class="fine">Saved passages stay in this browser.</p>' +
+        '<p class="fine">This list stays in this browser. Export CSV, then import it on another computer, browser, or user account.</p>' +
         '<p class="visually-hidden" data-cart-status aria-live="polite"></p>' +
         '<p class="saved-cart-empty" data-cart-empty>Nothing saved yet. Save a search result, or highlight source text and right-click.</p>' +
-        '<div class="saved-cart-clear-row">' +
+        '<div class="saved-cart-toolbar">' +
+          '<div class="saved-cart-sort-group">' +
+            '<label class="saved-cart-sort-label" for="saved-cart-sort">Arrange by</label>' +
+            '<select id="saved-cart-sort" class="saved-cart-sort" data-cart-sort>' +
+              '<option value="section">Section number</option>' +
+              '<option value="added">Time added (latest → oldest)</option>' +
+            '</select>' +
+          '</div>' +
           '<button type="button" class="saved-cart-clear" data-cart-clear>' +
             '<svg class="saved-cart-clear-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
               '<path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4.5 7.2h15M9.2 7.2V5.6A1.4 1.4 0 0 1 10.6 4.2h2.8a1.4 1.4 0 0 1 1.4 1.4v1.6M8.4 10.2v7.2M12 10.2v7.2M15.6 10.2v7.2M6.6 7.2l.7 12.1a1.5 1.5 0 0 0 1.5 1.4h6.4a1.5 1.5 0 0 0 1.5-1.4l.7-12.1"/>' +
             '</svg>' +
             '<span>Remove all</span>' +
           '</button>' +
-        '</div>' +
-        '<div class="saved-cart-sort-row">' +
-          '<label class="saved-cart-sort-label" for="saved-cart-sort">Arrange</label>' +
-          '<select id="saved-cart-sort" class="saved-cart-sort" data-cart-sort>' +
-            '<option value="added">By time added</option>' +
-            '<option value="section">By section number</option>' +
-          '</select>' +
         '</div>' +
         '<ol class="saved-cart-list" data-cart-list></ol>' +
         '<div class="saved-cart-actions">' +
@@ -1025,8 +1025,7 @@
   var csvBtn = root.querySelector("[data-cart-csv]");
   var importBtn = root.querySelector("[data-cart-import]");
   var clearBtn = root.querySelector("[data-cart-clear]");
-  var clearRow = root.querySelector(".saved-cart-clear-row");
-  var sortRow = root.querySelector(".saved-cart-sort-row");
+  var toolbar = root.querySelector(".saved-cart-toolbar");
   var sortSelect = root.querySelector("[data-cart-sort]");
   var importInput = root.querySelector("[data-cart-import-file]");
   var selectAdd = selectMenu.querySelector("[data-cart-add-selection]");
@@ -1051,7 +1050,8 @@
   }
 
   function compareByAdded(a, b) {
-    return (a.addedAt || 0) - (b.addedAt || 0);
+    // Latest → oldest
+    return (b.addedAt || 0) - (a.addedAt || 0);
   }
 
   function compareBySection(a, b) {
@@ -1077,7 +1077,11 @@
     persist();
     render();
     if (announceSort) {
-      announce(sortMode === "section" ? "Arranged by section number." : "Arranged by time added.");
+      announce(
+        sortMode === "section"
+          ? "Arranged by section number."
+          : "Arranged by time added, latest to oldest."
+      );
     }
   }
 
@@ -1209,8 +1213,7 @@
     pdfBtn.disabled = items.length === 0;
     csvBtn.disabled = items.length === 0;
     clearBtn.disabled = items.length === 0;
-    if (clearRow) clearRow.hidden = items.length === 0;
-    if (sortRow) sortRow.hidden = items.length === 0;
+    if (toolbar) toolbar.hidden = items.length === 0;
     if (sortSelect) sortSelect.disabled = items.length < 2;
     empty.hidden = items.length !== 0;
   }
