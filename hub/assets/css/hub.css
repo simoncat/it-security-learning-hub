@@ -1759,7 +1759,7 @@ body:has(.return-float) .saved-cart { bottom: 6.75rem; }
 .saved-cart-empty[hidden] { display: none !important; }
 .saved-cart-clear-row {
   display: flex;
-  justify-content: flex-start;
+  justify-content: flex-end;
   margin: 0.45rem 0 0.15rem;
 }
 .saved-cart-clear {

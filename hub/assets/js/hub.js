@@ -652,14 +652,35 @@
         return false;
       }
       var scoped = marks.filter(markInHashSection);
-      if (scoped.length) pool = scoped;
+      if (scoped.length) {
+        // Prefer the passage text over a same-string hit inside the heading itself.
+        var bodyMarks = scoped.filter(function (mark) { return !heading.contains(mark); });
+        pool = bodyMarks.length ? bodyMarks : scoped;
+      }
     }
     var focus = pool[Math.min(focusOcc, pool.length) - 1] || pool[0];
     focus.id = "find-hit";
-    window.setTimeout(function () { focus.scrollIntoView({ block: "center" }); }, 0);
+    focus.classList.add("is-return-target");
+    if (!focus.hasAttribute("tabindex")) focus.setAttribute("tabindex", "-1");
+    // Point the hash at the highlighted sentence so the page does not stick on the section heading.
+    try {
+      var jumpUrl = new URL(location.href);
+      jumpUrl.hash = "find-hit";
+      history.replaceState(null, "", jumpUrl.pathname + jumpUrl.search + "#find-hit");
+    } catch (err) {}
+    function scrollToHighlight() {
+      focus.scrollIntoView({ block: "center" });
+      try { focus.focus({ preventScroll: true }); } catch (err) { focus.focus(); }
+    }
+    window.requestAnimationFrame(function () {
+      scrollToHighlight();
+      window.setTimeout(scrollToHighlight, 0);
+      window.setTimeout(scrollToHighlight, 80);
+    });
+    window.setTimeout(function () { focus.classList.remove("is-return-target"); }, 2600);
   })();
 
-  if (location.hash) {
+  if (location.hash && location.hash !== "#find-hit") {
     var landed = document.getElementById(decodeURIComponent(location.hash.slice(1)));
     if (landed) {
       landed.classList.add("is-return-target");
@@ -950,7 +971,7 @@
         '<h2 id="saved-cart-title">Saved clauses</h2>' +
         '<button type="button" class="btn btn-ghost" data-cart-close>Close</button>' +
       '</div>' +
-      '<p class="fine">Saved passages stay in this browser. On a source page, select words with the cursor and choose Highlight and add to cart. Drag a handle, or use Up and Down, to reorder.</p>' +
+      '<p class="fine">Saved passages stay in this browser.</p>' +
       '<p class="visually-hidden" data-cart-status aria-live="polite"></p>' +
       '<p class="saved-cart-empty" data-cart-empty>Nothing saved yet. Save a search result, or highlight source text and right-click.</p>' +
       '<div class="saved-cart-clear-row">' +
@@ -968,7 +989,7 @@
         '<button type="button" class="btn btn-ghost" data-cart-import>Import CSV</button>' +
       '</div>' +
       '<input type="file" accept=".csv,text/csv" data-cart-import-file hidden>' +
-      '<p class="fine saved-cart-export-note">Print opens the browser dialog. Choose Save as PDF there. Import CSV reads a file this cart exported.</p>' +
+      '<p class="fine saved-cart-export-note">Print opens the browser print dialog. Import CSV restores a file this cart exported.</p>' +
     '</section>' +
     '<button type="button" class="saved-cart-toggle" aria-expanded="false" aria-controls="saved-cart-panel">' +
       '<svg class="saved-cart-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
@@ -1618,11 +1639,16 @@
     if (!policy || !needle || !range) return "";
     var roots = [];
     if (heading && policy.contains(heading)) {
-      roots.push(heading);
-      var sib = heading.nextElementSibling;
-      while (sib && policy.contains(sib) && !isSectionHeading(sib)) {
-        roots.push(sib);
-        sib = sib.nextElementSibling;
+      var startEl = elementOf(range.startContainer);
+      var inHeading = !!(startEl && heading.contains(startEl));
+      if (inHeading) {
+        roots.push(heading);
+      } else {
+        var sib = heading.nextElementSibling;
+        while (sib && policy.contains(sib) && !isSectionHeading(sib)) {
+          roots.push(sib);
+          sib = sib.nextElementSibling;
+        }
       }
     } else {
       roots.push(policy);
