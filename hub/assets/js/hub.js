@@ -836,6 +836,7 @@
 (function () {
   var KEY = "hksarg-hub:saved-cart";
   var SIZE_KEY = "hksarg-hub:saved-cart-size";
+  var SORT_KEY = "hksarg-hub:saved-cart-sort";
   var MAX_ITEMS = 80;
   var HREF_OK = /^core4\/(?:s17|g3)\/(?:index|appendix-c|s\d{2})\.html$/;
   var items = [];
@@ -868,6 +869,9 @@
     if (number && !/^\d{1,2}$/.test(number)) number = "";
     var n = String(raw.n || "");
     if (n && !/^\d{1,3}$/.test(n)) n = "";
+    var sectionName = cleanText(raw.sectionName, 120);
+    var addedAt = Number(raw.addedAt);
+    if (!(addedAt > 0)) addedAt = 0;
     return {
       id: [
         href,
@@ -887,7 +891,9 @@
       clauseText: clauseText,
       anchor: anchor,
       doc: doc,
-      number: number
+      number: number,
+      sectionName: sectionName,
+      addedAt: addedAt
     };
   }
 
@@ -899,10 +905,12 @@
       if (!Array.isArray(parsed)) return [];
       var out = [];
       var seen = {};
-      parsed.slice(0, MAX_ITEMS).forEach(function (row) {
+      var base = Date.now() - parsed.length * 1000;
+      parsed.slice(0, MAX_ITEMS).forEach(function (row, index) {
         var item = cleanItem(row);
         if (!item || seen[item.id]) return;
         seen[item.id] = true;
+        if (!(item.addedAt > 0)) item.addedAt = base + index * 1000;
         out.push(item);
       });
       return out;
@@ -969,6 +977,13 @@
             '<span>Remove all</span>' +
           '</button>' +
         '</div>' +
+        '<div class="saved-cart-sort-row">' +
+          '<label class="saved-cart-sort-label" for="saved-cart-sort">Arrange</label>' +
+          '<select id="saved-cart-sort" class="saved-cart-sort" data-cart-sort>' +
+            '<option value="added">By time added</option>' +
+            '<option value="section">By section number</option>' +
+          '</select>' +
+        '</div>' +
         '<ol class="saved-cart-list" data-cart-list></ol>' +
         '<div class="saved-cart-actions">' +
           '<button type="button" class="btn btn-primary" data-cart-pdf>Print PDF</button>' +
@@ -1011,6 +1026,8 @@
   var importBtn = root.querySelector("[data-cart-import]");
   var clearBtn = root.querySelector("[data-cart-clear]");
   var clearRow = root.querySelector(".saved-cart-clear-row");
+  var sortRow = root.querySelector(".saved-cart-sort-row");
+  var sortSelect = root.querySelector("[data-cart-sort]");
   var importInput = root.querySelector("[data-cart-import-file]");
   var selectAdd = selectMenu.querySelector("[data-cart-add-selection]");
   var selectNote = selectMenu.querySelector("[data-cart-selection-note]");
@@ -1018,6 +1035,61 @@
   var pendingSelection = null;
   var suspendMenuDismiss = false;
   var resizeState = null;
+  var sortMode = "added";
+
+  function loadSortMode() {
+    try {
+      var raw = localStorage.getItem(SORT_KEY);
+      return raw === "section" ? "section" : "added";
+    } catch (err) {
+      return "added";
+    }
+  }
+
+  function persistSortMode() {
+    try { localStorage.setItem(SORT_KEY, sortMode); } catch (err) {}
+  }
+
+  function compareByAdded(a, b) {
+    return (a.addedAt || 0) - (b.addedAt || 0);
+  }
+
+  function compareBySection(a, b) {
+    var docOrder = { S17: 0, G3: 1 };
+    var da = Object.prototype.hasOwnProperty.call(docOrder, a.doc) ? docOrder[a.doc] : 9;
+    var db = Object.prototype.hasOwnProperty.call(docOrder, b.doc) ? docOrder[b.doc] : 9;
+    if (da !== db) return da - db;
+    var na = parseInt(a.number, 10);
+    var nb = parseInt(b.number, 10);
+    if (!isFinite(na)) na = 999;
+    if (!isFinite(nb)) nb = 999;
+    if (na !== nb) return na - nb;
+    var ta = String(a.title || "");
+    var tb = String(b.title || "");
+    if (ta < tb) return -1;
+    if (ta > tb) return 1;
+    return (a.addedAt || 0) - (b.addedAt || 0);
+  }
+
+  function applySortMode(announceSort) {
+    if (sortMode === "section") items.sort(compareBySection);
+    else items.sort(compareByAdded);
+    persist();
+    render();
+    if (announceSort) {
+      announce(sortMode === "section" ? "Arranged by section number." : "Arranged by time added.");
+    }
+  }
+
+  sortMode = loadSortMode();
+  if (sortSelect) {
+    sortSelect.value = sortMode;
+    sortSelect.addEventListener("change", function () {
+      sortMode = sortSelect.value === "section" ? "section" : "added";
+      persistSortMode();
+      applySortMode(true);
+    });
+  }
 
   function sizeLimits() {
     var styles = window.getComputedStyle(panel);
@@ -1080,9 +1152,9 @@
 
   function onResizeMove(event) {
     if (!resizeState) return;
-    // Bottom-left handle: drag left/up grows, right/down shrinks width/height accordingly.
+    // Bottom-left handle on a bottom-docked panel: drag left/up expands into the page.
     var width = resizeState.startW + (resizeState.startX - event.clientX);
-    var height = resizeState.startH + (event.clientY - resizeState.startY);
+    var height = resizeState.startH + (resizeState.startY - event.clientY);
     applyPanelSize({ width: width, height: height }, false);
   }
 
@@ -1138,6 +1210,8 @@
     csvBtn.disabled = items.length === 0;
     clearBtn.disabled = items.length === 0;
     if (clearRow) clearRow.hidden = items.length === 0;
+    if (sortRow) sortRow.hidden = items.length === 0;
+    if (sortSelect) sortSelect.disabled = items.length < 2;
     empty.hidden = items.length !== 0;
   }
 
@@ -1322,7 +1396,12 @@
       window.alert("The cart holds " + MAX_ITEMS + " results. Remove one before saving another.");
       return false;
     }
+    if (!(item.addedAt > 0)) item.addedAt = Date.now();
+    if (!item.sectionName) {
+      item.sectionName = sectionNameFromIndex(item) || pageSectionLabel() || "";
+    }
     items.push(item);
+    if (sortMode === "section") items.sort(compareBySection);
     persist();
     render();
     changed();
@@ -1741,18 +1820,50 @@
   function parentSectionLabel(item) {
     var doc = item && item.doc ? String(item.doc) : "";
     var num = item && item.number ? String(item.number) : "";
-    var name = sectionNameFromIndex(item);
+    var name = cleanText((item && item.sectionName) || "", 120);
+    if (!name) name = sectionNameFromIndex(item);
     if (!name) {
       var stored = String((item && item.title) || "").trim()
         .replace(/\s*\(match\s+\d+\s+of\s+\d+\)\s*$/i, "")
         .trim();
       if (/^(?:S17|G3)\s*§\s*\d+/i.test(stored)) {
         name = stored.replace(/^(?:S17|G3)\s*§\s*\d+\s*[.—–-]?\s*/i, "").trim();
+      } else if (/^\d+\.\s+\S/.test(stored)) {
+        // "8. IT SECURITY POLICIES" → page-level name fallback when index is not ready yet
+        name = stored.replace(/^\d+\.\s+/, "").trim();
       }
     }
     if (doc && num && name) return doc + " §" + num + ". " + name;
     if (doc && num) return doc + " §" + num;
     return name;
+  }
+
+  function enrichSectionNames() {
+    var updated = false;
+    items.forEach(function (item) {
+      if (item.sectionName) return;
+      var name = sectionNameFromIndex(item);
+      if (!name) return;
+      item.sectionName = name;
+      updated = true;
+    });
+    if (updated) persist();
+    render();
+  }
+
+  function whenSourceIndexReady(done) {
+    if (window.SOURCE_INDEX) {
+      done();
+      return;
+    }
+    var tries = 0;
+    var timer = window.setInterval(function () {
+      tries += 1;
+      if (window.SOURCE_INDEX || tries > 60) {
+        window.clearInterval(timer);
+        done();
+      }
+    }, 50);
   }
 
   function cartTitle(item) {
@@ -1884,7 +1995,9 @@
       clauseText: passage.text,
       anchor: anchor,
       doc: page.doc,
-      number: page.number
+      number: page.number,
+      sectionName: sectionNameFromIndex(page) || pageSectionLabel() || "",
+      addedAt: Date.now()
     });
   }
 
@@ -2295,5 +2408,7 @@
     remove: remove
   };
 
+  if (sortMode === "section") items.sort(compareBySection);
   render();
+  whenSourceIndexReady(enrichSectionNames);
 })();

@@ -201,12 +201,14 @@
             href: hit.row.href,
             find: hit.found.query,
             n: hit.occ > 1 ? String(hit.occ) : "",
-            // Cart main title = section name; parent line is composed from doc/number at render.
+            // Cart main title = section name; parent line uses sectionName + doc/number.
             title: String(hit.row.title || "").trim() || sectionTitle,
+            sectionName: String(hit.row.title || "").trim(),
             snippet: parts.before + parts.mid + parts.after,
             query: parsed.q,
             doc: hit.row.doc,
-            number: String(hit.row.number || "")
+            number: String(hit.row.number || ""),
+            addedAt: Date.now()
           };
           var cartId = window.HubCart.key(record);
           if (cartId) {
