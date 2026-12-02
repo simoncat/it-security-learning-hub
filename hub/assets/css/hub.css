@@ -1737,7 +1737,11 @@ body:has(.return-float) .saved-cart { bottom: 6.75rem; }
 .saved-cart-panel {
   width: min(26rem, calc(100vw - 1.5rem));
   max-height: min(32rem, calc(100vh - 7.5rem));
+  min-width: 16rem;
+  min-height: 12rem;
+  max-width: min(90vw, 48rem);
   overflow: auto;
+  resize: both;
   background: #fff;
   color: var(--ink);
   border: 1px solid var(--line);
@@ -1990,7 +1994,12 @@ body:has(.return-float) .cart-add-float { bottom: 6.75rem; }
     align-items: stretch;
     max-width: none;
   }
-  .saved-cart-panel { width: auto; max-height: min(20rem, 48vh); }
+  .saved-cart-panel {
+    width: auto;
+    max-height: min(20rem, 48vh);
+    min-width: 14rem;
+    min-height: 10rem;
+  }
   .saved-cart-toggle { align-self: flex-end; }
   body:has(.return-float) .saved-cart { bottom: 7rem; }
   .cart-add-float { left: 0.75rem; bottom: 5.25rem; max-width: calc(100vw - 1.5rem); }
@@ -2024,6 +2033,7 @@ body:has(.return-float) .cart-add-float { bottom: 6.75rem; }
     width: 100% !important;
     max-height: none !important;
     overflow: visible !important;
+    resize: none !important;
     border: 0 !important;
     box-shadow: none !important;
     padding: 0 !important;

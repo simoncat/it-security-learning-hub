@@ -660,7 +660,6 @@
     }
     var focus = pool[Math.min(focusOcc, pool.length) - 1] || pool[0];
     focus.id = "find-hit";
-    focus.classList.add("is-return-target");
     if (!focus.hasAttribute("tabindex")) focus.setAttribute("tabindex", "-1");
     // Point the hash at the highlighted sentence so the page does not stick on the section heading.
     try {
@@ -677,20 +676,7 @@
       window.setTimeout(scrollToHighlight, 0);
       window.setTimeout(scrollToHighlight, 80);
     });
-    window.setTimeout(function () { focus.classList.remove("is-return-target"); }, 2600);
   })();
-
-  if (location.hash && location.hash !== "#find-hit") {
-    var landed = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-    if (landed) {
-      landed.classList.add("is-return-target");
-      if (!landed.hasAttribute("tabindex")) landed.setAttribute("tabindex", "-1");
-      window.setTimeout(function () {
-        try { landed.focus({ preventScroll: true }); } catch (err) { landed.focus(); }
-      }, 0);
-      window.setTimeout(function () { landed.classList.remove("is-return-target"); }, 2600);
-    }
-  }
 
   (function progressTransfer() {
     var FORMAT = "hksarg-hub-progress";
@@ -1125,18 +1111,18 @@
       handle.type = "button";
       handle.className = "saved-cart-handle";
       handle.draggable = true;
-      handle.setAttribute("aria-label", "Drag to reorder “" + item.title + "”");
+      handle.setAttribute("aria-label", "Drag to reorder “" + cartTitle(item) + "”");
       handle.textContent = "↕";
 
       var body = document.createElement("div");
       body.className = "saved-cart-body";
       var kicker = document.createElement("p");
       kicker.className = "saved-cart-kicker";
-      kicker.textContent = String(index + 1) + ". " + item.doc +
-        (item.number ? " §" + item.number : "");
+      kicker.textContent = String(index + 1) + ".";
       var link = document.createElement("a");
       link.href = itemUrl(item);
-      highlightText(link, item.title, [item.find, item.query]);
+      var titleText = cartTitle(item);
+      highlightText(link, titleText, [item.find, item.query]);
       body.appendChild(kicker);
       body.appendChild(link);
       var secondary = item.snippet || item.find || "";
@@ -1154,24 +1140,24 @@
       up.className = "btn btn-ghost saved-cart-up";
       up.textContent = "Up";
       up.disabled = index === 0;
-      up.setAttribute("aria-label", "Move “" + item.title + "” up");
+      up.setAttribute("aria-label", "Move “" + titleText + "” up");
       var down = document.createElement("button");
       down.type = "button";
       down.className = "btn btn-ghost saved-cart-down";
       down.textContent = "Down";
       down.disabled = index === items.length - 1;
-      down.setAttribute("aria-label", "Move “" + item.title + "” down");
+      down.setAttribute("aria-label", "Move “" + titleText + "” down");
       var remove = document.createElement("button");
       remove.type = "button";
       remove.className = "btn btn-ghost saved-cart-remove";
       remove.textContent = "Remove";
-      remove.setAttribute("aria-label", "Remove “" + item.title + "”");
+      remove.setAttribute("aria-label", "Remove “" + titleText + "”");
       actions.append(up, down, remove);
 
       up.addEventListener("click", function () { move(index, index - 1); });
       down.addEventListener("click", function () { move(index, index + 1); });
       remove.addEventListener("click", function () {
-        var title = item.title;
+        var title = titleText;
         items = items.filter(function (row) { return row.id !== item.id; });
         persist();
         render();
@@ -1289,7 +1275,7 @@
         item.doc,
         item.number ? "§" + item.number : "",
         item.clause || "",
-        item.title,
+        cartTitle(item),
         item.find,
         item.snippet,
         item.clauseText || "",
@@ -1606,16 +1592,45 @@
     return null;
   }
 
+  function pageSectionLabel() {
+    var pageHeading =
+      document.querySelector(".source-head h1") ||
+      document.querySelector("main h1");
+    if (!pageHeading) return "";
+    var pageTitle = plainText(pageHeading.textContent);
+    // "S17 §5 — Organisation" → "Organisation"
+    return pageTitle.replace(/^(?:S17|G3)\s*§\s*\d+\s*[—–-]\s*/i, "").trim() || pageTitle;
+  }
+
   function sectionTitleFor(block, policy) {
     var heading = sectionHeadingFor(block, policy);
-    if (heading) {
-      var title = plainText(heading.textContent);
-      if (title) return title;
+    var title = heading ? plainText(heading.textContent) : "";
+    var pageName = pageSectionLabel();
+    if (title) {
+      var rest = title.replace(/^§?\d+(?:\.\d+)*\.?\s*/, "").trim();
+      if (!rest && pageName) {
+        return title.replace(/\.$/, "") + " " + pageName;
+      }
+      return title;
     }
     var pageHeading =
       document.querySelector(".source-head h1") ||
       document.querySelector("main h1");
-    return pageHeading ? plainText(pageHeading.textContent) : "";
+    return pageHeading ? plainText(pageHeading.textContent) : pageName;
+  }
+
+  function cartTitle(item) {
+    var name = String(item.title || "").trim();
+    if (!name) {
+      return (item.doc || "") + (item.number ? " §" + item.number : "");
+    }
+    // Search saves already look like "S17 §1 — Purpose".
+    if (/^(?:S17|G3)\s*§/i.test(name)) return name;
+    // Policy headings already carry number + name, e.g. "5.1.1. …" or "1. PURPOSE".
+    if (/^\d+(?:\.\d+)*\.?\s+\S/.test(name)) return name;
+    // Bare name — prefix document/section when available.
+    var head = (item.doc || "") + (item.number ? " §" + item.number : "");
+    return head ? head + " — " + name : name;
   }
 
   function sectionAnchorFor(block, policy) {
