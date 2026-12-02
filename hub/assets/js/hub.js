@@ -686,22 +686,59 @@
       if (created.length) marks.unshift(created[0]);
     }
     if (!marks.length) return;
-    var focus = marks[Math.min(focusOcc, marks.length) - 1] || marks[0];
-    focus.id = "find-hit";
-    window.setTimeout(function () { focus.scrollIntoView({ block: "center" }); }, 0);
-  })();
-
-  if (location.hash) {
-    var landed = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-    if (landed) {
-      landed.classList.add("is-return-target");
-      if (!landed.hasAttribute("tabindex")) landed.setAttribute("tabindex", "-1");
-      window.setTimeout(function () {
-        try { landed.focus({ preventScroll: true }); } catch (err) { landed.focus(); }
-      }, 0);
-      window.setTimeout(function () { landed.classList.remove("is-return-target"); }, 2600);
+    // Prefer the match inside the hash section so ?find= does not jump to an earlier
+    // same-text hit elsewhere on the page (saved-clause links include both).
+    var pool = marks;
+    var hashId = "";
+    try { hashId = decodeURIComponent((location.hash || "").replace(/^#/, "")); } catch (err) {
+      hashId = String(location.hash || "").replace(/^#/, "");
     }
-  }
+    var heading = hashId ? document.getElementById(hashId) : null;
+    if (heading && root.contains(heading)) {
+      function isPolicySectionHeading(el) {
+        return !!(
+          el &&
+          el.classList &&
+          el.classList.contains("policy-h") &&
+          !el.classList.contains("policy-clause")
+        );
+      }
+      function markInHashSection(mark) {
+        if (!mark) return false;
+        if (heading.contains(mark)) return true;
+        var cur = heading.nextElementSibling;
+        while (cur) {
+          if (isPolicySectionHeading(cur)) break;
+          if (cur.contains(mark)) return true;
+          cur = cur.nextElementSibling;
+        }
+        return false;
+      }
+      var scoped = marks.filter(markInHashSection);
+      if (scoped.length) {
+        // Prefer the passage text over a same-string hit inside the heading itself.
+        var bodyMarks = scoped.filter(function (mark) { return !heading.contains(mark); });
+        pool = bodyMarks.length ? bodyMarks : scoped;
+      }
+    }
+    var focus = pool[Math.min(focusOcc, pool.length) - 1] || pool[0];
+    focus.id = "find-hit";
+    // Point the hash at the highlighted sentence so the page does not stick on the section heading.
+    // Do not focus the mark — :focus-visible would draw a red outline box Snow asked to remove.
+    try {
+      var jumpUrl = new URL(location.href);
+      jumpUrl.hash = "find-hit";
+      history.replaceState(null, "", jumpUrl.pathname + jumpUrl.search + "#find-hit");
+    } catch (err) {}
+    function scrollToHighlight() {
+      focus.scrollIntoView({ block: "center" });
+    }
+    window.requestAnimationFrame(function () {
+      scrollToHighlight();
+      window.setTimeout(scrollToHighlight, 0);
+      window.setTimeout(scrollToHighlight, 80);
+    });
+  })();
 
   (function progressTransfer() {
     var FORMAT = "hksarg-hub-progress";
@@ -861,6 +898,8 @@
 
 (function () {
   var KEY = "hksarg-hub:saved-cart";
+  var SIZE_KEY = "hksarg-hub:saved-cart-size";
+  var SORT_KEY = "hksarg-hub:saved-cart-sort";
   var MAX_ITEMS = 80;
   var HREF_OK = /^core4\/(?:s17|g3)\/(?:index|appendix-c|s\d{2})\.html$/;
   var items = [];
@@ -893,6 +932,9 @@
     if (number && !/^\d{1,2}$/.test(number)) number = "";
     var n = String(raw.n || "");
     if (n && !/^\d{1,3}$/.test(n)) n = "";
+    var sectionName = cleanText(raw.sectionName, 120);
+    var addedAt = Number(raw.addedAt);
+    if (!(addedAt > 0)) addedAt = 0;
     return {
       id: [
         href,
@@ -912,7 +954,9 @@
       clauseText: clauseText,
       anchor: anchor,
       doc: doc,
-      number: number
+      number: number,
+      sectionName: sectionName,
+      addedAt: addedAt
     };
   }
 
@@ -924,10 +968,12 @@
       if (!Array.isArray(parsed)) return [];
       var out = [];
       var seen = {};
-      parsed.slice(0, MAX_ITEMS).forEach(function (row) {
+      var base = Date.now() - parsed.length * 1000;
+      parsed.slice(0, MAX_ITEMS).forEach(function (row, index) {
         var item = cleanItem(row);
         if (!item || seen[item.id]) return;
         seen[item.id] = true;
+        if (!(item.addedAt > 0)) item.addedAt = base + index * 1000;
         out.push(item);
       });
       return out;
@@ -974,25 +1020,43 @@
   root.className = "saved-cart no-print";
   root.innerHTML =
     '<section class="saved-cart-panel" id="saved-cart-panel" hidden aria-labelledby="saved-cart-title">' +
-      '<div class="saved-cart-print-head">' +
-        '<h1>Saved clauses</h1>' +
-        '<p>HKSARG IT Security Learning Hub. Learning aid only. Authoritative text remains S17, G3, Security Regulations, and B/D local policies.</p>' +
+      '<div class="saved-cart-panel-scroll">' +
+        '<div class="saved-cart-print-head">' +
+          '<h1>Saved clauses</h1>' +
+          '<p>HKSARG IT Security Learning Hub. Learning aid only. Authoritative text remains S17, G3, Security Regulations, and B/D local policies.</p>' +
+        '</div>' +
+        '<div class="saved-cart-head">' +
+          '<h2 id="saved-cart-title">Saved clauses</h2>' +
+          '<button type="button" class="btn btn-ghost" data-cart-close>Close</button>' +
+        '</div>' +
+        '<p class="fine">This list stays in this browser. Export CSV, then import it on another computer, browser, or user account.</p>' +
+        '<p class="visually-hidden" data-cart-status aria-live="polite"></p>' +
+        '<p class="saved-cart-empty" data-cart-empty>Nothing saved yet. Save a search result, or highlight source text and right-click.</p>' +
+        '<div class="saved-cart-toolbar">' +
+          '<div class="saved-cart-sort-group">' +
+            '<label class="saved-cart-sort-label" for="saved-cart-sort">Arrange by</label>' +
+            '<select id="saved-cart-sort" class="saved-cart-sort" data-cart-sort>' +
+              '<option value="section">Section number</option>' +
+              '<option value="added">Time added (latest → oldest)</option>' +
+            '</select>' +
+          '</div>' +
+          '<button type="button" class="saved-cart-clear" data-cart-clear>' +
+            '<svg class="saved-cart-clear-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+              '<path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4.5 7.2h15M9.2 7.2V5.6A1.4 1.4 0 0 1 10.6 4.2h2.8a1.4 1.4 0 0 1 1.4 1.4v1.6M8.4 10.2v7.2M12 10.2v7.2M15.6 10.2v7.2M6.6 7.2l.7 12.1a1.5 1.5 0 0 0 1.5 1.4h6.4a1.5 1.5 0 0 0 1.5-1.4l.7-12.1"/>' +
+            '</svg>' +
+            '<span>Remove all</span>' +
+          '</button>' +
+        '</div>' +
+        '<ol class="saved-cart-list" data-cart-list></ol>' +
+        '<div class="saved-cart-actions">' +
+          '<button type="button" class="btn btn-primary" data-cart-pdf>Print PDF</button>' +
+          '<button type="button" class="btn btn-ghost" data-cart-csv>Download CSV</button>' +
+          '<button type="button" class="btn btn-ghost" data-cart-import>Import CSV</button>' +
+        '</div>' +
+        '<input type="file" accept=".csv,text/csv" data-cart-import-file hidden>' +
+        '<p class="fine saved-cart-export-note">Print opens the browser print dialog. Import CSV restores a file this cart exported.</p>' +
       '</div>' +
-      '<div class="saved-cart-head">' +
-        '<h2 id="saved-cart-title">Saved clauses</h2>' +
-        '<button type="button" class="btn btn-ghost" data-cart-close>Close</button>' +
-      '</div>' +
-      '<p class="fine">Saved passages stay in this browser. On a source page, select words with the cursor and choose Highlight and add to cart. Drag a handle, or use Up and Down, to reorder.</p>' +
-      '<p class="visually-hidden" data-cart-status aria-live="polite"></p>' +
-      '<p class="saved-cart-empty" data-cart-empty>Nothing saved yet. Save a search result, or highlight source text and right-click.</p>' +
-      '<ol class="saved-cart-list" data-cart-list></ol>' +
-      '<div class="saved-cart-actions">' +
-        '<button type="button" class="btn btn-primary" data-cart-pdf>Print PDF</button>' +
-        '<button type="button" class="btn btn-ghost" data-cart-csv>Download CSV</button>' +
-        '<button type="button" class="btn btn-ghost" data-cart-import>Import CSV</button>' +
-      '</div>' +
-      '<input type="file" accept=".csv,text/csv" data-cart-import-file hidden>' +
-      '<p class="fine saved-cart-export-note">Print opens the browser dialog. Choose Save as PDF there. Import CSV reads a file this cart exported.</p>' +
+      '<button type="button" class="saved-cart-resize" data-cart-resize aria-label="Resize saved clauses panel" title="Drag to resize"></button>' +
     '</section>' +
     '<button type="button" class="saved-cart-toggle" aria-expanded="false" aria-controls="saved-cart-panel">' +
       '<svg class="saved-cart-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
@@ -1014,6 +1078,7 @@
 
   var panel = root.querySelector(".saved-cart-panel");
   var toggle = root.querySelector(".saved-cart-toggle");
+  var resizeHandle = root.querySelector("[data-cart-resize]");
   var list = root.querySelector("[data-cart-list]");
   var empty = root.querySelector("[data-cart-empty]");
   var count = root.querySelector("[data-cart-count]");
@@ -1022,12 +1087,169 @@
   var pdfBtn = root.querySelector("[data-cart-pdf]");
   var csvBtn = root.querySelector("[data-cart-csv]");
   var importBtn = root.querySelector("[data-cart-import]");
+  var clearBtn = root.querySelector("[data-cart-clear]");
+  var toolbar = root.querySelector(".saved-cart-toolbar");
+  var sortSelect = root.querySelector("[data-cart-sort]");
   var importInput = root.querySelector("[data-cart-import-file]");
   var selectAdd = selectMenu.querySelector("[data-cart-add-selection]");
   var selectNote = selectMenu.querySelector("[data-cart-selection-note]");
   var dragFrom = -1;
   var pendingSelection = null;
   var suspendMenuDismiss = false;
+  var resizeState = null;
+  var sortMode = "added";
+
+  function loadSortMode() {
+    try {
+      var raw = localStorage.getItem(SORT_KEY);
+      return raw === "section" ? "section" : "added";
+    } catch (err) {
+      return "added";
+    }
+  }
+
+  function persistSortMode() {
+    try { localStorage.setItem(SORT_KEY, sortMode); } catch (err) {}
+  }
+
+  function compareByAdded(a, b) {
+    // Latest → oldest
+    return (b.addedAt || 0) - (a.addedAt || 0);
+  }
+
+  function compareBySection(a, b) {
+    var docOrder = { S17: 0, G3: 1 };
+    var da = Object.prototype.hasOwnProperty.call(docOrder, a.doc) ? docOrder[a.doc] : 9;
+    var db = Object.prototype.hasOwnProperty.call(docOrder, b.doc) ? docOrder[b.doc] : 9;
+    if (da !== db) return da - db;
+    var na = parseInt(a.number, 10);
+    var nb = parseInt(b.number, 10);
+    if (!isFinite(na)) na = 999;
+    if (!isFinite(nb)) nb = 999;
+    if (na !== nb) return na - nb;
+    var ta = String(a.title || "");
+    var tb = String(b.title || "");
+    if (ta < tb) return -1;
+    if (ta > tb) return 1;
+    return (a.addedAt || 0) - (b.addedAt || 0);
+  }
+
+  function applySortMode(announceSort) {
+    if (sortMode === "section") items.sort(compareBySection);
+    else items.sort(compareByAdded);
+    persist();
+    render();
+    if (announceSort) {
+      announce(
+        sortMode === "section"
+          ? "Arranged by section number."
+          : "Arranged by time added, latest to oldest."
+      );
+    }
+  }
+
+  sortMode = loadSortMode();
+  if (sortSelect) {
+    sortSelect.value = sortMode;
+    sortSelect.addEventListener("change", function () {
+      sortMode = sortSelect.value === "section" ? "section" : "added";
+      persistSortMode();
+      applySortMode(true);
+    });
+  }
+
+  function sizeLimits() {
+    var styles = window.getComputedStyle(panel);
+    var minW = parseFloat(styles.minWidth) || 256;
+    var minH = parseFloat(styles.minHeight) || 192;
+    var maxW = Math.min(window.innerWidth * 0.9, 48 * 16, window.innerWidth - 24);
+    var maxH = Math.min(window.innerHeight * 0.9, window.innerHeight - 120);
+    if (!(maxW > minW)) maxW = Math.max(minW, window.innerWidth - 24);
+    if (!(maxH > minH)) maxH = Math.max(minH, window.innerHeight - 120);
+    return { minW: minW, minH: minH, maxW: maxW, maxH: maxH };
+  }
+
+  function clampSize(width, height) {
+    var limits = sizeLimits();
+    return {
+      width: Math.round(Math.min(limits.maxW, Math.max(limits.minW, width))),
+      height: Math.round(Math.min(limits.maxH, Math.max(limits.minH, height)))
+    };
+  }
+
+  function applyPanelSize(size, persistSize) {
+    if (!size || !(size.width > 0) || !(size.height > 0)) return;
+    var next = clampSize(size.width, size.height);
+    panel.style.width = next.width + "px";
+    panel.style.height = next.height + "px";
+    panel.style.maxHeight = "none";
+    if (persistSize) {
+      try { localStorage.setItem(SIZE_KEY, JSON.stringify(next)); } catch (err) {}
+    }
+  }
+
+  function loadPanelSize() {
+    try {
+      var raw = localStorage.getItem(SIZE_KEY);
+      if (!raw) return null;
+      var parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== "object") return null;
+      var width = Number(parsed.width);
+      var height = Number(parsed.height);
+      if (!(width > 0) || !(height > 0)) return null;
+      return clampSize(width, height);
+    } catch (err) {
+      return null;
+    }
+  }
+
+  function stopResize(event) {
+    if (!resizeState) return;
+    if (event && resizeState.pointerId != null) {
+      try { resizeHandle.releasePointerCapture(resizeState.pointerId); } catch (err) {}
+    }
+    var finalSize = {
+      width: panel.getBoundingClientRect().width,
+      height: panel.getBoundingClientRect().height
+    };
+    applyPanelSize(finalSize, true);
+    panel.classList.remove("is-resizing");
+    resizeState = null;
+  }
+
+  function onResizeMove(event) {
+    if (!resizeState) return;
+    // Bottom-left handle on a bottom-docked panel: drag left/up expands into the page.
+    var width = resizeState.startW + (resizeState.startX - event.clientX);
+    var height = resizeState.startH + (resizeState.startY - event.clientY);
+    applyPanelSize({ width: width, height: height }, false);
+  }
+
+  if (resizeHandle) {
+    resizeHandle.addEventListener("pointerdown", function (event) {
+      if (event.button != null && event.button !== 0) return;
+      event.preventDefault();
+      event.stopPropagation();
+      var rect = panel.getBoundingClientRect();
+      resizeState = {
+        pointerId: event.pointerId,
+        startX: event.clientX,
+        startY: event.clientY,
+        startW: rect.width,
+        startH: rect.height
+      };
+      panel.classList.add("is-resizing");
+      try { resizeHandle.setPointerCapture(event.pointerId); } catch (err) {}
+    });
+    resizeHandle.addEventListener("pointermove", onResizeMove);
+    resizeHandle.addEventListener("pointerup", stopResize);
+    resizeHandle.addEventListener("pointercancel", stopResize);
+    resizeHandle.addEventListener("lostpointercapture", function () {
+      if (resizeState) stopResize();
+    });
+  }
+
+  applyPanelSize(loadPanelSize(), false);
 
   function indexOf(id) {
     for (var i = 0; i < items.length; i += 1) {
@@ -1053,6 +1275,9 @@
     toggle.setAttribute("aria-label", action + " saved clauses cart, " + items.length + " " + noun);
     pdfBtn.disabled = items.length === 0;
     csvBtn.disabled = items.length === 0;
+    clearBtn.disabled = items.length === 0;
+    if (toolbar) toolbar.hidden = items.length === 0;
+    if (sortSelect) sortSelect.disabled = items.length < 2;
     empty.hidden = items.length !== 0;
   }
 
@@ -1124,38 +1349,27 @@
       handle.type = "button";
       handle.className = "saved-cart-handle";
       handle.draggable = true;
-      handle.setAttribute("aria-label", "Drag to reorder “" + item.title + "”");
+      handle.setAttribute("aria-label", "Drag to reorder “" + cartTitle(item) + "”");
       handle.textContent = "↕";
 
       var body = document.createElement("div");
       body.className = "saved-cart-body";
       var kicker = document.createElement("p");
       kicker.className = "saved-cart-kicker";
-      kicker.textContent = String(index + 1) + ". " + item.doc +
-        (item.number ? " §" + item.number : "") +
-        (item.clause ? " · " + item.clause : "");
+      var parentLabel = parentSectionLabel(item);
+      kicker.textContent = String(index + 1) + "." + (parentLabel ? " " + parentLabel : "");
       var link = document.createElement("a");
       link.href = itemUrl(item);
-      highlightText(link, item.title, [item.find, item.query]);
+      var titleText = cartTitle(item);
+      highlightText(link, titleText, [item.find, item.query]);
       body.appendChild(kicker);
       body.appendChild(link);
-      var samePassage = item.clauseText &&
-        item.clauseText.toLowerCase() === String(item.snippet || "").toLowerCase();
-      if (item.snippet && !samePassage) {
+      var secondary = item.snippet || item.find || "";
+      if (secondary) {
         var snippet = document.createElement("p");
-        snippet.className = item.clauseText ? "saved-cart-snippet is-quote" : "saved-cart-snippet";
-        highlightText(snippet, item.snippet, [item.find, item.query]);
+        snippet.className = "saved-cart-snippet is-quote";
+        highlightText(snippet, secondary, [item.find, item.query]);
         body.appendChild(snippet);
-      }
-      if (item.clauseText) {
-        var clause = document.createElement("p");
-        clause.className = "saved-cart-clause";
-        var label = document.createElement("span");
-        label.className = "saved-cart-clause-label";
-        label.textContent = "Clause" + (item.clause ? " " + item.clause : "") + ": ";
-        clause.appendChild(label);
-        highlightText(clause, item.clauseText, [item.find, item.query]);
-        body.appendChild(clause);
       }
 
       var actions = document.createElement("div");
@@ -1165,24 +1379,24 @@
       up.className = "btn btn-ghost saved-cart-up";
       up.textContent = "Up";
       up.disabled = index === 0;
-      up.setAttribute("aria-label", "Move “" + item.title + "” up");
+      up.setAttribute("aria-label", "Move “" + titleText + "” up");
       var down = document.createElement("button");
       down.type = "button";
       down.className = "btn btn-ghost saved-cart-down";
       down.textContent = "Down";
       down.disabled = index === items.length - 1;
-      down.setAttribute("aria-label", "Move “" + item.title + "” down");
+      down.setAttribute("aria-label", "Move “" + titleText + "” down");
       var remove = document.createElement("button");
       remove.type = "button";
       remove.className = "btn btn-ghost saved-cart-remove";
       remove.textContent = "Remove";
-      remove.setAttribute("aria-label", "Remove “" + item.title + "”");
+      remove.setAttribute("aria-label", "Remove “" + titleText + "”");
       actions.append(up, down, remove);
 
       up.addEventListener("click", function () { move(index, index - 1); });
       down.addEventListener("click", function () { move(index, index + 1); });
       remove.addEventListener("click", function () {
-        var title = item.title;
+        var title = titleText;
         items = items.filter(function (row) { return row.id !== item.id; });
         persist();
         render();
@@ -1248,7 +1462,12 @@
       window.alert("The cart holds " + MAX_ITEMS + " results. Remove one before saving another.");
       return false;
     }
+    if (!(item.addedAt > 0)) item.addedAt = Date.now();
+    if (!item.sectionName) {
+      item.sectionName = sectionNameFromIndex(item) || pageSectionLabel() || "";
+    }
     items.push(item);
+    if (sortMode === "section") items.sort(compareBySection);
     persist();
     render();
     changed();
@@ -1268,6 +1487,22 @@
     return true;
   }
 
+  function clearAll() {
+    if (!items.length) return false;
+    var n = items.length;
+    var noun = n === 1 ? "saved clause" : "saved clauses";
+    if (!window.confirm("Remove all " + n + " " + noun + " stored in this browser?")) {
+      return false;
+    }
+    items = [];
+    persist();
+    render();
+    changed();
+    announce("Removed all saved clauses.");
+    closeBtn.focus();
+    return true;
+  }
+
   function csvCell(value) {
     var text = String(value == null ? "" : value);
     if (/^[=+\-@\t\r]/.test(text)) text = "'" + text;
@@ -1284,7 +1519,7 @@
         item.doc,
         item.number ? "§" + item.number : "",
         item.clause || "",
-        item.title,
+        cartTitle(item),
         item.find,
         item.snippet,
         item.clauseText || "",
@@ -1581,6 +1816,221 @@
     };
   }
 
+  function isSectionHeading(el) {
+    return !!(
+      el &&
+      el.classList &&
+      el.classList.contains("policy-h") &&
+      !el.classList.contains("policy-clause")
+    );
+  }
+
+  function sectionHeadingFor(block, policy) {
+    var cur = block;
+    var guard = 0;
+    while (cur && policy.contains(cur) && guard < 500) {
+      if (isSectionHeading(cur)) return cur;
+      cur = cur.previousElementSibling;
+      guard += 1;
+    }
+    return null;
+  }
+
+  function pageSectionLabel() {
+    var pageHeading =
+      document.querySelector(".source-head h1") ||
+      document.querySelector("main h1");
+    if (!pageHeading) return "";
+    var pageTitle = plainText(pageHeading.textContent);
+    // "S17 §5 — Organisation" → "Organisation"
+    return pageTitle.replace(/^(?:S17|G3)\s*§\s*\d+\s*[—–-]?\s*/i, "").trim() || pageTitle;
+  }
+
+  function sectionTitleFor(block, policy) {
+    // Main cart title = nearest subsection heading, e.g. "8.1 Management Direction for IT Security".
+    var heading = sectionHeadingFor(block, policy);
+    if (heading) {
+      var title = plainText(heading.textContent);
+      if (title) return title;
+    }
+    var pageName = pageSectionLabel();
+    var page = pageIdentity();
+    if (page && page.doc && page.number && pageName) {
+      return page.number + ". " + pageName;
+    }
+    var pageHeading =
+      document.querySelector(".source-head h1") ||
+      document.querySelector("main h1");
+    return pageHeading ? plainText(pageHeading.textContent) : pageName;
+  }
+
+  function sectionNameFromIndex(item) {
+    var rows = window.SOURCE_INDEX;
+    if (!Array.isArray(rows) || !item) return "";
+    var doc = String(item.doc || "").toUpperCase();
+    var number = String(item.number || "");
+    var href = String(item.href || "").replace(/^\.\//, "").toLowerCase();
+    for (var i = 0; i < rows.length; i++) {
+      var row = rows[i];
+      if (!row) continue;
+      if (doc && number && String(row.doc || "").toUpperCase() === doc && String(row.number) === number) {
+        return String(row.title || "").trim();
+      }
+      if (href && String(row.href || "").toLowerCase() === href) {
+        return String(row.title || "").trim();
+      }
+    }
+    return "";
+  }
+
+  function parentSectionLabel(item) {
+    var doc = item && item.doc ? String(item.doc) : "";
+    var num = item && item.number ? String(item.number) : "";
+    var name = cleanText((item && item.sectionName) || "", 120);
+    if (!name) name = sectionNameFromIndex(item);
+    if (!name) {
+      var stored = String((item && item.title) || "").trim()
+        .replace(/\s*\(match\s+\d+\s+of\s+\d+\)\s*$/i, "")
+        .trim();
+      if (/^(?:S17|G3)\s*§\s*\d+/i.test(stored)) {
+        name = stored.replace(/^(?:S17|G3)\s*§\s*\d+\s*[.—–-]?\s*/i, "").trim();
+      } else if (/^\d+\.\s+\S/.test(stored)) {
+        // "8. IT SECURITY POLICIES" → page-level name fallback when index is not ready yet
+        name = stored.replace(/^\d+\.\s+/, "").trim();
+      }
+    }
+    if (doc && num && name) return doc + " §" + num + ". " + name;
+    if (doc && num) return doc + " §" + num;
+    return name;
+  }
+
+  function enrichSectionNames() {
+    var updated = false;
+    items.forEach(function (item) {
+      if (item.sectionName) return;
+      var name = sectionNameFromIndex(item);
+      if (!name) return;
+      item.sectionName = name;
+      updated = true;
+    });
+    if (updated) persist();
+    render();
+  }
+
+  function whenSourceIndexReady(done) {
+    if (window.SOURCE_INDEX) {
+      done();
+      return;
+    }
+    var tries = 0;
+    var timer = window.setInterval(function () {
+      tries += 1;
+      if (window.SOURCE_INDEX || tries > 60) {
+        window.clearInterval(timer);
+        done();
+      }
+    }, 50);
+  }
+
+  function cartTitle(item) {
+    // Bold link = subsection title (not the parent G3/S17 § label).
+    var title = String((item && item.title) || "").trim()
+      .replace(/\s*\(match\s+\d+\s+of\s+\d+\)\s*$/i, "")
+      .trim();
+    if (/^(?:S17|G3)\s*§\s*\d+/i.test(title)) {
+      return title.replace(/^(?:S17|G3)\s*§\s*\d+\s*[.—–-]?\s*/i, "").trim() || title;
+    }
+    return title || parentSectionLabel(item);
+  }
+
+  function sectionAnchorFor(block, policy) {
+    var cur = block;
+    var guard = 0;
+    while (cur && policy.contains(cur) && guard < 500) {
+      if (
+        isSectionHeading(cur) &&
+        cur.id &&
+        /^[A-Za-z0-9_-]{1,64}$/.test(cur.id)
+      ) {
+        return cur.id;
+      }
+      cur = cur.previousElementSibling;
+      guard += 1;
+    }
+    return anchorOf(block, policy);
+  }
+
+  function selectionOccurrence(heading, policy, needle, range) {
+    if (!policy || !needle || !range) return "";
+    var roots = [];
+    if (heading && policy.contains(heading)) {
+      var startEl = elementOf(range.startContainer);
+      var inHeading = !!(startEl && heading.contains(startEl));
+      if (inHeading) {
+        roots.push(heading);
+      } else {
+        var sib = heading.nextElementSibling;
+        while (sib && policy.contains(sib) && !isSectionHeading(sib)) {
+          roots.push(sib);
+          sib = sib.nextElementSibling;
+        }
+      }
+    } else {
+      roots.push(policy);
+    }
+    var occ = 0;
+    for (var r = 0; r < roots.length; r += 1) {
+      var walker = document.createTreeWalker(roots[r], NodeFilter.SHOW_TEXT);
+      var node;
+      while ((node = walker.nextNode())) {
+        var value = String(node.nodeValue || "");
+        var lower = value.toLowerCase();
+        var from = 0;
+        var want = needle.toLowerCase();
+        while (from <= lower.length - want.length) {
+          var at = lower.indexOf(want, from);
+          if (at < 0) break;
+          occ += 1;
+          try {
+            var probe = document.createRange();
+            probe.setStart(node, at);
+            probe.setEnd(node, at + needle.length);
+            if (
+              range.compareBoundaryPoints(Range.END_TO_START, probe) > 0 &&
+              range.compareBoundaryPoints(Range.START_TO_END, probe) < 0
+            ) {
+              return String(occ);
+            }
+          } catch (err) {}
+          from = at + Math.max(1, want.length);
+        }
+      }
+    }
+    return occ ? "1" : "";
+  }
+
+  function contextSnippet(source, highlight, beforeCount, afterCount) {
+    var hay = plainText(source);
+    var needle = plainText(highlight);
+    if (!needle) return hay;
+    if (!hay) return needle;
+    var at = hay.toLowerCase().indexOf(needle.toLowerCase());
+    if (at < 0) return needle;
+    var end = at + needle.length;
+    var beforeWords = hay.slice(0, at).trim().split(/\s+/).filter(Boolean);
+    var afterWords = hay.slice(end).trim().split(/\s+/).filter(Boolean);
+    var head = beforeWords.slice(Math.max(0, beforeWords.length - beforeCount)).join(" ");
+    var tail = afterWords.slice(0, afterCount).join(" ");
+    var mid = hay.slice(at, end);
+    var out = "";
+    if (beforeWords.length > beforeCount) out += "\u2026";
+    if (head) out += head + " ";
+    out += mid;
+    if (tail) out += " " + tail;
+    if (afterWords.length > afterCount) out += "\u2026";
+    return out;
+  }
+
   function selectedPassage() {
     var policy = document.querySelector(".policy-text");
     var page = pageIdentity();
@@ -1596,17 +2046,24 @@
     if (!block || !policy.contains(block)) return null;
     var passage = passageFor(block, policy);
     if (!passage.text) return null;
-    var title = passage.number ? passage.number + " — " + passage.text : passage.text;
+    var heading = sectionHeadingFor(block, policy);
+    var title = sectionTitleFor(block, policy);
+    if (!title) return null;
+    var anchor = sectionAnchorFor(block, policy) || passage.anchor;
+    var n = selectionOccurrence(heading, policy, text, range);
     return cleanItem({
       href: page.href,
       find: text,
+      n: n,
       title: title,
-      snippet: text,
+      snippet: contextSnippet(passage.text, text, 5, 5),
       clause: passage.number,
       clauseText: passage.text,
-      anchor: passage.anchor,
+      anchor: anchor,
       doc: page.doc,
-      number: page.number
+      number: page.number,
+      sectionName: sectionNameFromIndex(page) || pageSectionLabel() || "",
+      addedAt: Date.now()
     });
   }
 
@@ -1620,9 +2077,7 @@
     var saved = indexOf(item.id) >= 0;
     selectAdd.textContent = saved ? "Already in the cart" : "Add highlight to cart";
     selectAdd.disabled = saved;
-    selectNote.textContent = item.clause
-      ? "Saves the highlight with clause " + item.clause + "."
-      : "Saves the highlight with this passage.";
+    selectNote.textContent = "Saves the highlight under this section title.";
     selectMenu.hidden = false;
     selectMenu.style.left = "0px";
     selectMenu.style.top = "0px";
@@ -1704,7 +2159,7 @@
       addFloat.classList.remove("is-ready");
       addFloat.classList.remove("is-following");
       addFloat.setAttribute("aria-pressed", "false");
-      addFloat.setAttribute("aria-label", "Select words in the source with the cursor, then add that clause to the cart");
+      addFloat.setAttribute("aria-label", "Select words in the source with the cursor, then add the highlight to the cart");
       return;
     }
     var saved = indexOf(item.id) >= 0;
@@ -1715,8 +2170,8 @@
     addFloat.setAttribute("aria-pressed", saved ? "true" : "false");
     addFloat.setAttribute("title", saved ? "Added" : ADD_FLOAT_LABEL);
     addFloat.setAttribute("aria-label", saved
-      ? "Added to the cart, clause " + (item.clause || "text")
-      : "Highlight and add to cart, clause " + (item.clause || "text"));
+      ? "Added to the cart under “" + item.title + "”"
+      : "Highlight and add to cart under “" + item.title + "”");
     queuePlaceAddFloat();
   }
 
@@ -1998,6 +2453,7 @@
   closeBtn.addEventListener("click", closePanel);
   pdfBtn.addEventListener("click", printPdf);
   csvBtn.addEventListener("click", downloadCsv);
+  clearBtn.addEventListener("click", clearAll);
   document.addEventListener("keydown", function (event) {
     if (event.key === "Escape" && !panel.hidden && selectMenu.hidden) closePanel();
   });
@@ -2018,5 +2474,7 @@
     remove: remove
   };
 
+  if (sortMode === "section") items.sort(compareBySection);
   render();
+  whenSourceIndexReady(enrichSectionNames);
 })();
