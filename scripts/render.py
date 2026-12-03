@@ -793,14 +793,28 @@ def quiz_page(quiz):
 
 
 def matrix_cell(text):
-    """Render an Appendix C cell. Exact G3 wording; lettered items stay as separate blocks."""
+    """Render an Appendix C cell as a lettered list with exact G3 wording."""
     value = str(text or "")
     if value == "—":
         return "—"
     parts = [part.strip() for part in value.split("\n\n") if part.strip()]
     if not parts:
         return esc(value)
-    return "".join(f'<p class="matrix-control">{esc(part)}</p>' for part in parts)
+    items = []
+    for part in parts:
+        match = re.match(r"^([a-z])\)\s*(.*)$", part, flags=re.DOTALL)
+        if match:
+            letter, body = match.group(1), match.group(2).strip()
+            items.append(
+                f'<li class="matrix-control" data-mark="{esc(letter)}">'
+                f'<span class="matrix-control-text">{esc(body)}</span></li>'
+            )
+        else:
+            items.append(
+                f'<li class="matrix-control">'
+                f'<span class="matrix-control-text">{esc(part)}</span></li>'
+            )
+    return f'<ul class="matrix-controls">{"".join(items)}</ul>'
 
 
 def matrix_main():

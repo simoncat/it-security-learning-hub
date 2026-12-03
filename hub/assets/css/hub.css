@@ -484,11 +484,34 @@ html.hub-search-open { overflow: hidden; }
   color: var(--navy);
   min-width: 11rem;
 }
+.matrix tbody td {
+  text-align: justify;
+  hyphens: auto;
+}
+.matrix-controls {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
 .matrix-control {
+  display: grid;
+  grid-template-columns: 1.35rem minmax(0, 1fr);
+  column-gap: 0.4rem;
   margin: 0 0 0.65rem;
   line-height: 1.45;
+  text-align: justify;
 }
 .matrix-control:last-child { margin-bottom: 0; }
+.matrix-control::before {
+  content: attr(data-mark) ")";
+  font-weight: 700;
+  color: var(--navy);
+  text-align: left;
+}
+.matrix-control-text {
+  min-width: 0;
+  text-align: justify;
+}
 .sidenav summary {
   font-weight: 700;
   cursor: pointer;
