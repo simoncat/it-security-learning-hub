@@ -114,7 +114,7 @@ def side_groups(rel):
         ("core2/index.html", "Quizzes"),
         ("core3/index.html", "Q&A"),
         ("core4/index.html", "Source"),
-        ("app-c-matrix.html", "App C matrix"),
+        ("core4/g3/appendix-c.html", "Appendix C"),
         ("gap-template.html", "Gap template"),
         ("cheatsheets/index.html", "Cheat sheets"),
         ("walkthroughs/index.html", "Walkthroughs"),
@@ -294,7 +294,7 @@ def home_page(h, esc, legend, guide):
   <li class="flow-appc">App C<small>Tier 2 and Tier 3 only</small></li>
 </ol>
 {legend}
-<p class="fine">Also: <a href="{h("app-c-matrix.html")}">Appendix C matrix</a> · <a href="{h("gap-template.html")}">Gap template</a> · <a href="{h("cheatsheets/index.html")}">Cheat sheets</a> · <a href="{h("walkthroughs/index.html")}">Walkthroughs</a></p>
+<p class="fine">Also: <a href="{h("core4/g3/appendix-c.html")}">Appendix C</a> · <a href="{h("gap-template.html")}">Gap template</a> · <a href="{h("cheatsheets/index.html")}">Cheat sheets</a> · <a href="{h("walkthroughs/index.html")}">Walkthroughs</a></p>
 """
 
 
@@ -323,7 +323,7 @@ def new_joiners_page(h, esc, legend, guide):
         ]),
         ("NJ4", "Tiered Security Controls", "Tier 1, 2, and 3, and when Appendix C appears.", [
             ("core1/tier-appc.html", "Tier and App C"),
-            ("app-c-matrix.html", "App C matrix (skim)"),
+            ("core4/g3/appendix-c.html", "Appendix C (skim)"),
             ("core2/quiz-app-c.html", "App C quiz"),
         ]),
         ("NJ5", "Role", "Pick the role closest to the work you will do, then one walkthrough.", [
@@ -409,7 +409,7 @@ def spine_page(h, esc):
   <li><a href="{h("core1/modality.html#DEC-MOD-02")}">Should · implement whenever possible</a></li>
   <li><a href="{h("core1/modality.html#DEC-MOD-03")}">May · desirable</a></li>
   <li><a href="{h("core1/tier-appc.html")}">Tier 1 · Tier 2 · Tier 3</a></li>
-  <li><a href="{h("app-c-matrix.html")}"><span class="badge badge-appc">App C</span> Tier 2 and Tier 3 · Tier 3 inherits Tier 2</a></li>
+  <li><a href="{h("core4/g3/appendix-c.html")}"><span class="badge badge-appc">App C</span> Tier 2 and Tier 3 · Tier 3 inherits Tier 2</a></li>
 </ul>
 """
     stages = []
@@ -754,11 +754,11 @@ def appendix_page(h, esc, rows_html, back_links):
   <p class="fine">Control text below is the exact wording from G3 v10.2 Appendix C (Digital Policy Office, April 2025). Learning aid only — authoritative publication remains the official G3 PDF.</p>
 </header>
 <p id="inheritance" class="callout"><strong>Tier 3 includes Tier 2.</strong> The security controls for Tier 2 information systems <span class="modal modal-shall" title="Shall — mandatory — must do">shall</span> also be adopted by Tier 3 information systems.</p>
-<p>The following more stringent security controls <span class="modal modal-shall" title="Shall — mandatory — must do">shall</span> be adopted by Tier 2 and Tier 3 information systems respectively to achieve classified protection of IT security for information systems according to their system classifications.</p>
+<p>The following more stringent security controls <span class="modal modal-shall" title="Shall — mandatory — must do">shall</span> be adopted by Tier 2 and Tier 3 information systems respectively to achieve classified protection of IT security for information systems according to their system classifications. Baseline S17/G3 still applies to Tier 1, and it still applies underneath Tier 2 and Tier 3.</p>
 {rows_html}
 <h2>Back to curated pages</h2>
 <ul>{backs}</ul>
-<p><a href="{h("app-c-matrix.html")}">Open the filterable matrix</a></p>
+<p><a href="{h("core2/quiz-app-c.html")}">App C quiz</a> · <a href="{h("cheatsheets/tier.html")}">Tier cheat sheet</a></p>
 """
 
 
@@ -1186,7 +1186,7 @@ def glossary_page(h, esc):
 {az}
 
 <h2 id="related-aids">Related aids</h2>
-<p><a href="{h("core1/modality.html")}">Modality aids</a> · <a href="{h("app-c-matrix.html")}">Appendix C matrix</a> · <a href="{h("core1/policy-stack.html")}">Policy stack aids</a> · <a href="{h("core4/index.html")}">Source lookup</a> · <a href="{h("core1/cia.html")}">CIA aids</a> · <a href="{h("core1/tier-appc.html")}">Tier and Appendix C aids</a> · <a href="{h("core1/accountability.html")}">Accountability aids</a> · <a href="{h("core1/org-structure.html")}">Organisation aids</a></p>
+<p><a href="{h("core1/modality.html")}">Modality aids</a> · <a href="{h("core4/g3/appendix-c.html")}">Appendix C</a> · <a href="{h("core1/policy-stack.html")}">Policy stack aids</a> · <a href="{h("core4/index.html")}">Source lookup</a> · <a href="{h("core1/cia.html")}">CIA aids</a> · <a href="{h("core1/tier-appc.html")}">Tier and Appendix C aids</a> · <a href="{h("core1/accountability.html")}">Accountability aids</a> · <a href="{h("core1/org-structure.html")}">Organisation aids</a></p>
 <p class="fine">Learning aid only. Prefer the official PDF when a definition must be exact.</p>
 """
 
