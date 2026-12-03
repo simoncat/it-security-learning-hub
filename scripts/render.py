@@ -840,7 +840,7 @@ def appendix_matrix_block():
   <button type="button" class="btn btn-primary" data-action="print">Print this matrix</button>
 </div>
 <table class="matrix" id="appc-matrix">
-  <caption>G3 Appendix C — exact control wording</caption>
+  <caption>G3 Appendix C</caption>
   <thead><tr><th>Area</th><th class="col-tier2">Tier 2 (also required for Tier 3)</th><th class="col-tier3">Tier 3 only</th></tr></thead>
   <tbody>{''.join(rows)}</tbody>
 </table>
