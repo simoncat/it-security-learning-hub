@@ -799,7 +799,7 @@ def matrix_cell(text):
         return "—"
     parts = [part.strip() for part in value.split("\n\n") if part.strip()]
     if not parts:
-        return esc(value)
+        return mark_modals(esc(value))
     items = []
     for part in parts:
         match = re.match(r"^([a-z])\)\s*(.*)$", part, flags=re.DOTALL)
@@ -807,12 +807,12 @@ def matrix_cell(text):
             letter, body = match.group(1), match.group(2).strip()
             items.append(
                 f'<li class="matrix-control" data-mark="{esc(letter)}">'
-                f'<span class="matrix-control-text">{esc(body)}</span></li>'
+                f'<span class="matrix-control-text">{mark_modals(esc(body))}</span></li>'
             )
         else:
             items.append(
                 f'<li class="matrix-control">'
-                f'<span class="matrix-control-text">{esc(part)}</span></li>'
+                f'<span class="matrix-control-text">{mark_modals(esc(part))}</span></li>'
             )
     return f'<ul class="matrix-controls">{"".join(items)}</ul>'
 
@@ -832,7 +832,7 @@ def matrix_main():
         options.append(f'<option value="{row["section"]}">Section {row["section"]}</option>')
     return f"""
 <h1>Appendix C — Tier 2 and Tier 3</h1>
-<p class="lede" id="inheritance">The following more stringent security controls shall be adopted by Tier 2 and Tier 3 information systems respectively to achieve classified protection of IT security for information systems according to their system classifications. The security controls for Tier 2 information systems shall also be adopted by Tier 3 information systems.</p>
+<p class="lede" id="inheritance">{mark_modals(esc("The following more stringent security controls shall be adopted by Tier 2 and Tier 3 information systems respectively to achieve classified protection of IT security for information systems according to their system classifications. The security controls for Tier 2 information systems shall also be adopted by Tier 3 information systems."))}</p>
 <div class="callout">Exact control wording from G3 v10.2 Appendix C. Baseline S17/G3 still applies to Tier 1, and it still applies underneath Tier 2 and Tier 3. Learning aid only — authoritative text remains the official G3 PDF.</div>
 <div class="toolbar no-print">
   <button type="button" class="btn btn-ghost" data-tier-filter="2" aria-pressed="false">Tier 2 controls</button>
