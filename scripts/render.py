@@ -825,7 +825,8 @@ def matrix_main():
         rows.append(
             f'<tr id="area-{row["section"]}" data-section="{row["section"]}" data-tier2="{t2_flag}" data-tier3="{t3_flag}">'
             f'<th scope="row">{esc(row["area"])}</th>'
-            f'<td>{matrix_cell(row["t2"])}</td><td>{matrix_cell(row["t3"])}</td></tr>'
+            f'<td class="col-tier2">{matrix_cell(row["t2"])}</td>'
+            f'<td class="col-tier3">{matrix_cell(row["t3"])}</td></tr>'
         )
     options = ['<option value="all">All sections</option>']
     for row in MATRIX:
@@ -843,7 +844,7 @@ def matrix_main():
 </div>
 <table class="matrix" id="appc-matrix">
   <caption>G3 Appendix C — exact control wording</caption>
-  <thead><tr><th>Area</th><th>Tier 2 (also required for Tier 3)</th><th>Tier 3 only</th></tr></thead>
+  <thead><tr><th>Area</th><th class="col-tier2">Tier 2 (also required for Tier 3)</th><th class="col-tier3">Tier 3 only</th></tr></thead>
   <tbody>{''.join(rows)}</tbody>
 </table>
 <p><a href="{href("core2/quiz-app-c.html")}">App C quiz</a> · <a href="{href("cheatsheets/tier.html")}">Tier cheat sheet</a> · <a href="{href("core4/g3/appendix-c.html")}">Appendix C source</a></p>

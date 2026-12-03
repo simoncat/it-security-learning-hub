@@ -1024,6 +1024,8 @@ th, td { border: 1px solid var(--line); padding: 0.5rem 0.6rem; text-align: left
 th { background: var(--navy); color: #fff; font-weight: 650; }
 caption { text-align: left; font-weight: 700; color: var(--navy); margin-bottom: 0.35rem; }
 .matrix tr.is-hidden { display: none; }
+/* Tier 2 filter: drop the "Tier 3 only" column; Tier 3 filter keeps both. */
+.matrix.is-tier2-view .col-tier3 { display: none; }
 
 .steps { list-style: none; margin: 0; padding: 0; counter-reset: step; }
 .step {
