@@ -138,7 +138,6 @@ TOP = [
     ("core2/index.html", "Quizzes"),
     ("core3/index.html", "Q&A"),
     ("core4/index.html", "Source"),
-    ("core4/g3/appendix-c.html", "App C"),
     ("glossary.html", "Glossary"),
     ("about.html", "About"),
 ]
