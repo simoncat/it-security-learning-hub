@@ -19,7 +19,6 @@ from pages_new import (
     PACKS,
     PAGES,
     STAGES,
-    about_page,
     all_cards,
     appendix_page,
     catalogue,
@@ -140,7 +139,6 @@ TOP = [
     ("core4/index.html", "Source"),
     ("app-c-matrix.html", "App C"),
     ("glossary.html", "Glossary"),
-    ("about.html", "About"),
 ]
 
 
@@ -473,7 +471,6 @@ def write_page(rel, title, page_id, crumbs, source, main, extra_scripts=None):
       <p>{esc(DISCLAIMER)}</p>
       <nav aria-label="Footer">
         <a href="{href("glossary.html")}">Glossary</a>
-        <a href="{href("about.html")}">About and versions</a>
         <a href="{href("governance.html")}">Content governance</a>
         <a href="{href("start/new-joiners.html")}">New joiners</a>
       </nav>
@@ -1309,7 +1306,6 @@ def write_hub_search_index(sections):
         ("core4/index.html", "Source lookup", "S17 and G3 section wording"),
         ("app-c-matrix.html", "Appendix C matrix", "Tier 2 and Tier 3 extra controls"),
         ("glossary.html", "Glossary", "Official InfoSec and hub terms A to Z"),
-        ("about.html", "About this hub", "Versions accessibility and purpose"),
         ("governance.html", "Governance and updates", "How the hub is maintained"),
         ("path/foundation.html", "Fundamentals path", "New joiner fundamentals checklist"),
         ("path/apply.html", "Apply and close gaps", "Gap closing path"),
@@ -1378,10 +1374,6 @@ def sections_main():
 
 def gov_main():
     return gov_page(href)
-
-
-def about_main():
-    return about_page(esc, VERSION, DISCLAIMER)
 
 
 def clause_index(blocks):
@@ -1532,7 +1524,6 @@ def main():
         "S17 §4 · G3 §4 · Hub map",
         lambda: glossary_page(href, esc),
     )
-    emit("about.html", "About", "P-ABOUT", home + [("about.html", "About")], "S17 v8.2; G3 v10.2", about_main)
     emit("governance.html", "Governance", "P-GOV", home + [("governance.html", "Governance")], "Hub map §7", gov_main)
 
     core1 = home + [("core1/index.html", "Aids")]

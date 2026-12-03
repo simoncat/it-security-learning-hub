@@ -1191,34 +1191,6 @@ def glossary_page(h, esc):
 """
 
 
-def about_page(esc, version, disclaimer):
-    return f"""
-<h1>About this hub</h1>
-<p>The HKSARG IT Security Learning Hub is a static learning aid for bureau and department staff. It is aligned to Baseline IT Security Policy [S17] version 8.2 and IT Security Guidelines [G3] version 10.2, issued by the Digital Policy Office in April 2025.</p>
-<p>{esc(version)}</p>
-<h2>How to use it</h2>
-<ol>
-  <li>New joiners follow fundamentals, then framework and accountability.</li>
-  <li>Current staff filter by role, system lifecycle, and need.</li>
-  <li>Read a decision aid before the long text. Open the source pages when you need the section itself.</li>
-  <li>Order is S17, then G3, then Appendix C only for Tier 2 or Tier 3. Shall first. Not every word.</li>
-</ol>
-<h2>Versions</h2>
-<ul>
-  <li>Hub v0.1-MVP, last reviewed 2026-10-26.</li>
-  <li>S17 v8.2 and G3 v10.2, April 2025. Assumed if the PDFs were not re-checked for this build.</li>
-</ul>
-<h2>Accessibility</h2>
-<p>The target is WCAG 2.1 AA: text contrast, visible focus, a logical heading order, and keyboard access to the overview, filters, and quizzes. Pages are English only.</p>
-<h2>What this hub will not do</h2>
-<ul>
-  <li>No login, no staff roster, and no completion record on a server.</li>
-  <li>A tick is a private note in one browser. It is not evidence and not a signature.</li>
-</ul>
-<p>{esc(disclaimer)}</p>
-"""
-
-
 def gov_page(h):
     return f"""
 <h1>Governance and updates</h1>
