@@ -559,7 +559,7 @@
         "applicability_text": "Tiers 2 and 3. All roles that operate or assure those systems.",
         "prerequisites": "The tier is confirmed, or you are explicitly working a proposal and have labelled it as a proposal.",
         "modality": "shall",
-        "implementation_guidance": "Open the App C matrix, keep every Tier 2 row if the system is Tier 2 or Tier 3, and add Tier 3-only rows only for Tier 3. Confirm the wording in G3 Appendix C.",
+        "implementation_guidance": "Open G3 Appendix C, keep every Tier 2 row if the system is Tier 2 or Tier 3, and add Tier 3-only rows only for Tier 3. Confirm the wording on that page.",
         "policy_cite": [
           "G3 Appendix C",
           "S17 §4",
@@ -985,7 +985,7 @@
         "applicability_text": "Tier 3 only for this extra. Roles 4 and 5.",
         "prerequisites": "The tier is confirmed as Tier 3, or clearly marked as a proposal.",
         "modality": "shall",
-        "implementation_guidance": "Confirm the row on the App C matrix and in G3 Appendix C. Baseline §7 still applies.",
+        "implementation_guidance": "Confirm the row on G3 Appendix C. Baseline §7 still applies.",
         "policy_cite": [
           "G3 Appendix C",
           "S17 §7",
@@ -2014,7 +2014,7 @@
         "applicability_text": "Tiers 2 and 3. Roles 2 and 4.",
         "prerequisites": "The tier is confirmed.",
         "modality": "shall",
-        "implementation_guidance": "Walk the App C matrix row for operations. Do not treat this card as a substitute for the appendix wording.",
+        "implementation_guidance": "Walk the G3 Appendix C row for operations. Do not treat this card as a substitute for the appendix wording.",
         "policy_cite": [
           "G3 Appendix C",
           "S17 §14",
@@ -2359,7 +2359,7 @@
         "applicability_text": "Tiers 2 and 3. Roles 3 and 4.",
         "prerequisites": "The tier is confirmed or explicitly proposed.",
         "modality": "shall",
-        "implementation_guidance": "Open the App C matrix at the acquisition row and G3 Appendix C. Keep the baseline §16 work either way.",
+        "implementation_guidance": "Open G3 Appendix C at the acquisition row. Keep the baseline §16 work either way.",
         "policy_cite": [
           "G3 Appendix C",
           "S17 §16",
