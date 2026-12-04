@@ -19,7 +19,6 @@ from pages_new import (
     PACKS,
     PAGES,
     STAGES,
-    about_page,
     all_cards,
     appendix_page,
     catalogue,
@@ -138,9 +137,7 @@ TOP = [
     ("core2/index.html", "Quizzes"),
     ("core3/index.html", "Q&A"),
     ("core4/index.html", "Source"),
-    ("app-c-matrix.html", "App C"),
     ("glossary.html", "Glossary"),
-    ("about.html", "About"),
 ]
 
 
@@ -473,7 +470,6 @@ def write_page(rel, title, page_id, crumbs, source, main, extra_scripts=None):
       <p>{esc(DISCLAIMER)}</p>
       <nav aria-label="Footer">
         <a href="{href("glossary.html")}">Glossary</a>
-        <a href="{href("about.html")}">About and versions</a>
         <a href="{href("governance.html")}">Content governance</a>
         <a href="{href("start/new-joiners.html")}">New joiners</a>
       </nav>
@@ -680,7 +676,7 @@ def role_main(role):
 <div class="quick"><strong>Quick win.</strong> {esc(role["quick"])}</div>
 <div data-checklist>{clusters}</div>
 <p>Suggested walkthrough: {esc(role["walk"])} <a href="{href(f"walkthroughs/role-{role['n']}.html")}">Open the step cards</a>.</p>
-<p><a href="{href(f"core2/quiz-role-{role['n']}.html")}">Self-check</a> · <a href="{href("path/apply.html")}">Apply and close gaps</a> · <a href="{href("app-c-matrix.html")}">App C matrix</a> · <a href="{href(f"walkthroughs/role-{role['n']}.html")}">Walkthrough</a></p>
+<p><a href="{href(f"core2/quiz-role-{role['n']}.html")}">Self-check</a> · <a href="{href("path/apply.html")}">Apply and close gaps</a> · <a href="{href("core4/g3/appendix-c.html")}">Appendix C</a> · <a href="{href(f"walkthroughs/role-{role['n']}.html")}">Walkthrough</a></p>
 """
 
 
@@ -707,7 +703,7 @@ def apply_main():
   <thead><tr><th>Role</th><th>Suggested walkthrough</th><th>Page</th></tr></thead>
   <tbody>{''.join(rows)}</tbody>
 </table>
-<p><a href="{href("app-c-matrix.html")}">App C matrix</a> · <a href="{href("gap-template.html")}">Gap template</a> · <a href="{href("core2/quiz-app-c.html")}">App C quiz</a></p>
+<p><a href="{href("core4/g3/appendix-c.html")}">Appendix C</a> · <a href="{href("gap-template.html")}">Gap template</a> · <a href="{href("core2/quiz-app-c.html")}">App C quiz</a></p>
 """
 
 
@@ -792,22 +788,47 @@ def quiz_page(quiz):
 """
 
 
-def matrix_main():
+def matrix_cell(text):
+    """Render an Appendix C cell as a lettered list with exact G3 wording."""
+    value = str(text or "")
+    if value == "—":
+        return "—"
+    parts = [part.strip() for part in value.split("\n\n") if part.strip()]
+    if not parts:
+        return mark_modals(esc(value))
+    items = []
+    for part in parts:
+        match = re.match(r"^([a-z])\)\s*(.*)$", part, flags=re.DOTALL)
+        if match:
+            letter, body = match.group(1), match.group(2).strip()
+            items.append(
+                f'<li class="matrix-control" data-mark="{esc(letter)}">'
+                f'<span class="matrix-control-text">{mark_modals(esc(body))}</span></li>'
+            )
+        else:
+            items.append(
+                f'<li class="matrix-control">'
+                f'<span class="matrix-control-text">{mark_modals(esc(part))}</span></li>'
+            )
+    return f'<ul class="matrix-controls">{"".join(items)}</ul>'
+
+
+def appendix_matrix_block():
+    """Filterable Appendix C matrix used on core4/g3/appendix-c.html."""
     rows = []
     for row in MATRIX:
         t2_flag = "0" if row["t2"] == "—" else "1"
         t3_flag = "0" if row["t3"] == "—" else "1"
         rows.append(
             f'<tr id="area-{row["section"]}" data-section="{row["section"]}" data-tier2="{t2_flag}" data-tier3="{t3_flag}">'
-            f'<th scope="row">{esc(row["area"])}</th><td>{esc(row["t2"])}</td><td>{esc(row["t3"])}</td></tr>'
+            f'<th scope="row">{esc(row["area"])}</th>'
+            f'<td class="col-tier2">{matrix_cell(row["t2"])}</td>'
+            f'<td class="col-tier3">{matrix_cell(row["t3"])}</td></tr>'
         )
     options = ['<option value="all">All sections</option>']
     for row in MATRIX:
         options.append(f'<option value="{row["section"]}">Section {row["section"]}</option>')
     return f"""
-<h1>Appendix C — Tier 2 and Tier 3</h1>
-<p class="lede" id="inheritance">Tier 3 includes Tier 2. Every Tier 2 Appendix C control also applies to Tier 3. Then add the Tier 3-only column. Always verify the row against the official G3 Appendix C text.</p>
-<div class="callout">This is a learning map, not a reproduction of the appendix. Baseline S17/G3 still applies to Tier 1, and it still applies underneath Tier 2 and Tier 3.</div>
 <div class="toolbar no-print">
   <button type="button" class="btn btn-ghost" data-tier-filter="2" aria-pressed="false">Tier 2 controls</button>
   <button type="button" class="btn btn-ghost" data-tier-filter="3" aria-pressed="true">Tier 3 controls (In addition to Tier 2 controls)</button>
@@ -816,11 +837,10 @@ def matrix_main():
   <button type="button" class="btn btn-primary" data-action="print">Print this matrix</button>
 </div>
 <table class="matrix" id="appc-matrix">
-  <caption>G3 Appendix C learning map</caption>
-  <thead><tr><th>Area</th><th>Tier 2 (also required for Tier 3)</th><th>Tier 3 only</th></tr></thead>
+  <caption>G3 Appendix C</caption>
+  <thead><tr><th>Area</th><th class="col-tier2">Tier 2 (also required for Tier 3)</th><th class="col-tier3">Tier 3 only</th></tr></thead>
   <tbody>{''.join(rows)}</tbody>
 </table>
-<p><a href="{href("core2/quiz-app-c.html")}">App C quiz</a> · <a href="{href("cheatsheets/tier.html")}">Tier cheat sheet</a> · <a href="{href("core4/g3/appendix-c.html")}">Appendix C source map</a></p>
 """
 
 
@@ -1307,9 +1327,8 @@ def write_hub_search_index(sections):
         ("core2/index.html", "Quizzes", "Self-checks with a rationale for each answer"),
         ("core3/index.html", "Q&A", "Enquiry-style answers"),
         ("core4/index.html", "Source lookup", "S17 and G3 section wording"),
-        ("app-c-matrix.html", "Appendix C matrix", "Tier 2 and Tier 3 extra controls"),
+        ("core4/g3/appendix-c.html", "G3 Appendix C", "Tier 2 and Tier 3 extra controls"),
         ("glossary.html", "Glossary", "Official InfoSec and hub terms A to Z"),
-        ("about.html", "About this hub", "Versions accessibility and purpose"),
         ("governance.html", "Governance and updates", "How the hub is maintained"),
         ("path/foundation.html", "Fundamentals path", "New joiner fundamentals checklist"),
         ("path/apply.html", "Apply and close gaps", "Gap closing path"),
@@ -1380,10 +1399,6 @@ def gov_main():
     return gov_page(href)
 
 
-def about_main():
-    return about_page(esc, VERSION, DISCLAIMER)
-
-
 def clause_index(blocks):
     found = []
     seen = set()
@@ -1426,18 +1441,7 @@ def curated_links(path):
 
 
 def appendix_rows():
-    rows = []
-    for row in MATRIX:
-        rows.append(
-            f'<tr id="area-{esc(row["section"])}">'
-            f'<th scope="row">{esc(row["area"])}</th>'
-            f'<td>{esc(row["t2"])}</td><td>{esc(row["t3"])}</td></tr>'
-        )
-    return (
-        '<table class="matrix"><caption>Appendix C learning map. Tier 3 inherits every Tier 2 control.</caption>'
-        "<thead><tr><th>Area</th><th>Tier 2 (also required for Tier 3)</th><th>Tier 3 only</th></tr></thead>"
-        f"<tbody>{''.join(rows)}</tbody></table>"
-    )
+    return appendix_matrix_block()
 
 
 def collect_ids():
@@ -1532,7 +1536,6 @@ def main():
         "S17 §4 · G3 §4 · Hub map",
         lambda: glossary_page(href, esc),
     )
-    emit("about.html", "About", "P-ABOUT", home + [("about.html", "About")], "S17 v8.2; G3 v10.2", about_main)
     emit("governance.html", "Governance", "P-GOV", home + [("governance.html", "Governance")], "Hub map §7", gov_main)
 
     core1 = home + [("core1/index.html", "Aids")]
@@ -1684,7 +1687,6 @@ def main():
         apply_main,
     )
 
-    emit("app-c-matrix.html", "App C matrix", "P-APPC", home + [("app-c-matrix.html", "App C")], "G3 Appendix C", matrix_main)
     emit("gap-template.html", "Gap template", "P-GAP", home + [("gap-template.html", "Gap template")], "Hub map §3.6", gap_main)
 
     cheats = home + [("cheatsheets/index.html", "Cheat sheets")]

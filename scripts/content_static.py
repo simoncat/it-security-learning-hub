@@ -388,13 +388,86 @@ WALKS = [
     },
 ]
 
+# Exact control wording from G3 v10.2 Appendix C (Digital Policy Office, April 2025).
+# Letter labels and sentence text follow the official appendix; “—” means no App C row for that tier.
 MATRIX = [
-    {"section": "5", "area": "Organisation (G3 §5)", "t2": "—", "t3": "A steering committee with senior management and the DITSO, meeting regularly, with outcomes and roles recorded. At least one IT security management unit member holds a recognised certification."},
-    {"section": "7", "area": "Risk (G3 §7)", "t2": "—", "t3": "Use the IT security risk management framework. Keep risk registers that record the risk, likelihood, severity, mitigation, and monitoring."},
-    {"section": "9", "area": "Human resources (G3 §9)", "t2": "—", "t3": "A structured training programme for staff. Include vendors, contractors, and service providers where feasible, or put the training duty in the contract."},
-    {"section": "11", "area": "Access (G3 §11)", "t2": "An independent privileged-account check at least every six months. Administrative procedures if technology cannot limit privileged data access. Strong password policy, including on systems that could affect the Tier 2 system. MFA for interactive privileged logon where feasible.", "t3": "—"},
-    {"section": "14", "area": "Operations (G3 §14)", "t2": "Local and off-site backup, stored securely away from the equipment. A documented capacity plan. An end-of-support migration plan at least six months ahead. Patch known vulnerabilities as soon as possible, typically within a month; if not, tell the DITSO and update monthly until fixed.", "t3": "24×7 security monitoring that correlates multiple sources, of a SIEM class, including continuous detection and response."},
-    {"section": "16", "area": "Development (G3 §16)", "t2": "Shift-left, including secure coding and design-stage security reviews. The pre-production security risk assessment checks that review follow-ups were done. Harden before production and use that build as the baseline.", "t3": "—"},
-    {"section": "19", "area": "Continuity (G3 §19)", "t2": "A documented IT contingency plan for disaster or emergency, tested and tied to the business continuity plan.", "t3": "Enough resilience to avoid disruption of the essential service, tested so failover works."},
-    {"section": "20", "area": "Compliance (G3 §20)", "t2": "Vulnerability scanning at least yearly, before production, and before major change. Penetration testing inside the security risk assessment. Internet-facing Tier 2 systems: penetration testing at least yearly.", "t3": "A security risk assessment at least annually and before production or major change, including vulnerability scanning, an independent accredited penetration test, and configuration and source review. The DITSO endorses it."},
+    {
+        "section": "5",
+        "area": "Government Organisation Structure on Information Security (Section 5)",
+        "t2": "—",
+        "t3": (
+            "a) For B/Ds with Tier 3 information systems, an information security steering committee with the participation of senior management and DITSO shall be set up to ensure adequate resources and attention are devoted to information security. There shall be regular meetings for the information security steering committee. The outcome of the discussion for the committee, including management directive on information security related issues, shall be properly documented to facilitate follow-up actions. The committee’s structure and roles and responsibilities shall also be documented.\n\n"
+            "b) For B/Ds with Tier 3 information systems, at least one of the members of the IT security management unit shall possess at least one of the industry-recognised IT security certifications (e.g. CISA, CISSP, CISP, etc.)."
+        ),
+    },
+    {
+        "section": "7",
+        "area": "Management Responsibilities (Section 7)",
+        "t2": "—",
+        "t3": (
+            "a) For B/Ds with Tier 3 information systems, the B/Ds shall adopt the IT security risk management framework specified in Section 7.2 (c). B/Ds shall maintain risk registers for their Tier 3 information systems. The risk registers shall at least document the IT security risks being identified, the likelihood and severity of the occurrence, the risk mitigation measures and monitoring required."
+        ),
+    },
+    {
+        "section": "9",
+        "area": "Human Resource Security (Section 9)",
+        "t2": "—",
+        "t3": (
+            "a) For B/Ds with Tier 3 information systems, the B/Ds shall formulate an IT security training programme to enable the provision of targeted and structured IT security awareness activities to their staff. The training programme shall also ensure that all personnel involved in the support and operation of Tier 3 information systems, including vendors, contractors and service providers, are familiar with the IT security requirements and the prevailing IT security threats, impacts and mitigation measures. In case it is infeasible to formulate or provide training programmes for vendors, contractors or service providers, B/Ds shall impose contractual obligations on those parties to provide relevant IT security training to their staff."
+        ),
+    },
+    {
+        "section": "11",
+        "area": "Access Control (Section 11)",
+        "t2": (
+            "a) Regular check/audit by an independent party on the usages of privileged accounts shall be conducted at least once every six months to ensure the use of these accounts is for legitimate purposes.\n\n"
+            "b) Administrative procedures shall be adopted to manage the access (e.g. obtaining passwords from a sealed envelope kept by another designated person, login by two staff members using split password) if there is no technical solution to limit the access to data in the systems and applications through privileged accounts.\n\n"
+            "c) The strong password policy as specified Section 11.4(b) shall be enforced. In addition, if any information system, when compromised, could affect the security of Tier 2 information systems (e.g. an information system sharing the same network segment with a Tier 2 information system or specific machines which are allowed to perform administrative functions on Tier 2 information systems), the strong password policy shall also be enforced.\n\n"
+            "d) Multi-factor authentication shall be implemented for any interactive logon to privileged accounts of Tier 2 information systems where technically feasible."
+        ),
+        "t3": "—",
+    },
+    {
+        "section": "14",
+        "area": "Operations Security (Section 14)",
+        "t2": (
+            "a) Local and off-site backups shall be maintained. Off-site data backup shall be stored at a secure and safe location remote from the site of the equipment.\n\n"
+            "b) A capacity management plan shall be in place and documented.\n\n"
+            "c) To mitigate the impact of end-of-support issues of software, a migration plan shall be in place at least six months before the end-of-support date, and the associated security measures shall be in place no later than the end-of-support date.\n\n"
+            "d) All known vulnerabilities shall be fixed as soon as possible, typically within a month after the release of security patches. B/Ds shall perform risk assessments to determine the vulnerability mitigation approach and schedule by considering the potential impact and the possibility of the vulnerabilities being exploited. The risk assessment results shall be properly documented. If the vulnerabilities cannot be mitigated within one month, B/Ds shall inform their DITSOs of the rationale, the associated risks, and the mitigation approach and schedule to enhance the visibility of the vulnerability mitigation status. B/Ds shall also provide monthly interim updates to DITSOs regarding the mitigation status of the vulnerabilities until they are mitigated."
+        ),
+        "t3": (
+            "e) For B/Ds with Tier 3 information systems, the B/Ds shall establish information security monitoring processes which includes 24 x 7 information security surveillance. The information security monitoring processes allows B/Ds to consolidate data from multiple sources (e.g. firewalls, IDS/IPS, EDR/NDR solutions), providing a holistic view of the security landscape and enabling a more rapid and effective response to potential security events. In addition, the security monitoring processes shall facilitate monitoring of the activities in the network and systems and provide continuous threat detection, monitoring, and incident response capabilities, which include the utilisation of security information and event management (SIEM) tools to aid in comprehensively analysing and correlating security event data from multiple sources."
+        ),
+    },
+    {
+        "section": "16",
+        "area": "System Acquisition, Development and Maintenance (Section 16)",
+        "t2": (
+            "a) Security shift-left approach, including secure coding practices and conducting of security reviews as specified in Section 16.1(a) in the system design stage shall be adopted. The pre-production security risk assessment shall verify the follow-up actions of the security review to ensure necessary security measures and controls are implemented in the system properly before production rollout.\n\n"
+            "b) System hardening shall be performed before production rollout, and the system hardened shall then be used as a baseline for any further changes."
+        ),
+        "t3": "—",
+    },
+    {
+        "section": "19",
+        "area": "IT Security Aspects of Business Continuity Management (Section 19)",
+        "t2": (
+            "a) An IT contingency plan shall be developed to enable sustained execution of Tier 2 information systems in the event of a disastrous disruption (e.g. fire, natural disasters such as floods) or emergency situation (e.g. terrorism, mass demonstrations or bomb threats requiring the evacuation of a site). Plans for disaster recovery shall be fully documented, regularly tested and tied in with the business continuity plan."
+        ),
+        "t3": (
+            "b) Sufficient resilience shall be implemented to prevent disruption of the essential services provisioned. The resilience shall be tested regularly to ensure the component failover works as intended."
+        ),
+    },
+    {
+        "section": "20",
+        "area": "Compliance (Section 20)",
+        "t2": (
+            "a) Vulnerability scanning shall be conducted for Tier 2 information systems at least once a year, before production rollout and prior to the major enhancements and changes associated with those information systems.\n\n"
+            "b) Penetration testing shall be included in the respective security risk assessment exercises for all Tier 2 information systems. For Internet-facing Tier 2 information systems, B/Ds shall ensure penetration testing is conducted at least once a year."
+        ),
+        "t3": (
+            "c) Security risk assessments shall be conducted for Tier 3 information systems at least annually, before production rollout and prior to the major enhancements and changes associated with those information systems. The security risk assessments shall include vulnerability scanning, penetration testing, configuration reviews and source code reviews. The penetration testing included in the security risk assessment shall be conducted by an independent service provider having professional accreditations or certifications (e.g., Certified Information Security Professional - Penetration Test Engineer (CISP-PTE), CREST Certified Web Applications Tester (CCT APP), GIAC Penetration Tester Certification (GPEN), Offensive Security Certified Professional (OSCP)). Upon the completion of security risk assessments, the security risk assessments reports, including the risk registers of the systems, the corresponding vulnerability scanning reports, penetration testing reports, and rectification plans for vulnerabilities, shall be endorsed by DITSO."
+        ),
+    },
 ]
