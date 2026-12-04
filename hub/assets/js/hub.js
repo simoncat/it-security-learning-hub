@@ -380,6 +380,8 @@
       // Tier 3 includes every Tier 2 Appendix C control, then Tier 3-only rows.
       var tier = mode ? mode.getAttribute("data-tier-filter") : "3";
       var section = sectionFilter ? sectionFilter.value : "all";
+      // Tier 2 filter: hide the "Tier 3 only" column. Tier 3 filter keeps both.
+      matrix.classList.toggle("is-tier2-view", tier === "2");
       matrix.querySelectorAll("tbody tr").forEach(function (row) {
         var show = true;
         var hasTier2 = row.getAttribute("data-tier2") === "1";
@@ -399,6 +401,7 @@
       });
     });
     if (sectionFilter) sectionFilter.addEventListener("change", applyMatrix);
+    applyMatrix();
   }
 
   var indexFilter = document.getElementById("page-filter");

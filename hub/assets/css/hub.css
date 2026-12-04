@@ -492,9 +492,55 @@ html.hub-search-open { overflow: hidden; }
   max-height: calc(100vh - 4.2rem);
   overflow: auto;
 }
+.matrix {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  font-size: 0.92rem;
+}
+.matrix th,
+.matrix td {
+  border: 1px solid var(--line);
+  padding: 0.7rem 0.75rem;
+  vertical-align: top;
+  text-align: left;
+}
+.matrix thead th {
+  background: var(--navy);
+  color: #fff;
+}
 .matrix tbody th {
   background: #f8fafc;
   color: var(--navy);
+  min-width: 11rem;
+}
+.matrix tbody td {
+  text-align: justify;
+  hyphens: auto;
+}
+.matrix-controls {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.matrix-control {
+  display: grid;
+  grid-template-columns: 1.35rem minmax(0, 1fr);
+  column-gap: 0.4rem;
+  margin: 0 0 0.65rem;
+  line-height: 1.45;
+  text-align: justify;
+}
+.matrix-control:last-child { margin-bottom: 0; }
+.matrix-control::before {
+  content: attr(data-mark) ")";
+  font-weight: 700;
+  color: var(--navy);
+  text-align: left;
+}
+.matrix-control-text {
+  min-width: 0;
+  text-align: justify;
 }
 .sidenav summary {
   font-weight: 700;
@@ -1008,6 +1054,8 @@ th, td { border: 1px solid var(--line); padding: 0.5rem 0.6rem; text-align: left
 th { background: var(--navy); color: #fff; font-weight: 650; }
 caption { text-align: left; font-weight: 700; color: var(--navy); margin-bottom: 0.35rem; }
 .matrix tr.is-hidden { display: none; }
+/* Tier 2 filter: drop the "Tier 3 only" column; Tier 3 filter keeps both. */
+.matrix.is-tier2-view .col-tier3 { display: none; }
 
 .steps { list-style: none; margin: 0; padding: 0; counter-reset: step; }
 .step {

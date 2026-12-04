@@ -492,7 +492,7 @@ APPLY = [
         "title": "App C and local-policy gap pass",
         "pace": "both",
         "items": [
-            I("A-D25-01", "If any system is Tier 2 or 3, walk G3 Appendix C for the sections you touch: §5, 7, 9, 11, 14, 16, 19, and 20.", "shall", flag=True, refs=[("App C", "§11")], note="Open the App C matrix."),
+            I("A-D25-01", "If any system is Tier 2 or 3, walk G3 Appendix C for the sections you touch: §5, 7, 9, 11, 14, 16, 19, and 20.", "shall", flag=True, refs=[("App C", "§11")], note="Open G3 Appendix C."),
             I("A-D25-02", "Fill a gap table: Control, Evidence, Gap, Owner, Due.", "shall", refs=[("G3", "§20")], note="Use the gap template."),
             I("A-D25-03", "Re-read the local B/D policy and note any rule that is stricter than S17/G3.", "shall", refs=[("G3", "§8")]),
             I("A-D25-04", "Attach audit or security-risk-assessment finding identifiers you already have.", "should", "b-focus", note="Current staff"),
