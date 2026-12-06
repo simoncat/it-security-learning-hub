@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light">
+  <title>4. Asset management and storage media handling · HKSARG IT Security Learning Hub</title>
+  <meta name="description" content="4. Asset management and storage media handling. Static learning aid for S17 v8.2 and G3 v10.2.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e2744'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='11' fill='white' font-family='Arial' font-weight='700'%3EGS%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../assets/css/hub.css?v=fff9596407">
+</head>
+<body data-page-id="P-CHECKLIST-04" data-page="P-CHECKLIST-04" data-hub-build="eecb83db5357" data-source-sections="S17/G3 scenario 4" data-last-reviewed="2026-10-26" data-owner-role="Hub Content Owner" data-glossary-page="../glossary.html" data-search-root="../">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <div class="mast-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">GS</span>
+        <span>
+          <strong>HKSARG IT Security Learning Hub</strong>
+          <small>S17 + G3</small>
+        </span>
+      </a>
+    </div>
+  </header>
+  <div class="version" role="note">Hub v0.1-MVP · Content aligned to S17 v8.2 / G3 v10.2 · Last reviewed: 2026-10-26</div>
+  <nav class="topnav" aria-label="Primary">
+    <div class="topnav-inner">
+      <div class="topnav-links"><a href="../index.html">Home</a><a href="../spine.html">Overview</a><a href="../start/new-joiners.html">New joiners</a><a href="../start/current-staff.html">Current staff</a><a href="../core1/index.html">Aids</a><a href="../scenario-checklists.html">Checklist</a><a href="../core2/index.html">Quizzes</a><a href="../core3/index.html">Q&amp;A</a><a href="../core4/index.html">Source</a><a href="../glossary.html">Glossary</a></div>
+      <div class="topnav-actions no-print">
+        <button type="button" class="topnav-progress-trigger" data-progress-open aria-haspopup="dialog" aria-controls="hub-progress-modal">
+          Export progress
+        </button>
+        <div class="topnav-search">
+          <button type="button" class="topnav-search-trigger" data-hub-search-open aria-haspopup="dialog" aria-controls="hub-search-modal">
+            <span class="topnav-search-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" focusable="false" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="2"></circle><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></span>
+            <span class="topnav-search-label">Search</span>
+            <kbd class="topnav-search-kbd" data-search-shortcut-hint aria-hidden="true">Ctrl+K</kbd>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <nav class="crumb" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../scenario-checklists.html">Checklist</a></li><li aria-current="page">Scenario 4</li></ol></nav>
+  <div class="shell">
+    <details class="sidenav" open>
+      <summary>On this hub</summary>
+      <nav aria-label="Section"><p class="nav-label">Checklist</p><a href="../scenario-checklists.html">All scenarios</a><a href="s01.html">1. Baseline controls by system tier and da…</a><a href="s02.html">2. Governance, roles and management respon…</a><a href="s03.html">3. Human resource security — joiner, durin…</a><a href="s04.html" aria-current="page">4. Asset management and storage media hand…</a><a href="s05.html">5. Access control, including privileged ac…</a><a href="s06.html">6. Cryptographic controls</a><a href="s07.html">7. Physical and environmental security</a><a href="s08.html">8. Operations security</a><a href="s09.html">9. Communications security, network securi…</a><a href="s10.html">10. Security in the system development life…</a><a href="s11.html">11. Outsourcing, vendor compliance and clou…</a><a href="s12.html">12. Incident response and security incident…</a><a href="s13.html">13. Business continuity and resilience</a><a href="s14.html">14. Compliance, legal and contractual requi…</a></nav>
+    </details>
+    <main id="main">
+      
+<h1><span class="scenario-num">4</span> Asset management and storage media handling</h1>
+<p class="lede">Scenario 4 of 14 · 17 checklist items. Derived from S17 v8.2 and G3 v10.2 (April 2025). Document date: 2 December 2026 (Hong Kong Time, UTC+8).</p>
+<p class="copy-notice">copied/distributed with the permission of the Government of the Hong Kong Special Administrative Region of the People's Republic of China. All rights reserved.</p>
+<p class="copy-notice"><strong>Checklist wording is a practical derivation for internal use. The official S17/G3 text prevails in case of conflict.</strong></p>
+<div class="toolbar no-print download-toolbar">
+  <a class="btn btn-primary" href="../assets/downloads/G3-S17-Scenario-Checklists.docx" download>Download Word checklist (.docx)</a>
+  <a class="btn btn-ghost" href="../assets/downloads/G3-S17-Scenario-Checklists.md" download>Download markdown mirror (.md)</a>
+</div>
+
+<div class="toolbar no-print">
+  <button type="button" class="btn btn-ghost" data-filter="all" aria-pressed="true">All items</button>
+  <button type="button" class="btn btn-ghost" data-filter="flag" aria-pressed="false">Show only App C items</button>
+  <button type="button" class="btn btn-ghost" data-filter="shall" aria-pressed="false">Shall only</button>
+  <button type="button" class="btn btn-ghost" data-action="expand" data-open="true">Expand sections</button>
+  <button type="button" class="btn btn-ghost" data-action="expand" data-open="false">Collapse sections</button>
+  <button type="button" class="btn btn-primary" data-action="print">Print this scenario</button>
+  <button type="button" class="btn btn-ghost" data-action="clear-ticks">Clear ticks in this browser</button>
+</div>
+<p class="storage-note">Optional self-progress. Stored only in this browser.</p>
+<p data-progress-readout></p>
+
+
+<details class="legend-bar" open>
+  <summary>Legend</summary>
+  <div class="legend-row">
+    <span><span class="badge badge-shall">Shall</span> mandatory — must do</span>
+    <span><span class="badge badge-should">Should</span> best practice — implement whenever possible</span>
+    <span><span class="badge badge-may">May</span> desirable best practice</span>
+    <span><span class="badge badge-appc">App C</span> extra controls for Tier 2 or Tier 3. Tier 3 includes every Tier 2 control.</span>
+    <span class="plain">Checkbox = optional self-progress tick. Stored only in this browser.</span>
+  </div>
+</details>
+
+<p class="scenario-nav fine"><a href="../scenario-checklists.html">All scenarios</a> · <a href="s03.html">Previous · 3</a> · <a href="s05.html">Next · 5</a></p>
+<div data-checklist class="scenario-page-body">
+<p>Use this checklist to confirm inventories, ownership, protection of information about government systems, return of assets, information classification and labelling, and the use, transport, sanitisation and destruction of storage media. Classification-specific labelling, encryption at rest, and destruction particle sizes are also summarised in section 1.4.</p><section class="scenario-sub" id="4-1-inventory-ownership-and-protection-of-information-about-systems"><h2>4.1  Inventory, ownership and protection of information about systems</h2><ul class="items">
+<li class="item" id="SC-04-001" data-id="SC-04-001" data-modality="shall" data-flag="0">
+  <div class="item-row">
+    <input type="checkbox" id="tick-SC-04-001" data-tick="SC-04-001" aria-describedby="note-SC-04-001">
+    <div>
+      <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-04-001</span></div>
+      <label for="tick-SC-04-001">Draw up and maintain an inventory of all information systems (including infrastructure facilities and departmental shared IT services, with their system classifications), hardware assets, software assets, valid warranties, service agreements and legal/contractual documents (for example public domain name registrations and related IP addresses, and physical locations of data storage). Conduct periodic reviews so that assets are properly owned, kept and maintained.</label>
+      <p class="item-note clause-line" id="note-SC-04-001"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s10.html#c-10-1">S17 §10.1.1</a>; <a class="clause-ref" href="../core4/g3/s10.html#c-10-1">G3 §10.1(a)</a></p>
+      <p class="item-note"><strong>Applicability / notes:</strong> Regardless of funding source. B/Ds should gather software component information (supplier, name, version, dependency) to manage the software supply chain (Should).</p>
+    </div>
+  </div>
+</li>
+
+<li class="item" id="SC-04-002" data-id="SC-04-002" data-modality="shall" data-flag="0">
+  <div class="item-row">
+    <input type="checkbox" id="tick-SC-04-002" data-tick="SC-04-002" aria-describedby="note-SC-04-002">
+    <div>
+      <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-04-002</span></div>
+      <label for="tick-SC-04-002">Assign asset ownership when assets are created or transferred, and ensure the asset owner inventories the assets, classifies and protects them appropriately, defines and periodically reviews access restrictions, and handles disposal or reuse properly.</label>
+      <p class="item-note clause-line" id="note-SC-04-002"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s10.html#c-10-1">G3 §10.1(a)</a></p>
+      <p class="item-note"><strong>Applicability / notes:</strong> Asset owners.</p>
+    </div>
+  </div>
+</li>
+
+<li class="item" id="SC-04-003" data-id="SC-04-003" data-modality="shall" data-flag="0">
+  <div class="item-row">
+    <input type="checkbox" id="tick-SC-04-003" data-tick="SC-04-003" aria-describedby="note-SC-04-003">
+    <div>
+      <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-04-003</span></div>
+      <label for="tick-SC-04-003">Maintain an up-to-date inventory of all Internet-facing services of the B/D that is comprehensive and includes at least the description, IP addresses, domain names, and network ports opened of services exposed to the Internet.</label>
+      <p class="item-note clause-line" id="note-SC-04-003"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s10.html#c-10-1">G3 §10.1(a)</a></p>
+      <p class="item-note"><strong>Applicability / notes:</strong> DITSO shall maintain this inventory.</p>
+    </div>
+  </div>
+</li>
+
+<li class="item" id="SC-04-004" data-id="SC-04-004" data-modality="shall" data-flag="0">
+  <div class="item-row">
+    <input type="checkbox" id="tick-SC-04-004" data-tick="SC-04-004" aria-describedby="note-SC-04-004">
+    <div>
+      <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-04-004</span></div>
+      <label for="tick-SC-04-004">Do not disclose information about information systems where that information may compromise their security (for example network diagrams with IP addresses, and security audit reports), except on a need-to-know basis and only if authorised by the DITSO. Classify and protect such information according to its classification.</label>
+      <p class="item-note clause-line" id="note-SC-04-004"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s10.html#c-10-1">S17 §10.1.2</a>; <a class="clause-ref" href="../core4/g3/s10.html#c-10-1">G3 §10.1(b)</a></p>
+      <p class="item-note"><strong>Applicability / notes:</strong> Requires DITSO authorisation for any disclosure.</p>
+    </div>
+  </div>
+</li>
+
+<li class="item" id="SC-04-005" data-id="SC-04-005" data-modality="shall" data-flag="0">
+  <div class="item-row">
+    <input type="checkbox" id="tick-SC-04-005" data-tick="SC-04-005" aria-describedby="note-SC-04-005">
+    <div>
+      <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-04-005</span></div>
+      <label for="tick-SC-04-005">Ensure staff do not disclose to unauthorised persons the nature and location of information systems, the information system controls in use, or the way those controls are implemented.</label>
+      <p class="item-note clause-line" id="note-SC-04-005"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s10.html#c-10-1">S17 §10.1.3</a>; <a class="clause-ref" href="../core4/g3/s10.html#c-10-1">G3 §10.1(b)</a></p>
+      <p class="item-note"><strong>Applicability / notes:</strong> All staff.</p>
+    </div>
+  </div>
+</li>
+
+<li class="item" id="SC-04-006" data-id="SC-04-006" data-modality="shall" data-flag="0">
+  <div class="item-row">
+    <input type="checkbox" id="tick-SC-04-006" data-tick="SC-04-006" aria-describedby="note-SC-04-006">
+    <div>
+      <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (use NDA or equivalent) / Should (content and flow-down)</span><span class="id-code">SC-04-006</span></div>
+      <label for="tick-SC-04-006">If information about information systems must be disclosed to external service providers, use a non-disclosure agreement or equivalent. The agreement should define the protected information and how it is handled, and, if signed at organisation level, should require the provider to bind its staff, directors, agents, associates or contractors to the same confidentiality obligations.</label>
+      <p class="item-note clause-line" id="note-SC-04-006"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s10.html#c-10-1">G3 §10.1(b)</a></p>
+      <p class="item-note"><strong>Applicability / notes:</strong> External service providers.</p>
+    </div>
+  </div>
+</li>
+
+<li class="item" id="SC-04-007" data-id="SC-04-007" data-modality="shall" data-flag="0">
+  <div class="item-row">
+    <input type="checkbox" id="tick-SC-04-007" data-tick="SC-04-007" aria-describedby="note-SC-04-007">
+    <div>
+      <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-04-007</span></div>
+      <label for="tick-SC-04-007">Remove all government data and system disks whenever computer equipment is no longer used. Apply similar protections to interim material and information produced in the course of processing.</label>
+      <p class="item-note clause-line" id="note-SC-04-007"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s10.html#c-10-2">G3 §10.2(b)</a></p>
+      <p class="item-note"><strong>Applicability / notes:</strong> Decommissioning / reuse of equipment.</p>
+    </div>
+  </div>
+</li>
+
+<li class="item" id="SC-04-008" data-id="SC-04-008" data-modality="shall" data-flag="0">
+  <div class="item-row">
+    <input type="checkbox" id="tick-SC-04-008" data-tick="SC-04-008" aria-describedby="note-SC-04-008">
+    <div>
+      <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-04-008</span></div>
+      <label for="tick-SC-04-008">Advise business partners, contractors or outsourced staff to comply with government security requirements in storing, processing and transmitting government-owned data, and put in place a mechanism to check their compliance.</label>
+      <p class="item-note clause-line" id="note-SC-04-008"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s10.html#c-10-2">G3 §10.2(b)</a></p>
+      <p class="item-note"><strong>Applicability / notes:</strong> Third parties handling government data.</p>
+    </div>
+  </div>
+</li>
+</ul></section><section class="scenario-sub" id="4-2-storage-media-use-transport-sanitisation-and-destruction"><h2>4.2  Storage media — use, transport, sanitisation and destruction</h2><ul class="items">
+<li class="item" id="SC-04-009" data-id="SC-04-009" data-modality="shall" data-flag="0">
+  <div class="item-row">
+    <input type="checkbox" id="tick-SC-04-009" data-tick="SC-04-009" aria-describedby="note-SC-04-009">
+    <div>
+      <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-04-009</span></div>
+      <label for="tick-SC-04-009">Manage the use and transportation of storage media containing classified information, and protect such media against unauthorised access, misuse or physical damage.</label>
+      <p class="item-note clause-line" id="note-SC-04-009"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s10.html#c-10-3-1">S17 §10.3.1</a>, <a class="clause-ref" href="../core4/s17/s10.html#c-10-3-2">S17 §10.3.2</a>; <a class="clause-ref" href="../core4/g3/s10.html#c-10-3">G3 §10.3(a)</a></p>
+      <p class="item-note"><strong>Applicability / notes:</strong> Classified media. During transport, provide sufficient packaging and keep records identifying contents, protection applied, and transfer and receipt times (Should).</p>
+    </div>
+  </div>
+</li>
+
+<li class="item" id="SC-04-010" data-id="SC-04-010" data-modality="should" data-flag="0">
+  <div class="item-row">
+    <input type="checkbox" id="tick-SC-04-010" data-tick="SC-04-010" aria-describedby="note-SC-04-010">
+    <div>
+      <div class="item-meta"><span class="badge badge-should">Should</span> <span class="obligation-detail">Should (avoid storage; justify need; use encrypting devices) / Shall (use B/D-provided devices; remove when no longer needed; clear before disposal or reuse)</span><span class="id-code">SC-04-010</span></div>
+      <label for="tick-SC-04-010">Avoid storing classified information on mobile devices and removable media. Use only B/D-provided devices; seek proper authorisation before storing the minimum required classified data; use devices with encryption features suitable to protect classified data; and remove classified information as soon as it no longer needs to be stored there.</label>
+      <p class="item-note clause-line" id="note-SC-04-010"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s10.html#c-10-3">G3 §10.3(a)</a></p>
+      <p class="item-note"><strong>Applicability / notes:</strong> Staff responsibility with B/D control.</p>
+    </div>
+  </div>
+</li>
+
+<li class="item" id="SC-04-011" data-id="SC-04-011" data-modality="should" data-flag="0">
+  <div class="item-row">
+    <input type="checkbox" id="tick-SC-04-011" data-tick="SC-04-011" aria-describedby="note-SC-04-011">
+    <div>
+      <div class="item-meta"><span class="badge badge-should">Should</span> <span class="obligation-detail">Should (review and disable storage if necessary) / Shall (use and manage with care if classified information may be stored or processed)</span><span class="id-code">SC-04-011</span></div>
+      <label for="tick-SC-04-011">Review inventory of electronic office equipment (including multi-function printers and photocopiers) that may have embedded storage media, and make arrangements so data is handled in accordance with government security requirements. Use and manage such equipment with care if classified information is likely to be stored or processed; where necessary, disable file storage features.</label>
+      <p class="item-note clause-line" id="note-SC-04-011"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s10.html#c-10-3">G3 §10.3(a)</a></p>
+      <p class="item-note"><strong>Applicability / notes:</strong> Embedded media in office equipment.</p>
+    </div>
+  </div>
+</li>
+
+<li class="item" id="SC-04-012" data-id="SC-04-012" data-modality="shall" data-flag="0">
+  <div class="item-row">
+    <input type="checkbox" id="tick-SC-04-012" data-tick="SC-04-012" aria-describedby="note-SC-04-012">
+    <div>
+      <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-04-012</span></div>
+      <label for="tick-SC-04-012">Completely clear or destroy all classified information from storage media before disposal or reuse, by sanitisation (overwriting or degaussing) or physical destruction, so that the classified information cannot be recovered. Handle all storage media containing classified information strictly in accordance with government security requirements; seek advice from the DSO or Government Security Officer if problems arise.</label>
+      <p class="item-note clause-line" id="note-SC-04-012"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s10.html#c-10-3-3">S17 §10.3.3</a>; <a class="clause-ref" href="../core4/g3/s10.html#c-10-3">G3 §10.3(a)–(b)</a></p>
+      <p class="item-note"><strong>Applicability / notes:</strong> All classified media. Practice Guide for Destruction and Disposal of Storage Media is referenced for further detail.</p>
+    </div>
+  </div>
+</li>
+
+<li class="item" id="SC-04-013" data-id="SC-04-013" data-modality="shall" data-flag="0">
+  <div class="item-row">
+    <input type="checkbox" id="tick-SC-04-013" data-tick="SC-04-013" aria-describedby="note-SC-04-013">
+    <div>
+      <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (overwrite all locations and verify; alternative method if not verifiable) / Should (use manufacturer sanitisation functions; whole-disk sanitisation for flash)</span><span class="id-code">SC-04-013</span></div>
+      <label for="tick-SC-04-013">When overwriting media that stored classified information, overwrite ALL addressable locations with a character, its complement, then a random character, and verify. For flash memory devices, use the manufacturer’s built-in sanitisation commands that destroy entire drive data (not merely overwrite or erase cryptographic keys) where available. If effective sanitisation cannot be verified, use an alternative sanitisation or physical destruction method that can be verified. Prefer whole-disk sanitisation over individual file sanitisation for flash-based SSDs or USB flash drives.</label>
+      <p class="item-note clause-line" id="note-SC-04-013"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s10.html#c-10-3">G3 §10.3(b)</a></p>
+      <p class="item-note"><strong>Applicability / notes:</strong> Overwriting method.</p>
+    </div>
+  </div>
+</li>
+
+<li class="item" id="SC-04-014" data-id="SC-04-014" data-modality="shall" data-flag="0">
+  <div class="item-row">
+    <input type="checkbox" id="tick-SC-04-014" data-tick="SC-04-014" aria-describedby="note-SC-04-014">
+    <div>
+      <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-04-014</span></div>
+      <label for="tick-SC-04-014">If degaussing magnetic media, remove shielding materials that may interfere with the magnetic field, position platters as specified by the degausser, require the person who performs degaussing to certify completion, and have another party sample-check the degaussed media.</label>
+      <p class="item-note clause-line" id="note-SC-04-014"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s10.html#c-10-3">G3 §10.3(b)</a></p>
+      <p class="item-note"><strong>Applicability / notes:</strong> Magnetic media only. Degaussing is not a sanitisation method for flash memory.</p>
+    </div>
+  </div>
+</li>
+
+<li class="item" id="SC-04-015" data-id="SC-04-015" data-modality="shall" data-flag="0">
+  <div class="item-row">
+    <input type="checkbox" id="tick-SC-04-015" data-tick="SC-04-015" aria-describedby="note-SC-04-015">
+    <div>
+      <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-04-015</span></div>
+      <label for="tick-SC-04-015">Physically destroy storage media that cannot be sanitised by shredding, disintegration or grinding, meeting the particle-size rules in G3 §10.3(b) (flash memory: 2 mm or less; optical media: 0.5 mm / 0.25 mm² for higher than CONFIDENTIAL, or 2 mm for CONFIDENTIAL or RESTRICTED). Do not use cryptographic erasure alone as a sanitisation method for classified information; assess risks before using it, and use it only in combination with other sanitisation and physical destruction methods.</label>
+      <p class="item-note clause-line" id="note-SC-04-015"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s10.html#c-10-3">G3 §10.3(b)</a></p>
+      <p class="item-note"><strong>Applicability / notes:</strong> See also the particle-size item in section 1.4. After sanitising media that stored higher than CONFIDENTIAL information, the media should also be physically destroyed before disposal (Should).</p>
+    </div>
+  </div>
+</li>
+
+<li class="item" id="SC-04-016" data-id="SC-04-016" data-modality="shall" data-flag="0">
+  <div class="item-row">
+    <input type="checkbox" id="tick-SC-04-016" data-tick="SC-04-016" aria-describedby="note-SC-04-016">
+    <div>
+      <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (checks and balances) / Should (independent sample check)</span><span class="id-code">SC-04-016</span></div>
+      <label for="tick-SC-04-016">Maintain a system of checks and balances to verify successful completion of the secure deletion process, and have another party sample-check storage media to ensure all classified information is properly cleared or destroyed.</label>
+      <p class="item-note clause-line" id="note-SC-04-016"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s10.html#c-10-3">G3 §10.3(b)</a></p>
+      <p class="item-note"><strong>Applicability / notes:</strong> Disposal and reuse verification.</p>
+    </div>
+  </div>
+</li>
+
+<li class="item" id="SC-04-017" data-id="SC-04-017" data-modality="should" data-flag="0">
+  <div class="item-row">
+    <input type="checkbox" id="tick-SC-04-017" data-tick="SC-04-017" aria-describedby="note-SC-04-017">
+    <div>
+      <div class="item-meta"><span class="badge badge-should">Should</span><span class="id-code">SC-04-017</span></div>
+      <label for="tick-SC-04-017">If disposing of or re-using a computer or storage media that is believed to contain information that would cause data privacy problems, adopt erasure procedures similar to those for RESTRICTED information.</label>
+      <p class="item-note clause-line" id="note-SC-04-017"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s10.html#c-10-3">G3 §10.3(b)</a></p>
+      <p class="item-note"><strong>Applicability / notes:</strong> Privacy-sensitive unclassified data.</p>
+    </div>
+  </div>
+</li>
+</ul></section>
+</div>
+<p class="scenario-nav fine"><a href="../scenario-checklists.html">All scenarios</a> · <a href="s03.html">Previous · 3</a> · <a href="s05.html">Next · 5</a></p>
+<p class="copy-notice">copied/distributed with the permission of the Government of the Hong Kong Special Administrative Region of the People's Republic of China. All rights reserved.</p>
+<p class="copy-notice"><strong>Checklist wording is a practical derivation for internal use. The official S17/G3 text prevails in case of conflict.</strong></p>
+
+    </main>
+  </div>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <p>Learning aid only. Authoritative text remains S17, G3, Security Regulations, and B/D local policies.</p>
+      <nav aria-label="Footer">
+        <a href="../glossary.html">Glossary</a>
+        <a href="../governance.html">Content governance</a>
+        <a href="../start/new-joiners.html">New joiners</a>
+      </nav>
+      <p class="progress-transfer-note fine no-print">Optional ticks, gap notes, and quiz scores stay in this browser. Use <strong>Export progress</strong> in the top bar to download or import JSON. Not a sign-off.</p>
+    </div>
+  </footer>
+  <div id="hub-progress-modal" class="hub-progress-modal" hidden>
+    <div class="hub-progress-backdrop" data-progress-close tabindex="-1"></div>
+    <div class="hub-progress-dialog" role="dialog" aria-modal="true" aria-labelledby="hub-progress-title" data-progress-dialog>
+      <header class="hub-progress-header">
+        <h2 id="hub-progress-title">Export progress</h2>
+        <button type="button" class="hub-progress-close" data-progress-close aria-label="Close">×</button>
+      </header>
+      <div class="hub-progress-body">
+        <section class="hub-progress-section" aria-labelledby="hub-progress-export-heading">
+          <h3 id="hub-progress-export-heading">Choose what to download</h3>
+          <p class="fine">Only items stored in this browser are listed. Not a sign-off.</p>
+          <div class="hub-progress-toolbar">
+            <button type="button" class="btn btn-ghost" data-progress-select-all>Select all</button>
+            <button type="button" class="btn btn-ghost" data-progress-select-none>Clear</button>
+          </div>
+          <div class="hub-progress-choices" data-progress-choices></div>
+          <p class="hub-progress-empty fine" data-progress-empty hidden>No optional ticks, gap notes, or quiz results are stored in this browser yet.</p>
+          <button type="button" class="btn btn-primary" data-progress-download>Download JSON</button>
+        </section>
+        <section class="hub-progress-section hub-progress-import" aria-labelledby="hub-progress-import-heading">
+          <h3 id="hub-progress-import-heading">Import progress</h3>
+          <p class="fine">Importing replaces the optional ticks, gap notes, and quiz results stored in this browser.</p>
+          <div class="hub-progress-import-row">
+            <input type="file" accept="application/json,.json" data-progress-import>
+            <button type="button" class="btn btn-ghost" data-progress-import-run>Import file</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+  <div id="hub-search-modal" class="hub-search-modal" hidden>
+    <div class="hub-search-backdrop" data-hub-search-close tabindex="-1"></div>
+    <div class="hub-search-dialog" role="dialog" aria-modal="true" aria-labelledby="hub-search-title" data-hub-search-dialog>
+      <div class="hub-search-bar">
+        <span class="hub-search-bar-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" focusable="false" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="2"></circle><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></span>
+        <input id="hub-search-input" class="hub-search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search aids, quizzes, Q&amp;A, source, glossary…" data-hub-search-input aria-controls="hub-search-results">
+        <button type="button" class="hub-search-clear" data-hub-search-clear hidden aria-label="Clear search">×</button>
+        <kbd class="hub-search-esc" aria-hidden="true">Esc</kbd>
+      </div>
+      <div id="hub-search-results" class="hub-search-body" data-hub-search-body tabindex="-1">
+        <h2 id="hub-search-title" class="hub-search-lead">Search decision aids, quizzes, Q&amp;A, source sections, and glossary terms</h2>
+        <p class="hub-search-try-label">Try searching for</p>
+        <div class="hub-search-try" data-hub-search-suggestions></div>
+      </div>
+      <div class="hub-search-footer">
+        <p class="hub-search-hints">
+          <kbd aria-hidden="true">↑</kbd><kbd aria-hidden="true">↓</kbd> navigate
+          <kbd aria-hidden="true">↵</kbd> open
+        </p>
+        <a class="hub-search-full" href="../core4/index.html" data-hub-search-full>Full site search</a>
+      </div>
+    </div>
+  </div>
+  <script src="../assets/js/hub.js?v=c4dbd3db90"></script>
+<script src="../assets/js/hub-search-data.js?v=d78d88c3cb"></script>
+<script src="../assets/js/hub-search.js?v=7b2f4ec58e"></script>
+<script src="../assets/js/source-search-data.js?v=99f5ed8594"></script>
+<script src="../assets/js/source-search.js?v=581a02128f"></script>
+<script src="../assets/js/glossary-terms-data.js?v=b82effc57e"></script>
+<script src="../assets/js/glossary-terms.js?v=8b612809e3"></script>
+</body>
+</html>

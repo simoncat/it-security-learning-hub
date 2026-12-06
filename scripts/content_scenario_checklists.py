@@ -13,6 +13,11 @@ ROOT = Path(__file__).resolve().parents[1]
 CHECKLIST_MD = ROOT / "hub" / "assets" / "downloads" / "G3-S17-Scenario-Checklists.md"
 DOCX_HREF = "assets/downloads/G3-S17-Scenario-Checklists.docx"
 MD_HREF = "assets/downloads/G3-S17-Scenario-Checklists.md"
+CHECKLIST_INDEX = "scenario-checklists.html"
+
+
+def scenario_page_path(number: int) -> str:
+    return f"scenario-checklists/s{int(number):02d}.html"
 
 SCENARIO_COUNTS = (
     (1, "Baseline controls by system tier and data sensitivity", 55),
@@ -320,9 +325,11 @@ def parse_checklist(md: str | None = None) -> dict:
                 "number": number,
                 "title": title,
                 "id": f"scenario-{number:02d}",
+                "file": scenario_page_path(number),
                 "intro": [],
                 "subsections": [],
                 "items": [],
+                "_local_n": 0,
             }
             pending_intro = []
             subsection = None
@@ -361,7 +368,8 @@ def parse_checklist(md: str | None = None) -> dict:
             total_items += 1
             item_n = total_items
             scenario_n = current["number"]
-            local_n = (len(subsection["items"]) if subsection else len(current["items"])) + 1
+            current["_local_n"] += 1
+            local_n = current["_local_n"]
             item = {
                 "id": f"SC-{scenario_n:02d}-{local_n:03d}",
                 "n": item_n,
@@ -410,6 +418,9 @@ def parse_checklist(md: str | None = None) -> dict:
         if count != expected_count:
             raise ValueError(f"Scenario {expected_n} has {count} items, expected {expected_count}")
 
+    for scenario in scenarios:
+        scenario.pop("_local_n", None)
+
     return {
         "scenarios": scenarios,
         "total": total_items,
@@ -417,4 +428,5 @@ def parse_checklist(md: str | None = None) -> dict:
         "prevails": PREVAILS,
         "docx": DOCX_HREF,
         "md": MD_HREF,
+        "index": CHECKLIST_INDEX,
     }

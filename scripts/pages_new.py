@@ -9,6 +9,7 @@ from pathlib import Path
 from content_decisions import NEEDS, PAGES, all_cards, cards_sorted
 from content_qa import PACKS
 from content_quizzes import QUIZZES
+from content_scenario_checklists import CHECKLIST_INDEX, SCENARIO_COUNTS, scenario_page_path
 from content_sdlc import STAGES
 from content_static import CHEATS, WALKS
 from search_glossary import EQUIVALENTS
@@ -105,6 +106,12 @@ def side_groups(rel):
             ("glossary.html#glossary-az", "Glossary A–Z"),
             ("glossary.html#related-aids", "Related aids"),
         ])]
+    if rel == CHECKLIST_INDEX or rel.startswith("scenario-checklists/"):
+        links = [(CHECKLIST_INDEX, "All scenarios")]
+        for number, title, _count in SCENARIO_COUNTS:
+            short = title if len(title) <= 42 else title[:39] + "…"
+            links.append((scenario_page_path(number), f"{number}. {short}"))
+        return [("Checklist", links)]
     return [("On this hub", [
         ("index.html", "Home"),
         ("spine.html", "Overview"),

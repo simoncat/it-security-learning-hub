@@ -12,7 +12,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from content_paths import APPLY, FOUNDATION, PACE, ROLES
 from content_quizzes import QUIZZES
-from content_scenario_checklists import clause_ref_html, parse_checklist
+from content_scenario_checklists import (
+    CHECKLIST_INDEX,
+    SCENARIO_COUNTS,
+    clause_ref_html,
+    parse_checklist,
+    scenario_page_path,
+)
 from content_static import CHEATS, MATRIX, WALKS
 from figures import section_figure
 from search_glossary import EQUIVALENTS
@@ -906,6 +912,10 @@ def gap_main():
 """
 
 
+def scenario_count(scenario):
+    return len(scenario["items"]) + sum(len(sub["items"]) for sub in scenario["subsections"])
+
+
 def scenario_checklist_item_html(item):
     flag = "1" if item["flag"] else "0"
     badges = (
@@ -932,57 +942,83 @@ def scenario_checklist_item_html(item):
 """
 
 
-def scenario_checklists_main():
-    data = parse_checklist()
-    toc = []
-    body = []
-    for scenario in data["scenarios"]:
-        count = len(scenario["items"]) + sum(len(sub["items"]) for sub in scenario["subsections"])
-        toc.append(
-            f'<li><a href="#{esc(scenario["id"])}">{scenario["number"]}. {esc(scenario["title"])}</a>'
-            f' <span class="fine">({count} items)</span></li>'
+def scenario_body_html(scenario):
+    intro = "".join(f"<p>{esc(para)}</p>" for para in scenario["intro"])
+    blocks = []
+    if scenario["items"]:
+        blocks.append(
+            f'<ul class="items">{"".join(scenario_checklist_item_html(item) for item in scenario["items"])}</ul>'
         )
-        intro = "".join(f"<p>{esc(para)}</p>" for para in scenario["intro"])
-        blocks = []
-        if scenario["items"]:
-            blocks.append(
-                f'<ul class="items">{"".join(scenario_checklist_item_html(item) for item in scenario["items"])}</ul>'
-            )
-        for sub in scenario["subsections"]:
-            sub_intro = "".join(f"<p>{esc(para)}</p>" for para in sub["intro"])
-            items = "".join(scenario_checklist_item_html(item) for item in sub["items"])
-            blocks.append(
-                f'<section class="scenario-sub" id="{esc(scenario["id"])}-{esc(sub["id"])}">'
-                f'<h3>{esc(sub["title"])}</h3>{sub_intro}'
-                f'<ul class="items">{items}</ul></section>'
-            )
-        body.append(
-            f'<section class="scenario-block day" id="{esc(scenario["id"])}" data-checklist-section>'
-            f'<h2>{scenario["number"]}. {esc(scenario["title"])}</h2>'
-            f'<p class="fine">{count} checklist items</p>{intro}{"".join(blocks)}</section>'
+    for sub in scenario["subsections"]:
+        # Source titles already carry hierarchical ids (e.g. 1.1); do not re-number.
+        sub_intro = "".join(f"<p>{esc(para)}</p>" for para in sub["intro"])
+        items = "".join(scenario_checklist_item_html(item) for item in sub["items"])
+        blocks.append(
+            f'<section class="scenario-sub" id="{esc(sub["id"])}">'
+            f'<h2>{esc(sub["title"])}</h2>{sub_intro}'
+            f'<ul class="items">{items}</ul></section>'
+        )
+    return intro + "".join(blocks)
+
+
+def scenario_checklists_index_main():
+    data = parse_checklist()
+    cards = []
+    for scenario in data["scenarios"]:
+        count = scenario_count(scenario)
+        cards.append(
+            f'<a class="info-card" href="{href(scenario["file"])}">'
+            f'<h3><span class="scenario-num">{scenario["number"]}</span> {esc(scenario["title"])}</h3>'
+            f'<p>{count} checklist items</p></a>'
         )
     return f"""
 <h1>Checklist</h1>
-<p class="lede">Scenario-based IT Security Checklists — 301 checkbox items across 14 scenarios, derived from Baseline IT Security Policy [S17] Version 8.2 and IT Security Guidelines [G3] Version 10.2 (April 2025), Digital Policy Office, HKSAR Government. Document date: 2 December 2026 (Hong Kong Time, UTC+8).</p>
+<p class="lede">Scenario-based IT Security Checklists — {data["total"]} checkbox items across 14 scenarios, derived from Baseline IT Security Policy [S17] Version 8.2 and IT Security Guidelines [G3] Version 10.2 (April 2025), Digital Policy Office, HKSAR Government. Document date: 2 December 2026 (Hong Kong Time, UTC+8).</p>
 <p class="copy-notice">{esc(data["permission"])}</p>
 <p class="copy-notice"><strong>{esc(data["prevails"])}</strong></p>
-<p>Use the Word file as the working, printable checklist. This page presents the same controls for browsing, with clause references linked into hub Source pages where those pages exist. Appendix A/B/D wording stays in the official PDFs. The markdown file is the review mirror.</p>
+<p>Use the Word file as the working, printable checklist. Open a scenario page to browse controls with clause deep-links into hub Source pages where those pages exist. Appendix A/B/D wording stays in the official PDFs. The markdown file is the review mirror.</p>
 <div class="toolbar no-print download-toolbar">
   <a class="btn btn-primary" href="{href(data["docx"])}" download>Download Word checklist (.docx)</a>
   <a class="btn btn-ghost" href="{href(data["md"])}" download>Download markdown mirror (.md)</a>
 </div>
-{toolbar("Print this checklist")}
-<details class="legend-bar" open>
-  <summary>Contents · 14 scenarios · {data["total"]} items</summary>
-  <ol class="scenario-toc">{"".join(toc)}</ol>
-</details>
 {legend_html()}
-<div data-checklist>
-{"".join(body)}
-</div>
+<h2>Scenarios</h2>
+<p class="fine">{len(data["scenarios"])} scenarios · {data["total"]} items. Each card opens one scenario checklist.</p>
+<div class="card-grid checklist-index">{"".join(cards)}</div>
 <p class="copy-notice">{esc(data["permission"])}</p>
 <p class="copy-notice"><strong>{esc(data["prevails"])}</strong></p>
-<p class="fine">Also: <a href="{href("gap-template.html")}">Gap template</a> · <a href="{href("cheatsheets/index.html")}">Cheat sheets</a> · <a href="{href("core4/g3/appendix-c.html")}">Appendix C</a> · <a href="{href("core1/index.html")}">Decision aids</a></p>
+<p class="fine">Also: <a href="{href("core1/index.html")}">Aids</a> · <a href="{href("gap-template.html")}">Gap template</a> · <a href="{href("cheatsheets/index.html")}">Cheat sheets</a> · <a href="{href("core4/g3/appendix-c.html")}">Appendix C</a></p>
+"""
+
+
+def scenario_checklist_page_main(scenario, scenarios, meta):
+    count = scenario_count(scenario)
+    number = scenario["number"]
+    prev_s = next((s for s in scenarios if s["number"] == number - 1), None)
+    next_s = next((s for s in scenarios if s["number"] == number + 1), None)
+    nav_bits = [f'<a href="{href(CHECKLIST_INDEX)}">All scenarios</a>']
+    if prev_s:
+        nav_bits.append(f'<a href="{href(prev_s["file"])}">Previous · {prev_s["number"]}</a>')
+    if next_s:
+        nav_bits.append(f'<a href="{href(next_s["file"])}">Next · {next_s["number"]}</a>')
+    return f"""
+<h1><span class="scenario-num">{number}</span> {esc(scenario["title"])}</h1>
+<p class="lede">Scenario {number} of 14 · {count} checklist items. Derived from S17 v8.2 and G3 v10.2 (April 2025). Document date: 2 December 2026 (Hong Kong Time, UTC+8).</p>
+<p class="copy-notice">{esc(meta["permission"])}</p>
+<p class="copy-notice"><strong>{esc(meta["prevails"])}</strong></p>
+<div class="toolbar no-print download-toolbar">
+  <a class="btn btn-primary" href="{href(meta["docx"])}" download>Download Word checklist (.docx)</a>
+  <a class="btn btn-ghost" href="{href(meta["md"])}" download>Download markdown mirror (.md)</a>
+</div>
+{toolbar("Print this scenario")}
+{legend_html()}
+<p class="scenario-nav fine">{" · ".join(nav_bits)}</p>
+<div data-checklist class="scenario-page-body">
+{scenario_body_html(scenario)}
+</div>
+<p class="scenario-nav fine">{" · ".join(nav_bits)}</p>
+<p class="copy-notice">{esc(meta["permission"])}</p>
+<p class="copy-notice"><strong>{esc(meta["prevails"])}</strong></p>
 """
 
 
@@ -1453,10 +1489,18 @@ def write_hub_search_index(sections):
         ("path/apply.html", "Apply and close gaps", "Gap closing path"),
         ("gap-template.html", "Gap template", "Control evidence gap owner due table"),
         (
-            "scenario-checklists.html",
+            CHECKLIST_INDEX,
             "Checklist",
             "Scenario-based IT Security Checklists 301 S17 G3 Shall Should May clause links",
         ),
+        *[
+            (
+                scenario_page_path(n),
+                f"Checklist scenario {n}",
+                f"{title} scenario checklist S17 G3",
+            )
+            for n, title, _count in SCENARIO_COUNTS
+        ],
         ("cheatsheets/index.html", "Cheat sheets", "Short reference sheets"),
         ("walkthroughs/index.html", "Walkthroughs", "Role and SDLC walkthroughs"),
     ):
@@ -1813,14 +1857,27 @@ def main():
     )
 
     emit("gap-template.html", "Gap template", "P-GAP", home + [("gap-template.html", "Gap template")], "Hub map §3.6", gap_main)
+    checklist_data = parse_checklist()
+    checklist_crumbs = home + [(CHECKLIST_INDEX, "Checklist")]
     emit(
-        "scenario-checklists.html",
+        CHECKLIST_INDEX,
         "Checklist",
-        "P-SCENARIO-CHECKLISTS",
-        home + [("scenario-checklists.html", "Checklist")],
+        "P-CHECKLIST-INDEX",
+        checklist_crumbs,
         "S17 v8.2 · G3 v10.2 · 14 scenarios",
-        scenario_checklists_main,
+        scenario_checklists_index_main,
     )
+    for scenario in checklist_data["scenarios"]:
+        emit(
+            scenario["file"],
+            f"{scenario['number']}. {scenario['title']}",
+            f"P-CHECKLIST-{scenario['number']:02d}",
+            checklist_crumbs + [(scenario["file"], f"Scenario {scenario['number']}")],
+            f"S17/G3 scenario {scenario['number']}",
+            lambda scenario=scenario: scenario_checklist_page_main(
+                scenario, checklist_data["scenarios"], checklist_data
+            ),
+        )
 
     cheats = home + [("cheatsheets/index.html", "Cheat sheets")]
     emit("cheatsheets/index.html", "Cheat sheets", "P-CHEAT-INDEX", cheats, "S17/G3 §4 · §6 · §11 · §14 · §18", cheat_index)

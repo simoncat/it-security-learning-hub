@@ -770,21 +770,26 @@ main p { margin: 0.4rem 0 0.7rem; }
   padding: 0.08rem 0.45rem;
   max-width: 100%;
 }
-.scenario-toc {
-  margin: 0.55rem 0 0;
-  padding-left: 1.2rem;
+.checklist-index { margin-top: 0.6rem; }
+.checklist-index .scenario-num,
+h1 .scenario-num {
+  display: inline-block;
+  min-width: 1.6rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--navy);
 }
-.scenario-toc li { margin: 0.25rem 0; }
-.scenario-block {
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 0.75rem;
-  margin: 0.9rem 0;
-  padding: 0.85rem 0.95rem 1rem;
+.scenario-sub { margin: 1.1rem 0 0.4rem; }
+.scenario-sub > h2 {
+  margin: 0 0 0.35rem;
+  font-size: 1.15rem;
 }
-.scenario-block > h2 { margin-top: 0; }
-.scenario-sub { margin: 1rem 0 0.4rem; }
-.scenario-sub > h3 { margin-bottom: 0.35rem; }
+.scenario-nav { margin: 0.55rem 0 0.9rem; }
+.scenario-page-body { margin-top: 0.4rem; }
+/* Checklist contents must not use sticky overlay that covers scrolled items. */
+.checklist-index,
+.scenario-page-body {
+  position: static;
+}
 a.clause-ref {
   color: var(--blue);
   text-decoration: underline;
@@ -845,6 +850,12 @@ a.clause-ref:hover { color: var(--navy); }
   border-radius: 0.7rem;
   padding: 0.55rem 0.75rem;
   margin: 0.4rem 0 0.9rem;
+}
+/* On Checklist pages, keep the legend in document flow so it cannot cover items. */
+body[data-page-id^="P-CHECKLIST"] .legend-bar {
+  position: static;
+  top: auto;
+  z-index: auto;
 }
 .legend-bar summary { font-weight: 700; color: var(--navy); cursor: pointer; }
 .legend-row { display: flex; flex-wrap: wrap; gap: 0.45rem 0.8rem; margin-top: 0.4rem; align-items: center; }

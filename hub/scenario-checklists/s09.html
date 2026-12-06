@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light">
+  <title>9. Communications security, network security and information transfer · HKSARG IT Security Learning Hub</title>
+  <meta name="description" content="9. Communications security, network security and information transfer. Static learning aid for S17 v8.2 and G3 v10.2.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e2744'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='11' fill='white' font-family='Arial' font-weight='700'%3EGS%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../assets/css/hub.css?v=fff9596407">
+</head>
+<body data-page-id="P-CHECKLIST-09" data-page="P-CHECKLIST-09" data-hub-build="eecb83db5357" data-source-sections="S17/G3 scenario 9" data-last-reviewed="2026-10-26" data-owner-role="Hub Content Owner" data-glossary-page="../glossary.html" data-search-root="../">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <div class="mast-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">GS</span>
+        <span>
+          <strong>HKSARG IT Security Learning Hub</strong>
+          <small>S17 + G3</small>
+        </span>
+      </a>
+    </div>
+  </header>
+  <div class="version" role="note">Hub v0.1-MVP · Content aligned to S17 v8.2 / G3 v10.2 · Last reviewed: 2026-10-26</div>
+  <nav class="topnav" aria-label="Primary">
+    <div class="topnav-inner">
+      <div class="topnav-links"><a href="../index.html">Home</a><a href="../spine.html">Overview</a><a href="../start/new-joiners.html">New joiners</a><a href="../start/current-staff.html">Current staff</a><a href="../core1/index.html">Aids</a><a href="../scenario-checklists.html">Checklist</a><a href="../core2/index.html">Quizzes</a><a href="../core3/index.html">Q&amp;A</a><a href="../core4/index.html">Source</a><a href="../glossary.html">Glossary</a></div>
+      <div class="topnav-actions no-print">
+        <button type="button" class="topnav-progress-trigger" data-progress-open aria-haspopup="dialog" aria-controls="hub-progress-modal">
+          Export progress
+        </button>
+        <div class="topnav-search">
+          <button type="button" class="topnav-search-trigger" data-hub-search-open aria-haspopup="dialog" aria-controls="hub-search-modal">
+            <span class="topnav-search-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" focusable="false" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="2"></circle><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></span>
+            <span class="topnav-search-label">Search</span>
+            <kbd class="topnav-search-kbd" data-search-shortcut-hint aria-hidden="true">Ctrl+K</kbd>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <nav class="crumb" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../scenario-checklists.html">Checklist</a></li><li aria-current="page">Scenario 9</li></ol></nav>
+  <div class="shell">
+    <details class="sidenav" open>
+      <summary>On this hub</summary>
+      <nav aria-label="Section"><p class="nav-label">Checklist</p><a href="../scenario-checklists.html">All scenarios</a><a href="s01.html">1. Baseline controls by system tier and da…</a><a href="s02.html">2. Governance, roles and management respon…</a><a href="s03.html">3. Human resource security — joiner, durin…</a><a href="s04.html">4. Asset management and storage media hand…</a><a href="s05.html">5. Access control, including privileged ac…</a><a href="s06.html">6. Cryptographic controls</a><a href="s07.html">7. Physical and environmental security</a><a href="s08.html">8. Operations security</a><a href="s09.html" aria-current="page">9. Communications security, network securi…</a><a href="s10.html">10. Security in the system development life…</a><a href="s11.html">11. Outsourcing, vendor compliance and clou…</a><a href="s12.html">12. Incident response and security incident…</a><a href="s13.html">13. Business continuity and resilience</a><a href="s14.html">14. Compliance, legal and contractual requi…</a></nav>
+    </details>
+    <main id="main">
+      
+<h1><span class="scenario-num">9</span> Communications security, network security and information transfer</h1>
+<p class="lede">Scenario 9 of 14 · 22 checklist items. Derived from S17 v8.2 and G3 v10.2 (April 2025). Document date: 2 December 2026 (Hong Kong Time, UTC+8).</p>
+<p class="copy-notice">copied/distributed with the permission of the Government of the Hong Kong Special Administrative Region of the People's Republic of China. All rights reserved.</p>
+<p class="copy-notice"><strong>Checklist wording is a practical derivation for internal use. The official S17/G3 text prevails in case of conflict.</strong></p>
+<div class="toolbar no-print download-toolbar">
+  <a class="btn btn-primary" href="../assets/downloads/G3-S17-Scenario-Checklists.docx" download>Download Word checklist (.docx)</a>
+  <a class="btn btn-ghost" href="../assets/downloads/G3-S17-Scenario-Checklists.md" download>Download markdown mirror (.md)</a>
+</div>
+
+<div class="toolbar no-print">
+  <button type="button" class="btn btn-ghost" data-filter="all" aria-pressed="true">All items</button>
+  <button type="button" class="btn btn-ghost" data-filter="flag" aria-pressed="false">Show only App C items</button>
+  <button type="button" class="btn btn-ghost" data-filter="shall" aria-pressed="false">Shall only</button>
+  <button type="button" class="btn btn-ghost" data-action="expand" data-open="true">Expand sections</button>
+  <button type="button" class="btn btn-ghost" data-action="expand" data-open="false">Collapse sections</button>
+  <button type="button" class="btn btn-primary" data-action="print">Print this scenario</button>
+  <button type="button" class="btn btn-ghost" data-action="clear-ticks">Clear ticks in this browser</button>
+</div>
+<p class="storage-note">Optional self-progress. Stored only in this browser.</p>
+<p data-progress-readout></p>
+
+
+<details class="legend-bar" open>
+  <summary>Legend</summary>
+  <div class="legend-row">
+    <span><span class="badge badge-shall">Shall</span> mandatory — must do</span>
+    <span><span class="badge badge-should">Should</span> best practice — implement whenever possible</span>
+    <span><span class="badge badge-may">May</span> desirable best practice</span>
+    <span><span class="badge badge-appc">App C</span> extra controls for Tier 2 or Tier 3. Tier 3 includes every Tier 2 control.</span>
+    <span class="plain">Checkbox = optional self-progress tick. Stored only in this browser.</span>
+  </div>
+</details>
+
+<p class="scenario-nav fine"><a href="../scenario-checklists.html">All scenarios</a> · <a href="s08.html">Previous · 8</a> · <a href="s10.html">Next · 10</a></p>
+<div data-checklist class="scenario-page-body">
+<p>Use this checklist for protection of internal and external networks, wireless communications, Internet access and gateways, and secure transfer of information, including classified transmission and email. Classification-specific transmission, email and wireless rules are also in section 1.4.</p><section class="scenario-sub" id="9-1-network-security-management"><h2>9.1  Network security management</h2><ul class="items">
+<li class="item" id="SC-09-001" data-id="SC-09-001" data-modality="shall" data-flag="0">
+  <div class="item-row">
+    <input type="checkbox" id="tick-SC-09-001" data-tick="SC-09-001" aria-describedby="note-SC-09-001">
+    <div>
+      <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-09-001</span></div>
+      <label for="tick-SC-09-001">Properly maintain up-to-date system or network information, in particular network diagrams, internal network addresses and configurations, classify and securely store it, disclose it only on a need-to-know basis with proper records, and do not publicly release it without prior approval of the concerned B/D.</label>
+      <p class="item-note clause-line" id="note-SC-09-001"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s15.html#c-15-1">S17 §15.1.1</a>; <a class="clause-ref" href="../core4/g3/s15.html#c-15-1">G3 §15.1(a)</a></p>
+      <p class="item-note"><strong>Applicability / notes:</strong> Disclosure to unauthorised parties may lead to security breaches.</p>
+    </div>
+  </div>
+</li>
+
+<li class="item" id="SC-09-002" data-id="SC-09-002" data-modality="shall" data-flag="0">
+  <div class="item-row">
+    <input type="checkbox" id="tick-SC-09-002" data-tick="SC-09-002" aria-describedby="note-SC-09-002">
+    <div>
+      <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (protect connected internal networks) / Should (limit external connections and isolate vital machines)</span><span class="id-code">SC-09-002</span></div>
+      <label for="tick-SC-09-002">Properly protect all internal networks with connections to other government networks or publicly accessible computer networks. Weigh the risks of connecting to outside networks against the benefits, and keep vital machines isolated where appropriate.</label>
+      <p class="item-note clause-line" id="note-SC-09-002"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s15.html#c-15-1-2">S17 §15.1.2</a>; <a class="clause-ref" href="../core4/g3/s15.html#c-15-1">G3 §15.1(a)</a></p>
+      <p class="item-note"><strong>Applicability / notes:</strong> Network protection guidelines in G3 §15.1(a) include minimising interface points, allowing only authorised traffic, using multiple authentication mechanisms, and encrypting data with a proven algorithm.</p>
+    </div>
+  </div>
+</li>
+
+<li class="item" id="SC-09-003" data-id="SC-09-003" data-modality="shall" data-flag="0">
+  <div class="item-row">
+    <input type="checkbox" id="tick-SC-09-003" data-tick="SC-09-003" aria-describedby="note-SC-09-003">
+    <div>
+      <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-09-003</span></div>
+      <label for="tick-SC-09-003">Ensure information and communication systems are properly configured and securely managed, including turning off unused services and setting security configurations properly, and review configurations regularly and update them if necessary.</label>
+      <p class="item-note clause-line" id="note-SC-09-003"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s15.html#c-15-1-3">S17 §15.1.3</a>; <a class="clause-ref" href="../core4/g3/s15.html#c-15-1">G3 §15.1(b)</a></p>
+      <p class="item-note"><strong>Applicability / notes:</strong> Acquire security software with enterprise (centralised) management where appropriate (Should).</p>
+    </div>
+  </div>
+</li>
+
+<li class="item" id="SC-09-004" data-id="SC-09-004" data-modality="shall" data-flag="0">
+  <div class="item-row">
+    <input type="checkbox" id="tick-SC-09-004" data-tick="SC-09-004" aria-describedby="note-SC-09-004">
+    <div>
+      <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (divide into domains; well-defined perimeters) / Should (control inter-domain access at a gateway; base criteria on security assessment, access requirements, and information classification)</span><span class="id-code">SC-09-004</span></div>
+      <label for="tick-SC-09-004">Divide networks into separate network domains to create security boundaries and have better control between them, based on trust levels (for example public access, desktop, server). Define the perimeter of each domain well. Allow access between domains but control it at the perimeter using a gateway (for example a firewall or filtering router), based on an assessment of each domain’s security requirements.</label>
+      <p class="item-note clause-line" id="note-SC-09-004"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s15.html#c-15-1-4">S17 §15.1.4</a>; <a class="clause-ref" href="../core4/g3/s15.html#c-15-1">G3 §15.1(b)</a></p>
+      <p class="item-note"><strong>Applicability / notes:</strong> Segregation may be physical or logical. Provide cross-network connectivity only on a need basis (Should). Consider two-tier firewall architecture with a demilitarised zone (Should).</p>
+    </div>
+  </div>
+</li>
+
+<li class="item" id="SC-09-005" data-id="SC-09-005" data-modality="shall" data-flag="0">
+  <div class="item-row">
+    <input type="checkbox" id="tick-SC-09-005" data-tick="SC-09-005" aria-describedby="note-SC-09-005">
+    <div>
+      <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (no compromise; define and implement measures so the security level is not downgraded) / Should (communicate requirements beforehand; stronger-protection and reconciliation principles)</span><span class="id-code">SC-09-005</span></div>
+      <label for="tick-SC-09-005">Ensure connections to other networks do not compromise the security of information processed at either side. Communicate security requirements with the other B/D or external party before the connection is established, and define and implement proper security measures so that the security level of the departmental information system is not downgraded. Adopt stronger protection on both sides if protection levels differ, following the reconciliation principles in G3 §15.1(c).</label>
+      <p class="item-note clause-line" id="note-SC-09-005"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s15.html#c-15-1">S17 §15.1.5</a>; <a class="clause-ref" href="../core4/g3/s15.html#c-15-1">G3 §15.1(c)</a></p>
+      <p class="item-note"><strong>Applicability / notes:</strong> Treat incoming requests from users of other B/Ds as coming from un-trusted networks and implement sufficient application-specific controls, including measures such as automatic session timeout (Should).</p>
+    </div>
+  </div>
+</li>
+
+<li class="item" id="SC-09-006" data-id="SC-09-006" data-modality="shall" data-flag="0">
+  <div class="item-row">
+    <input type="checkbox" id="tick-SC-09-006" data-tick="SC-09-006" aria-describedby="note-SC-09-006">
+    <div>
+      <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-09-006</span></div>
+      <label for="tick-SC-09-006">Do not connect unauthorised computer resources, including privately-owned resources and those owned by external service providers, to the government internal network. If there is an operational necessity, obtain DITSO approval and ensure such usage conforms to the same IT security requirements.</label>
+      <p class="item-note clause-line" id="note-SC-09-006"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s15.html#c-15-1">S17 §15.1.6</a>; <a class="clause-ref" href="../core4/g3/s15.html#c-15-1">G3 §15.1(b)</a></p>
+      <p class="item-note"><strong>Applicability / notes:</strong> Users shall never connect unauthorised resources unless approved by the DITSO.</p>
+    </div>
+  </div>
+</li>
+
+<li class="item" id="SC-09-007" data-id="SC-09-007" data-modality="shall" data-flag="0">
+  <div class="item-row">
+    <input type="checkbox" id="tick-SC-09-007" data-tick="SC-09-007" aria-describedby="note-SC-09-007">
+    <div>
+      <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-09-007</span></div>
+      <label for="tick-SC-09-007">Document, monitor and control wireless communications with connection to the government internal network. Employ proper authentication and encryption security controls to protect data communication over such wireless connections, complemented by proper security management processes and practices.</label>
+      <p class="item-note clause-line" id="note-SC-09-007"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s15.html#c-15-1-7">S17 §15.1.7</a>, <a class="clause-ref" href="../core4/s17/s15.html#c-15-1">S17 §15.1.8</a>; <a class="clause-ref" href="../core4/g3/s15.html#c-15-1">G3 §15.1(d)</a></p>
+      <p class="item-note"><strong>Applicability / notes:</strong> Classification-specific wireless transmission rules are in section 1.4 and G3 §15.1(g). Grant access to internal systems via wireless only through a designated gateway (for example a virtual private network) with authentication, encryption, user-level network access control and logging (Shall, G3 §15.1(b)).</p>
+    </div>
+  </div>
+</li>
+
+<li class="item" id="SC-09-008" data-id="SC-09-008" data-modality="shall" data-flag="0">
+  <div class="item-row">
+    <input type="checkbox" id="tick-SC-09-008" data-tick="SC-09-008" aria-describedby="note-SC-09-008">
+    <div>
+      <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (review infrastructure; wireless local area network not to be used for classified transmission without proper controls; encrypt and authenticate traffic to the trusted network) / Should (consider WPA3 but do not rely on it alone; deploy a virtual private network for classified data over wireless)</span><span class="id-code">SC-09-008</span></div>
+      <label for="tick-SC-09-008">Review the Wi-Fi infrastructure periodically to assess the impact of vulnerabilities in Wi-Fi standards and protocols. Do not rely solely on a wireless security protocol (such as WPA3) to protect confidentiality and integrity. Deploy a virtual private network on top of wireless local area networks if classified data is to be communicated over them. Treat a wireless local area network as an un-trusted network and do not use it to transmit classified information without proper security controls; encrypt and authenticate traffic between the wireless local area network and the internal trusted network.</label>
+      <p class="item-note clause-line" id="note-SC-09-008"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s15.html#c-15-1">G3 §15.1(e)–(g)</a></p>
+      <p class="item-note"><strong>Applicability / notes:</strong> Implement appropriate management, technical and end-user wireless controls from the lists in G3 §15.1(f) (Should or consideration).</p>
+    </div>
+  </div>
+</li>
+
+<li class="item" id="SC-09-009" data-id="SC-09-009" data-modality="shall" data-flag="0">
+  <div class="item-row">
+    <input type="checkbox" id="tick-SC-09-009" data-tick="SC-09-009" aria-describedby="note-SC-09-009">
+    <div>
+      <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (Internet access through approved gateways) / Should (deny-by-default; disable unused services and traffic; no direct dial-up)</span><span class="id-code">SC-09-009</span></div>
+      <label for="tick-SC-09-009">Route all Internet access from the departmental network through centrally arranged Internet gateways or the B/D’s own Internet gateway implemented with a secure architecture and proper security measures. The gateway should deny all Internet services unless specifically enabled, and unused configurations, services, ports and unnecessary traffic should be disabled or blocked. Do not establish a direct dial-up connection to an Internet service provider.</label>
+      <p class="item-note clause-line" id="note-SC-09-009"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s15.html#c-15-1">S17 §15.1.9</a>; <a class="clause-ref" href="../core4/g3/s15.html#c-15-1">G3 §15.1(i)</a></p>
+      <p class="item-note"><strong>Applicability / notes:</strong> If standalone machines (not connected to government or departmental networks) use broadband without those gateways, implement sufficient controls (firewall, anti-malware, user permission restriction) and an appropriate approval and control mechanism (Shall).</p>
+    </div>
+  </div>
+</li>
+
+<li class="item" id="SC-09-010" data-id="SC-09-010" data-modality="shall" data-flag="0">
+  <div class="item-row">
+    <input type="checkbox" id="tick-SC-09-010" data-tick="SC-09-010" aria-describedby="note-SC-09-010">
+    <div>
+      <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-09-010</span></div>
+      <label for="tick-SC-09-010">Do not connect workstations or mobile devices to an external network (for example via a dial-up modem, wireless interface or broadband link) if they are simultaneously connected to a government internal network, unless with DITSO approval. Computers that can simultaneously access a broadband Internet connection and an internal network shall be strictly prohibited except with proper security safeguard and DITSO approval.</label>
+      <p class="item-note clause-line" id="note-SC-09-010"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s15.html#c-15-1">S17 §15.1.10</a>; <a class="clause-ref" href="../core4/g3/s15.html#c-15-1">G3 §15.1(b)</a>, <a class="clause-ref" href="../core4/g3/s15.html#c-15-1">G3 §15.1(i)</a></p>
+      <p class="item-note"><strong>Applicability / notes:</strong> Simultaneous internal and external connections.</p>
+    </div>
+  </div>
+</li>
+
+<li class="item" id="SC-09-011" data-id="SC-09-011" data-modality="shall" data-flag="0">
+  <div class="item-row">
+    <input type="checkbox" id="tick-SC-09-011" data-tick="SC-09-011" aria-describedby="note-SC-09-011">
+    <div>
+      <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-09-011</span></div>
+      <label for="tick-SC-09-011">Implement an intrusion detection strategy to detect abnormal activities on the network by installing network intrusion detection or prevention systems at critical nodes, with signatures and recognition patterns tuned to reduce false alarms.</label>
+      <p class="item-note clause-line" id="note-SC-09-011"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s15.html#c-15-1">G3 §15.1(b)</a></p>
+      <p class="item-note"><strong>Applicability / notes:</strong> Critical network nodes.</p>
+    </div>
+  </div>
+</li>
+
+<li class="item" id="SC-09-012" data-id="SC-09-012" data-modality="shall" data-flag="0">
+  <div class="item-row">
+    <input type="checkbox" id="tick-SC-09-012" data-tick="SC-09-012" aria-describedby="note-SC-09-012">
+    <div>
+      <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-09-012</span></div>
+      <label for="tick-SC-09-012">Do not access administrative consoles and management interfaces of information systems directly from the Internet where technically feasible.</label>
+      <p class="item-note clause-line" id="note-SC-09-012"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s15.html#c-15-1">G3 §15.1(b)</a></p>
+      <p class="item-note"><strong>Applicability / notes:</strong> Where technically feasible.</p>
+    </div>
+  </div>
+</li>
+
+<li class="item" id="SC-09-013" data-id="SC-09-013" data-modality="shall" data-flag="0">
+  <div class="item-row">
+    <input type="checkbox" id="tick-SC-09-013" data-tick="SC-09-013" aria-describedby="note-SC-09-013">
+    <div>
+      <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-09-013</span></div>
+      <label for="tick-SC-09-013">Protect resource records of government Internet domains with DNSSEC. Protect all government Internet mails to the public with prevailing email authenticity standards (SPF, DKIM or DMARC). Implement encrypted transmission (for example HTTPS) for all Internet services, including informational websites.</label>
+      <p class="item-note clause-line" id="note-SC-09-013"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s15.html#c-15-1">G3 §15.1(h)</a></p>
+      <p class="item-note"><strong>Applicability / notes:</strong> Government Internet resources and mail to the public. Internet information enquiry or transaction processing requires user authentication; one-time codes and multi-factor authentication may be required (May).</p>
+    </div>
+  </div>
+</li>
+
+<li class="item" id="SC-09-014" data-id="SC-09-014" data-modality="shall" data-flag="0">
+  <div class="item-row">
+    <input type="checkbox" id="tick-SC-09-014" data-tick="SC-09-014" aria-describedby="note-SC-09-014">
+    <div>
+      <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (review, approve at Head of B/D or delegated directorate level, and revoke) / Should (technical controls such as content filtering)</span><span class="id-code">SC-09-014</span></div>
+      <label for="tick-SC-09-014">Critically review, on a regular basis, the necessity of user access to personal webmail, public cloud storage and web-version instant messaging services. Grant access only when justified by genuine needs and legitimate purposes with approval from the Head of B/D or an explicitly delegated officer at directorate level, and revoke access promptly when no longer required. Employ technical controls such as web content filtering to prevent unauthorised access to those services.</label>
+      <p class="item-note clause-line" id="note-SC-09-014"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s15.html#c-15-1">G3 §15.1(h)</a></p>
+      <p class="item-note"><strong>Applicability / notes:</strong> These services introduce significant security risks including unauthorised disclosure and data breaches during transmission.</p>
+    </div>
+  </div>
+</li>
+
+<li class="item" id="SC-09-015" data-id="SC-09-015" data-modality="shall" data-flag="0">
+  <div class="item-row">
+    <input type="checkbox" id="tick-SC-09-015" data-tick="SC-09-015" aria-describedby="note-SC-09-015">
+    <div>
+      <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-09-015</span></div>
+      <label for="tick-SC-09-015">Block users’ access to any IP address or websites that are known or suspected to be malicious.</label>
+      <p class="item-note clause-line" id="note-SC-09-015"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s15.html#c-15-1">G3 §15.1(i)</a></p>
+      <p class="item-note"><strong>Applicability / notes:</strong> To reduce phishing and malicious-content risk.</p>
+    </div>
+  </div>
+</li>
+
+<li class="item" id="SC-09-016" data-id="SC-09-016" data-modality="shall" data-flag="0">
+  <div class="item-row">
+    <input type="checkbox" id="tick-SC-09-016" data-tick="SC-09-016" aria-describedby="note-SC-09-016">
+    <div>
+      <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (personal firewalls on computers that may connect directly to un-trusted networks) / Should (browser configuration guidelines)</span><span class="id-code">SC-09-016</span></div>
+      <label for="tick-SC-09-016">Install personal firewalls on computers that may directly connect to un-trusted networks such as the Internet or third-party networks. Configure web browsers securely (disable risky active content except with trusted sources, keep browsers patched, disable automatic remembering of passwords, enable pop-up blocking except for trusted sites, clear caches regularly, disable automatic plug-in installation).</label>
+      <p class="item-note clause-line" id="note-SC-09-016"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s15.html#c-15-1">G3 §15.1(j)</a></p>
+      <p class="item-note"><strong>Applicability / notes:</strong> LAN/System Administrators shall install the personal firewalls. Promote staff awareness of proper use of Internet services (Should); staff shall be aware that improper Internet use can harm government IT infrastructure or reputation (Shall, G3 §15.1(h)).</p>
+    </div>
+  </div>
+</li>
+</ul></section><section class="scenario-sub" id="9-2-information-transfer-and-electronic-messaging"><h2>9.2  Information transfer and electronic messaging</h2><p>Classification-specific transmission and email rules are also in section 1.4.</p><ul class="items">
+<li class="item" id="SC-09-017" data-id="SC-09-017" data-modality="should" data-flag="0">
+  <div class="item-row">
+    <input type="checkbox" id="tick-SC-09-017" data-tick="SC-09-017" aria-describedby="note-SC-09-017">
+    <div>
+      <div class="item-meta"><span class="badge badge-should">Should</span><span class="id-code">SC-09-017</span></div>
+      <label for="tick-SC-09-017">Conduct a security risk assessment to ascertain the trustworthiness of communication networks in use and identify associated risks. Consider implementing encryption at data, application or network level to minimise unauthorised access. Treat a network as trusted only if it is protected within a physically secured area, secured against unauthorised tampering, and equipped with a well-defined IT security policy controlling configuration and administration of network equipment.</label>
+      <p class="item-note clause-line" id="note-SC-09-017"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s15.html#c-15-2">G3 §15.2(a)</a></p>
+      <p class="item-note"><strong>Applicability / notes:</strong> Networks not meeting the trusted definition are un-trusted. Rules requiring encryption of classified transmission are in section 1.4.</p>
+    </div>
+  </div>
+</li>
+
+<li class="item" id="SC-09-018" data-id="SC-09-018" data-modality="shall" data-flag="0">
+  <div class="item-row">
+    <input type="checkbox" id="tick-SC-09-018" data-tick="SC-09-018" aria-describedby="note-SC-09-018">
+    <div>
+      <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (formal request for an account; encrypt classified messaging in transit or storage) / Should (restrict public email; offer authentication, encryption and digital signature services)</span><span class="id-code">SC-09-018</span></div>
+      <label for="tick-SC-09-018">Require a formal request to apply for an email account. Encrypt electronic messaging containing classified information during transmission or storage. Restrict use of public email unless unavoidable due to business needs. Make authentication, encryption and digital signature services available for email over the Internet and on internal networks.</label>
+      <p class="item-note clause-line" id="note-SC-09-018"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s15.html#c-15-2">G3 §15.2(b)</a></p>
+      <p class="item-note"><strong>Applicability / notes:</strong> Approved classified email systems — section 1.4.</p>
+    </div>
+  </div>
+</li>
+
+<li class="item" id="SC-09-019" data-id="SC-09-019" data-modality="shall" data-flag="0">
+  <div class="item-row">
+    <input type="checkbox" id="tick-SC-09-019" data-tick="SC-09-019" aria-describedby="note-SC-09-019">
+    <div>
+      <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-09-019</span></div>
+      <label for="tick-SC-09-019">Establish and maintain a systematic, clearly documented process for recording, retention and destruction of electronic mail messages and accompanying logs. Properly maintain and protect internal email address lists from unauthorised access and modification. Use user authentication, such as passwords, for workstations and email accounts.</label>
+      <p class="item-note clause-line" id="note-SC-09-019"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s15.html#c-15-2-4">S17 §15.2.4</a>, <a class="clause-ref" href="../core4/s17/s15.html#c-15-2">S17 §15.2.5</a>; <a class="clause-ref" href="../core4/g3/s15.html#c-15-2">G3 §15.2(c)</a></p>
+      <p class="item-note"><strong>Applicability / notes:</strong> System administrators. Consider enabling audit trails for email access and using alert reports or alarms (May or Should). Avoid revealing specific internal system or configuration details in email headers if feasible (Should).</p>
+    </div>
+  </div>
+</li>
+
+<li class="item" id="SC-09-020" data-id="SC-09-020" data-modality="should" data-flag="0">
+  <div class="item-row">
+    <input type="checkbox" id="tick-SC-09-020" data-tick="SC-09-020" aria-describedby="note-SC-09-020">
+    <div>
+      <div class="item-meta"><span class="badge badge-should">Should</span><span class="id-code">SC-09-020</span></div>
+      <label for="tick-SC-09-020">Do not open or forward electronic messages from unknown or suspicious sources. If an email is suspected to contain malware or suspicious content, report it immediately to management and the LAN/System Administrator and follow the incident response plan. Do not automatically process attachments in email clients. Do not automatically forward official emails to external email systems unless the security of the email system can be assured.</label>
+      <p class="item-note clause-line" id="note-SC-09-020"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s15.html#c-15-2-7">S17 §15.2.7</a>; <a class="clause-ref" href="../core4/g3/s15.html#c-15-2">G3 §15.2(c)</a></p>
+      <p class="item-note"><strong>Applicability / notes:</strong> Users. Verify sender identity through alternate channels if in doubt (Should).</p>
+    </div>
+  </div>
+</li>
+
+<li class="item" id="SC-09-021" data-id="SC-09-021" data-modality="shall" data-flag="0">
+  <div class="item-row">
+    <input type="checkbox" id="tick-SC-09-021" data-tick="SC-09-021" aria-describedby="note-SC-09-021">
+    <div>
+      <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (need-to-know; protection arrangements comply as far as possible with government standards) / Should (treat as un-trusted; sufficient controls)</span><span class="id-code">SC-09-021</span></div>
+      <label for="tick-SC-09-021">Pass information to external parties only on a “need to know” basis, and ensure arrangements for the protection of classified information comply as far as possible with the standards adopted within the Government. Treat network communication with external parties (non-government organisations, government-related organisations, outsourcers or external service providers) as un-trusted and implement sufficient application-specific security controls.</label>
+      <p class="item-note clause-line" id="note-SC-09-021"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s15.html#c-15-2-6">S17 §15.2.6</a>; <a class="clause-ref" href="../core4/g3/s15.html#c-15-2">G3 §15.2(d)</a></p>
+      <p class="item-note"><strong>Applicability / notes:</strong> External parties.</p>
+    </div>
+  </div>
+</li>
+
+<li class="item" id="SC-09-022" data-id="SC-09-022" data-modality="shall" data-flag="0">
+  <div class="item-row">
+    <input type="checkbox" id="tick-SC-09-022" data-tick="SC-09-022" aria-describedby="note-SC-09-022">
+    <div>
+      <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (establish and document the agreement) / Should (minimum agreement content; policies for information and media in transit)</span><span class="id-code">SC-09-022</span></div>
+      <label for="tick-SC-09-022">Establish and document an agreement on the secure transfer of classified information between the B/D and any external party. Information transfer agreements should include: an obligation not to disclose classified information to third parties or an indemnity with the Government as appropriate; measures to protect classified information (such as cryptography and access control); responsibilities and liabilities in the event of information security incidents such as data leakage; and technical standards for recording or reading the classified information. Establish and maintain policies, procedures and standards to protect information and physical media in transit, and reference them in the agreements.</label>
+      <p class="item-note clause-line" id="note-SC-09-022"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s15.html#c-15-2-6">S17 §15.2.6</a>; <a class="clause-ref" href="../core4/g3/s15.html#c-15-2">G3 §15.2(d)</a></p>
+      <p class="item-note"><strong>Applicability / notes:</strong> External classified transfers.</p>
+    </div>
+  </div>
+</li>
+</ul></section>
+</div>
+<p class="scenario-nav fine"><a href="../scenario-checklists.html">All scenarios</a> · <a href="s08.html">Previous · 8</a> · <a href="s10.html">Next · 10</a></p>
+<p class="copy-notice">copied/distributed with the permission of the Government of the Hong Kong Special Administrative Region of the People's Republic of China. All rights reserved.</p>
+<p class="copy-notice"><strong>Checklist wording is a practical derivation for internal use. The official S17/G3 text prevails in case of conflict.</strong></p>
+
+    </main>
+  </div>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <p>Learning aid only. Authoritative text remains S17, G3, Security Regulations, and B/D local policies.</p>
+      <nav aria-label="Footer">
+        <a href="../glossary.html">Glossary</a>
+        <a href="../governance.html">Content governance</a>
+        <a href="../start/new-joiners.html">New joiners</a>
+      </nav>
+      <p class="progress-transfer-note fine no-print">Optional ticks, gap notes, and quiz scores stay in this browser. Use <strong>Export progress</strong> in the top bar to download or import JSON. Not a sign-off.</p>
+    </div>
+  </footer>
+  <div id="hub-progress-modal" class="hub-progress-modal" hidden>
+    <div class="hub-progress-backdrop" data-progress-close tabindex="-1"></div>
+    <div class="hub-progress-dialog" role="dialog" aria-modal="true" aria-labelledby="hub-progress-title" data-progress-dialog>
+      <header class="hub-progress-header">
+        <h2 id="hub-progress-title">Export progress</h2>
+        <button type="button" class="hub-progress-close" data-progress-close aria-label="Close">×</button>
+      </header>
+      <div class="hub-progress-body">
+        <section class="hub-progress-section" aria-labelledby="hub-progress-export-heading">
+          <h3 id="hub-progress-export-heading">Choose what to download</h3>
+          <p class="fine">Only items stored in this browser are listed. Not a sign-off.</p>
+          <div class="hub-progress-toolbar">
+            <button type="button" class="btn btn-ghost" data-progress-select-all>Select all</button>
+            <button type="button" class="btn btn-ghost" data-progress-select-none>Clear</button>
+          </div>
+          <div class="hub-progress-choices" data-progress-choices></div>
+          <p class="hub-progress-empty fine" data-progress-empty hidden>No optional ticks, gap notes, or quiz results are stored in this browser yet.</p>
+          <button type="button" class="btn btn-primary" data-progress-download>Download JSON</button>
+        </section>
+        <section class="hub-progress-section hub-progress-import" aria-labelledby="hub-progress-import-heading">
+          <h3 id="hub-progress-import-heading">Import progress</h3>
+          <p class="fine">Importing replaces the optional ticks, gap notes, and quiz results stored in this browser.</p>
+          <div class="hub-progress-import-row">
+            <input type="file" accept="application/json,.json" data-progress-import>
+            <button type="button" class="btn btn-ghost" data-progress-import-run>Import file</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+  <div id="hub-search-modal" class="hub-search-modal" hidden>
+    <div class="hub-search-backdrop" data-hub-search-close tabindex="-1"></div>
+    <div class="hub-search-dialog" role="dialog" aria-modal="true" aria-labelledby="hub-search-title" data-hub-search-dialog>
+      <div class="hub-search-bar">
+        <span class="hub-search-bar-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" focusable="false" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="2"></circle><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></span>
+        <input id="hub-search-input" class="hub-search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search aids, quizzes, Q&amp;A, source, glossary…" data-hub-search-input aria-controls="hub-search-results">
+        <button type="button" class="hub-search-clear" data-hub-search-clear hidden aria-label="Clear search">×</button>
+        <kbd class="hub-search-esc" aria-hidden="true">Esc</kbd>
+      </div>
+      <div id="hub-search-results" class="hub-search-body" data-hub-search-body tabindex="-1">
+        <h2 id="hub-search-title" class="hub-search-lead">Search decision aids, quizzes, Q&amp;A, source sections, and glossary terms</h2>
+        <p class="hub-search-try-label">Try searching for</p>
+        <div class="hub-search-try" data-hub-search-suggestions></div>
+      </div>
+      <div class="hub-search-footer">
+        <p class="hub-search-hints">
+          <kbd aria-hidden="true">↑</kbd><kbd aria-hidden="true">↓</kbd> navigate
+          <kbd aria-hidden="true">↵</kbd> open
+        </p>
+        <a class="hub-search-full" href="../core4/index.html" data-hub-search-full>Full site search</a>
+      </div>
+    </div>
+  </div>
+  <script src="../assets/js/hub.js?v=c4dbd3db90"></script>
+<script src="../assets/js/hub-search-data.js?v=d78d88c3cb"></script>
+<script src="../assets/js/hub-search.js?v=7b2f4ec58e"></script>
+<script src="../assets/js/source-search-data.js?v=99f5ed8594"></script>
+<script src="../assets/js/source-search.js?v=581a02128f"></script>
+<script src="../assets/js/glossary-terms-data.js?v=b82effc57e"></script>
+<script src="../assets/js/glossary-terms.js?v=8b612809e3"></script>
+</body>
+</html>

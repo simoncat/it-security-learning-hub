@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light">
+  <title>6. Cryptographic controls · HKSARG IT Security Learning Hub</title>
+  <meta name="description" content="6. Cryptographic controls. Static learning aid for S17 v8.2 and G3 v10.2.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e2744'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='11' fill='white' font-family='Arial' font-weight='700'%3EGS%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../assets/css/hub.css?v=fff9596407">
+</head>
+<body data-page-id="P-CHECKLIST-06" data-page="P-CHECKLIST-06" data-hub-build="eecb83db5357" data-source-sections="S17/G3 scenario 6" data-last-reviewed="2026-10-26" data-owner-role="Hub Content Owner" data-glossary-page="../glossary.html" data-search-root="../">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <div class="mast-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">GS</span>
+        <span>
+          <strong>HKSARG IT Security Learning Hub</strong>
+          <small>S17 + G3</small>
+        </span>
+      </a>
+    </div>
+  </header>
+  <div class="version" role="note">Hub v0.1-MVP · Content aligned to S17 v8.2 / G3 v10.2 · Last reviewed: 2026-10-26</div>
+  <nav class="topnav" aria-label="Primary">
+    <div class="topnav-inner">
+      <div class="topnav-links"><a href="../index.html">Home</a><a href="../spine.html">Overview</a><a href="../start/new-joiners.html">New joiners</a><a href="../start/current-staff.html">Current staff</a><a href="../core1/index.html">Aids</a><a href="../scenario-checklists.html">Checklist</a><a href="../core2/index.html">Quizzes</a><a href="../core3/index.html">Q&amp;A</a><a href="../core4/index.html">Source</a><a href="../glossary.html">Glossary</a></div>
+      <div class="topnav-actions no-print">
+        <button type="button" class="topnav-progress-trigger" data-progress-open aria-haspopup="dialog" aria-controls="hub-progress-modal">
+          Export progress
+        </button>
+        <div class="topnav-search">
+          <button type="button" class="topnav-search-trigger" data-hub-search-open aria-haspopup="dialog" aria-controls="hub-search-modal">
+            <span class="topnav-search-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" focusable="false" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="2"></circle><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></span>
+            <span class="topnav-search-label">Search</span>
+            <kbd class="topnav-search-kbd" data-search-shortcut-hint aria-hidden="true">Ctrl+K</kbd>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <nav class="crumb" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../scenario-checklists.html">Checklist</a></li><li aria-current="page">Scenario 6</li></ol></nav>
+  <div class="shell">
+    <details class="sidenav" open>
+      <summary>On this hub</summary>
+      <nav aria-label="Section"><p class="nav-label">Checklist</p><a href="../scenario-checklists.html">All scenarios</a><a href="s01.html">1. Baseline controls by system tier and da…</a><a href="s02.html">2. Governance, roles and management respon…</a><a href="s03.html">3. Human resource security — joiner, durin…</a><a href="s04.html">4. Asset management and storage media hand…</a><a href="s05.html">5. Access control, including privileged ac…</a><a href="s06.html" aria-current="page">6. Cryptographic controls</a><a href="s07.html">7. Physical and environmental security</a><a href="s08.html">8. Operations security</a><a href="s09.html">9. Communications security, network securi…</a><a href="s10.html">10. Security in the system development life…</a><a href="s11.html">11. Outsourcing, vendor compliance and clou…</a><a href="s12.html">12. Incident response and security incident…</a><a href="s13.html">13. Business continuity and resilience</a><a href="s14.html">14. Compliance, legal and contractual requi…</a></nav>
+    </details>
+    <main id="main">
+      
+<h1><span class="scenario-num">6</span> Cryptographic controls</h1>
+<p class="lede">Scenario 6 of 14 · 6 checklist items. Derived from S17 v8.2 and G3 v10.2 (April 2025). Document date: 2 December 2026 (Hong Kong Time, UTC+8).</p>
+<p class="copy-notice">copied/distributed with the permission of the Government of the Hong Kong Special Administrative Region of the People's Republic of China. All rights reserved.</p>
+<p class="copy-notice"><strong>Checklist wording is a practical derivation for internal use. The official S17/G3 text prevails in case of conflict.</strong></p>
+<div class="toolbar no-print download-toolbar">
+  <a class="btn btn-primary" href="../assets/downloads/G3-S17-Scenario-Checklists.docx" download>Download Word checklist (.docx)</a>
+  <a class="btn btn-ghost" href="../assets/downloads/G3-S17-Scenario-Checklists.md" download>Download markdown mirror (.md)</a>
+</div>
+
+<div class="toolbar no-print">
+  <button type="button" class="btn btn-ghost" data-filter="all" aria-pressed="true">All items</button>
+  <button type="button" class="btn btn-ghost" data-filter="flag" aria-pressed="false">Show only App C items</button>
+  <button type="button" class="btn btn-ghost" data-filter="shall" aria-pressed="false">Shall only</button>
+  <button type="button" class="btn btn-ghost" data-action="expand" data-open="true">Expand sections</button>
+  <button type="button" class="btn btn-ghost" data-action="expand" data-open="false">Collapse sections</button>
+  <button type="button" class="btn btn-primary" data-action="print">Print this scenario</button>
+  <button type="button" class="btn btn-ghost" data-action="clear-ticks">Clear ticks in this browser</button>
+</div>
+<p class="storage-note">Optional self-progress. Stored only in this browser.</p>
+<p data-progress-readout></p>
+
+
+<details class="legend-bar" open>
+  <summary>Legend</summary>
+  <div class="legend-row">
+    <span><span class="badge badge-shall">Shall</span> mandatory — must do</span>
+    <span><span class="badge badge-should">Should</span> best practice — implement whenever possible</span>
+    <span><span class="badge badge-may">May</span> desirable best practice</span>
+    <span><span class="badge badge-appc">App C</span> extra controls for Tier 2 or Tier 3. Tier 3 includes every Tier 2 control.</span>
+    <span class="plain">Checkbox = optional self-progress tick. Stored only in this browser.</span>
+  </div>
+</details>
+
+<p class="scenario-nav fine"><a href="../scenario-checklists.html">All scenarios</a> · <a href="s05.html">Previous · 5</a> · <a href="s07.html">Next · 7</a></p>
+<div data-checklist class="scenario-page-body">
+<p>Use this checklist to confirm proper and effective use of cryptography to protect the confidentiality, authenticity and integrity of information, and to confirm cryptographic key management through the whole life cycle. Classification-specific key lengths and key-separation rules are also in section 1.4.</p><section class="scenario-sub" id="6-1-encryption-and-key-management"><h2>6.1  Encryption and key management</h2><ul class="items">
+<li class="item" id="SC-06-001" data-id="SC-06-001" data-modality="shall" data-flag="0">
+  <div class="item-row">
+    <input type="checkbox" id="tick-SC-06-001" data-tick="SC-06-001" aria-describedby="note-SC-06-001">
+    <div>
+      <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-06-001</span></div>
+      <label for="tick-SC-06-001">Ensure proper and effective use of cryptography to protect the confidentiality, authenticity and integrity of information, and comply with government security requirements on the use of encryption for classified data.</label>
+      <p class="item-note clause-line" id="note-SC-06-001"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s12.html#c-12">S17 §12 intro</a>; <a class="clause-ref" href="../core4/s17/s12.html#c-12-1-1">S17 §12.1.1</a>; <a class="clause-ref" href="../core4/g3/s12.html#c-12">G3 §12 intro</a>; <a class="clause-ref" href="../core4/g3/s12.html#c-12-1">G3 §12.1(a)</a></p>
+      <p class="item-note"><strong>Applicability / notes:</strong> All classified data. Prefer encrypting a file rather than relying only on an application protection feature (Should).</p>
+    </div>
+  </div>
+</li>
+
+<li class="item" id="SC-06-002" data-id="SC-06-002" data-modality="should" data-flag="0">
+  <div class="item-row">
+    <input type="checkbox" id="tick-SC-06-002" data-tick="SC-06-002" aria-describedby="note-SC-06-002">
+    <div>
+      <div class="item-meta"><span class="badge badge-should">Should</span> <span class="obligation-detail">Should (hash or encrypt stored passwords; SHA-2 or equivalent) / Shall (do not use SHA-1 except legacy; keep encryption and decryption keys secret)</span><span class="id-code">SC-06-002</span></div>
+      <label for="tick-SC-06-002">Hash or encrypt user passwords used for authentication or administration when stored. Use at least SHA-2 or equivalent for hashing (SM3 may be used subject to operational needs). Do not use SHA-1 unless for legacy systems. If encryption is used, keep symmetric encryption keys and decryption keys secret and do not disclose them to unauthorised users.</label>
+      <p class="item-note clause-line" id="note-SC-06-002"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s12.html#c-12-1">G3 §12.1(a)</a></p>
+      <p class="item-note"><strong>Applicability / notes:</strong> Storage of passwords and key secrecy.</p>
+    </div>
+  </div>
+</li>
+
+<li class="item" id="SC-06-003" data-id="SC-06-003" data-modality="shall" data-flag="0">
+  <div class="item-row">
+    <input type="checkbox" id="tick-SC-06-003" data-tick="SC-06-003" aria-describedby="note-SC-06-003">
+    <div>
+      <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-06-003</span></div>
+      <label for="tick-SC-06-003">Manage cryptographic keys through their whole life cycle, including generating, storing, archiving, retrieving, distributing, retiring and destroying keys.</label>
+      <p class="item-note clause-line" id="note-SC-06-003"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s12.html#c-12-1-1">S17 §12.1.1</a></p>
+      <p class="item-note"><strong>Applicability / notes:</strong> All cryptographic keys. “Key” in G3 §12.1(b) refers to a code used with respect to classified information for authentication, decryption or generation of a digital signature.</p>
+    </div>
+  </div>
+</li>
+
+<li class="item" id="SC-06-004" data-id="SC-06-004" data-modality="should" data-flag="0">
+  <div class="item-row">
+    <input type="checkbox" id="tick-SC-06-004" data-tick="SC-06-004" aria-describedby="note-SC-06-004">
+    <div>
+      <div class="item-meta"><span class="badge badge-should">Should</span><span class="id-code">SC-06-004</span></div>
+      <label for="tick-SC-06-004">Document and perform key management in accordance with the practices in G3 §12.1(b): physically protect key-generation equipment; store the master key securely (for example in a hardware security module or trusted platform module) and do not let it leave secure storage for its service life; recover keys only if needed and only by authorised personnel, with the recovery secret protected by at least two levels of independent access control; back up keys with proper protection and a documented access process; never transport keys together with the data or media containing the encrypted data; define activation and deactivation dates and establish revocation and replacement processes; record in an audit trail all access to key recovery passwords and to backed-up keys.</label>
+      <p class="item-note clause-line" id="note-SC-06-004"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s12.html#c-12-1">G3 §12.1(b)</a></p>
+      <p class="item-note"><strong>Applicability / notes:</strong> Key life-cycle practices. Shall requirements for CONFIDENTIAL-or-above key length and separate key storage are in section 1.4.</p>
+    </div>
+  </div>
+</li>
+
+<li class="item" id="SC-06-005" data-id="SC-06-005" data-modality="should" data-flag="0">
+  <div class="item-row">
+    <input type="checkbox" id="tick-SC-06-005" data-tick="SC-06-005" aria-describedby="note-SC-06-005">
+    <div>
+      <div class="item-meta"><span class="badge badge-should">Should</span><span class="id-code">SC-06-005</span></div>
+      <label for="tick-SC-06-005">Protect the ultimate key-encryption key in accordance with relevant government security requirements where a data-encryption key is itself protected by another key.</label>
+      <p class="item-note clause-line" id="note-SC-06-005"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s12.html#c-12-1">G3 §12.1(b)</a></p>
+      <p class="item-note"><strong>Applicability / notes:</strong> Layered key-encryption implementations.</p>
+    </div>
+  </div>
+</li>
+
+<li class="item" id="SC-06-006" data-id="SC-06-006" data-modality="should" data-flag="0">
+  <div class="item-row">
+    <input type="checkbox" id="tick-SC-06-006" data-tick="SC-06-006" aria-describedby="note-SC-06-006">
+    <div>
+      <div class="item-meta"><span class="badge badge-should">Should</span><span class="id-code">SC-06-006</span></div>
+      <label for="tick-SC-06-006">Do not distribute a decryption key along with the encrypted file during file distribution.</label>
+      <p class="item-note clause-line" id="note-SC-06-006"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s12.html#c-12-1">G3 §12.1(b)</a></p>
+      <p class="item-note"><strong>Applicability / notes:</strong> Stated as a danger to avoid; treat as required practice for classified file distribution.</p>
+    </div>
+  </div>
+</li>
+</ul></section>
+</div>
+<p class="scenario-nav fine"><a href="../scenario-checklists.html">All scenarios</a> · <a href="s05.html">Previous · 5</a> · <a href="s07.html">Next · 7</a></p>
+<p class="copy-notice">copied/distributed with the permission of the Government of the Hong Kong Special Administrative Region of the People's Republic of China. All rights reserved.</p>
+<p class="copy-notice"><strong>Checklist wording is a practical derivation for internal use. The official S17/G3 text prevails in case of conflict.</strong></p>
+
+    </main>
+  </div>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <p>Learning aid only. Authoritative text remains S17, G3, Security Regulations, and B/D local policies.</p>
+      <nav aria-label="Footer">
+        <a href="../glossary.html">Glossary</a>
+        <a href="../governance.html">Content governance</a>
+        <a href="../start/new-joiners.html">New joiners</a>
+      </nav>
+      <p class="progress-transfer-note fine no-print">Optional ticks, gap notes, and quiz scores stay in this browser. Use <strong>Export progress</strong> in the top bar to download or import JSON. Not a sign-off.</p>
+    </div>
+  </footer>
+  <div id="hub-progress-modal" class="hub-progress-modal" hidden>
+    <div class="hub-progress-backdrop" data-progress-close tabindex="-1"></div>
+    <div class="hub-progress-dialog" role="dialog" aria-modal="true" aria-labelledby="hub-progress-title" data-progress-dialog>
+      <header class="hub-progress-header">
+        <h2 id="hub-progress-title">Export progress</h2>
+        <button type="button" class="hub-progress-close" data-progress-close aria-label="Close">×</button>
+      </header>
+      <div class="hub-progress-body">
+        <section class="hub-progress-section" aria-labelledby="hub-progress-export-heading">
+          <h3 id="hub-progress-export-heading">Choose what to download</h3>
+          <p class="fine">Only items stored in this browser are listed. Not a sign-off.</p>
+          <div class="hub-progress-toolbar">
+            <button type="button" class="btn btn-ghost" data-progress-select-all>Select all</button>
+            <button type="button" class="btn btn-ghost" data-progress-select-none>Clear</button>
+          </div>
+          <div class="hub-progress-choices" data-progress-choices></div>
+          <p class="hub-progress-empty fine" data-progress-empty hidden>No optional ticks, gap notes, or quiz results are stored in this browser yet.</p>
+          <button type="button" class="btn btn-primary" data-progress-download>Download JSON</button>
+        </section>
+        <section class="hub-progress-section hub-progress-import" aria-labelledby="hub-progress-import-heading">
+          <h3 id="hub-progress-import-heading">Import progress</h3>
+          <p class="fine">Importing replaces the optional ticks, gap notes, and quiz results stored in this browser.</p>
+          <div class="hub-progress-import-row">
+            <input type="file" accept="application/json,.json" data-progress-import>
+            <button type="button" class="btn btn-ghost" data-progress-import-run>Import file</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+  <div id="hub-search-modal" class="hub-search-modal" hidden>
+    <div class="hub-search-backdrop" data-hub-search-close tabindex="-1"></div>
+    <div class="hub-search-dialog" role="dialog" aria-modal="true" aria-labelledby="hub-search-title" data-hub-search-dialog>
+      <div class="hub-search-bar">
+        <span class="hub-search-bar-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" focusable="false" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="2"></circle><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></span>
+        <input id="hub-search-input" class="hub-search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search aids, quizzes, Q&amp;A, source, glossary…" data-hub-search-input aria-controls="hub-search-results">
+        <button type="button" class="hub-search-clear" data-hub-search-clear hidden aria-label="Clear search">×</button>
+        <kbd class="hub-search-esc" aria-hidden="true">Esc</kbd>
+      </div>
+      <div id="hub-search-results" class="hub-search-body" data-hub-search-body tabindex="-1">
+        <h2 id="hub-search-title" class="hub-search-lead">Search decision aids, quizzes, Q&amp;A, source sections, and glossary terms</h2>
+        <p class="hub-search-try-label">Try searching for</p>
+        <div class="hub-search-try" data-hub-search-suggestions></div>
+      </div>
+      <div class="hub-search-footer">
+        <p class="hub-search-hints">
+          <kbd aria-hidden="true">↑</kbd><kbd aria-hidden="true">↓</kbd> navigate
+          <kbd aria-hidden="true">↵</kbd> open
+        </p>
+        <a class="hub-search-full" href="../core4/index.html" data-hub-search-full>Full site search</a>
+      </div>
+    </div>
+  </div>
+  <script src="../assets/js/hub.js?v=c4dbd3db90"></script>
+<script src="../assets/js/hub-search-data.js?v=d78d88c3cb"></script>
+<script src="../assets/js/hub-search.js?v=7b2f4ec58e"></script>
+<script src="../assets/js/source-search-data.js?v=99f5ed8594"></script>
+<script src="../assets/js/source-search.js?v=581a02128f"></script>
+<script src="../assets/js/glossary-terms-data.js?v=b82effc57e"></script>
+<script src="../assets/js/glossary-terms.js?v=8b612809e3"></script>
+</body>
+</html>
