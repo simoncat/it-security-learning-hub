@@ -9,9 +9,9 @@
   <title>8. Operations security · HKSARG IT Security Learning Hub</title>
   <meta name="description" content="8. Operations security. Static learning aid for S17 v8.2 and G3 v10.2.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e2744'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='11' fill='white' font-family='Arial' font-weight='700'%3EGS%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="../assets/css/hub.css?v=fff9596407">
+  <link rel="stylesheet" href="../assets/css/hub.css?v=2c8cb0c09a">
 </head>
-<body data-page-id="P-CHECKLIST-08" data-page="P-CHECKLIST-08" data-hub-build="eecb83db5357" data-source-sections="S17/G3 scenario 8" data-last-reviewed="2026-10-26" data-owner-role="Hub Content Owner" data-glossary-page="../glossary.html" data-search-root="../">
+<body data-page-id="P-CHECKLIST-08" data-page="P-CHECKLIST-08" data-hub-build="72ed42272c06" data-source-sections="S17/G3 scenario 8" data-last-reviewed="2026-10-26" data-owner-role="Hub Content Owner" data-glossary-page="../glossary.html" data-search-root="../">
   <a class="skip" href="#main">Skip to content</a>
   <header class="mast">
     <div class="mast-inner">
@@ -85,463 +85,548 @@
 
 <p class="scenario-nav fine"><a href="../scenario-checklists.html">All scenarios</a> · <a href="s07.html">Previous · 7</a> · <a href="s09.html">Next · 9</a></p>
 <div data-checklist class="scenario-page-body">
-<p>Use this checklist for secure day-to-day operations: least functionality and documented procedures, malware protection, backup and recovery, logging, control of the operational environment, vulnerability and patch management, authorised software, and threat management. Additional Tier 2 and Tier 3 operations controls (off-site backup, capacity plan, end-of-support timing, one-month vulnerability fix with DITSO updates, and Tier 3 24×7 monitoring and SIEM) are in sections 1.2 and 1.3.</p><section class="scenario-sub" id="8-1-operational-procedures-least-functionality-and-change"><h2>8.1  Operational procedures, least functionality and change</h2><ul class="items">
-<li class="item" id="SC-08-001" data-id="SC-08-001" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-08-001" data-tick="SC-08-001" aria-describedby="note-SC-08-001">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (adopt least functionality and least privilege for hardening, resource assignment and network access) / Should (configure only essential capabilities; disable unused ports and protocols)</span><span class="id-code">SC-08-001</span></div>
-      <label for="tick-SC-08-001">Manage information systems using the principles of least functionality and least privilege, with all unnecessary services or components removed or restricted. Configure systems to provide only essential capabilities and prohibit or restrict unneeded functions, ports, protocols and/or services.</label>
-      <p class="item-note clause-line" id="note-SC-08-001"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s14.html#c-14-1-1">S17 §14.1.1</a>; <a class="clause-ref" href="../core4/g3/s14.html#c-14-1">G3 §14.1(a)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Applies when performing system hardening, assigning resources and privileges, and accessing networks or network services.</p>
-    </div>
-  </div>
-</li>
+<p>Use this checklist for secure day-to-day operations: least functionality and documented procedures, malware protection, backup and recovery, logging, control of the operational environment, vulnerability and patch management, authorised software, and threat management. Additional Tier 2 and Tier 3 operations controls (off-site backup, capacity plan, end-of-support timing, one-month vulnerability fix with DITSO updates, and Tier 3 24×7 monitoring and SIEM) are in sections 1.2 and 1.3.</p><section class="scenario-sub" id="8-1-operational-procedures-least-functionality-and-change"><h2>8.1  Operational procedures, least functionality and change</h2>
+<div class="checklist-table-wrap">
+  <table class="checklist-table">
+    <caption>8.1  Operational procedures, least functionality and change — checklist items</caption>
+    <thead>
+      <tr>
+        <th scope="col" class="col-tick">Tick</th>
+        <th scope="col" class="col-desc">Description</th>
+        <th scope="col" class="col-clauses">Clauses</th>
+        <th scope="col" class="col-remarks">Remarks</th>
+      </tr>
+    </thead>
+    <tbody>
 
-<li class="item" id="SC-08-002" data-id="SC-08-002" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-08-002" data-tick="SC-08-002" aria-describedby="note-SC-08-002">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (carefully consider security-affecting changes) / Should (change management practices listed)</span><span class="id-code">SC-08-002</span></div>
-      <label for="tick-SC-08-002">Carefully consider changes affecting existing security protection mechanisms. Control changes to information systems; subject operational systems and application software to strict change management, considering identification and recording of significant changes, planning and testing, impact assessment including security, formal approval, communication, fallback, and an emergency change process.</label>
-      <p class="item-note clause-line" id="note-SC-08-002"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s14.html#c-14-1-2">S17 §14.1.2</a>; <a class="clause-ref" href="../core4/g3/s14.html#c-14-1">G3 §14.1(b)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> See also G3 §14.5(b) and §16.2(e).</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-08-001" data-id="SC-08-001" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-08-001" data-tick="SC-08-001" aria-label="Mark item 1">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (adopt least functionality and least privilege for hardening, resource assignment and network access) / Should (configure only essential capabilities; disable unused ports and protocols)</span><span class="id-code">SC-08-001</span></div>
+    <label for="tick-SC-08-001"><span class="row-num">1.</span> Manage information systems using the principles of least functionality and least privilege, with all unnecessary services or components removed or restricted. Configure systems to provide only essential capabilities and prohibit or restrict unneeded functions, ports, protocols and/or services.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s14.html#c-14-1-1">S17 §14.1.1</a>; <a class="clause-ref" href="../core4/g3/s14.html#c-14-1">G3 §14.1(a)</a></td>
+  <td class="col-remarks">Applies when performing system hardening, assigning resources and privileges, and accessing networks or network services.</td>
+</tr>
 
-<li class="item" id="SC-08-003" data-id="SC-08-003" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-08-003" data-tick="SC-08-003" aria-describedby="note-SC-08-003">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (document, follow, review procedures) / Should (activity documentation and baseline configuration)</span><span class="id-code">SC-08-003</span></div>
-      <label for="tick-SC-08-003">Properly document, follow, maintain and periodically review operational and administrative procedures for information systems, and make them available to users who need them. Prepare documentation for system activities such as start-up and shut-down, backup, equipment maintenance, media handling and computer room management. Develop, maintain and regularly review baseline configuration of information systems.</label>
-      <p class="item-note clause-line" id="note-SC-08-003"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s14.html#c-14-1-3">S17 §14.1.3</a>; <a class="clause-ref" href="../core4/g3/s14.html#c-14-1">G3 §14.1(c)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> All information systems.</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-08-002" data-id="SC-08-002" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-08-002" data-tick="SC-08-002" aria-label="Mark item 2">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (carefully consider security-affecting changes) / Should (change management practices listed)</span><span class="id-code">SC-08-002</span></div>
+    <label for="tick-SC-08-002"><span class="row-num">2.</span> Carefully consider changes affecting existing security protection mechanisms. Control changes to information systems; subject operational systems and application software to strict change management, considering identification and recording of significant changes, planning and testing, impact assessment including security, formal approval, communication, fallback, and an emergency change process.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s14.html#c-14-1-2">S17 §14.1.2</a>; <a class="clause-ref" href="../core4/g3/s14.html#c-14-1">G3 §14.1(b)</a></td>
+  <td class="col-remarks">See also G3 §14.5(b) and §16.2(e).</td>
+</tr>
 
-<li class="item" id="SC-08-004" data-id="SC-08-004" data-modality="should" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-08-004" data-tick="SC-08-004" aria-describedby="note-SC-08-004">
-    <div>
-      <div class="item-meta"><span class="badge badge-should">Should</span><span class="id-code">SC-08-004</span></div>
-      <label for="tick-SC-08-004">Monitor resource use for capacity management, identify capacity requirements according to business needs, and have a capacity management plan in place for information systems.</label>
-      <p class="item-note clause-line" id="note-SC-08-004"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s14.html#c-14-1">G3 §14.1(d)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Shall for Tier 2 and Tier 3 — section 1.2. Staff in charge of budgeting should take account of demands in the plan.</p>
-    </div>
-  </div>
-</li>
-</ul></section><section class="scenario-sub" id="8-2-protection-from-malware"><h2>8.2  Protection from malware</h2><ul class="items">
-<li class="item" id="SC-08-005" data-id="SC-08-005" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-08-005" data-tick="SC-08-005" aria-describedby="note-SC-08-005">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-08-005</span></div>
-      <label for="tick-SC-08-005">Enable anti-malware protection on all local area network servers, personal computers, mobile devices, and computers connecting to the government internal network via a remote access channel. LAN/System Administrators shall ensure servers, workstations and mobile devices are installed with malware detection and recovery protection measures.</label>
-      <p class="item-note clause-line" id="note-SC-08-005"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s14.html#c-14-2">S17 §14.2.1</a>; <a class="clause-ref" href="../core4/g3/s14.html#c-14-2">G3 §14.2(b)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Enable protection to scan all incoming Internet traffic; configure the gateway to stop, quarantine or drop malicious content and create audit logs (Should).</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-08-003" data-id="SC-08-003" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-08-003" data-tick="SC-08-003" aria-label="Mark item 3">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (document, follow, review procedures) / Should (activity documentation and baseline configuration)</span><span class="id-code">SC-08-003</span></div>
+    <label for="tick-SC-08-003"><span class="row-num">3.</span> Properly document, follow, maintain and periodically review operational and administrative procedures for information systems, and make them available to users who need them. Prepare documentation for system activities such as start-up and shut-down, backup, equipment maintenance, media handling and computer room management. Develop, maintain and regularly review baseline configuration of information systems.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s14.html#c-14-1-3">S17 §14.1.3</a>; <a class="clause-ref" href="../core4/g3/s14.html#c-14-1">G3 §14.1(c)</a></td>
+  <td class="col-remarks">All information systems.</td>
+</tr>
 
-<li class="item" id="SC-08-006" data-id="SC-08-006" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-08-006" data-tick="SC-08-006" aria-describedby="note-SC-08-006">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (protect systems; update regularly and when necessary; follow outbreak instructions) / Should (automatic at least daily; manual at least weekly if auto not possible)</span><span class="id-code">SC-08-006</span></div>
-      <label for="tick-SC-08-006">Protect information systems from malware. Update malware definitions and detection and repair engines regularly and whenever necessary. Configure updates as automatic, at least daily; if automatic updates are not possible, update manually at least once a week. Follow instructions immediately during ad hoc or serious malware outbreaks.</label>
-      <p class="item-note clause-line" id="note-SC-08-006"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s14.html#c-14-2">S17 §14.2.2</a>; <a class="clause-ref" href="../core4/g3/s14.html#c-14-2">G3 §14.2(a)–(b)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Users shall regularly update definitions and engines (G3 §14.2(a)).</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-08-004" data-id="SC-08-004" data-modality="should" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-08-004" data-tick="SC-08-004" aria-label="Mark item 4">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-should">Should</span><span class="id-code">SC-08-004</span></div>
+    <label for="tick-SC-08-004"><span class="row-num">4.</span> Monitor resource use for capacity management, identify capacity requirements according to business needs, and have a capacity management plan in place for information systems.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/s14.html#c-14-1">G3 §14.1(d)</a></td>
+  <td class="col-remarks">Shall for Tier 2 and Tier 3 — section 1.2. Staff in charge of budgeting should take account of demands in the plan.</td>
+</tr>
 
-<li class="item" id="SC-08-007" data-id="SC-08-007" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-08-007" data-tick="SC-08-007" aria-describedby="note-SC-08-007">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-08-007</span></div>
-      <label for="tick-SC-08-007">Do not use storage media and files from an unknown source or origin unless they have been checked and cleaned for malware. Screen and verify all software and files downloaded from the Internet with an anti-malware solution.</label>
-      <p class="item-note clause-line" id="note-SC-08-007"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s14.html#c-14-2-3">S17 §14.2.3</a>, <a class="clause-ref" href="../core4/s17/s14.html#c-14-2-7">S17 §14.2.7</a>; <a class="clause-ref" href="../core4/g3/s14.html#c-14-2">G3 §14.2(a)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Check files on storage media and files received over networks before use; check attachments and downloads before use (guidelines in G3 §14.2(a)).</p>
-    </div>
-  </div>
-</li>
+    </tbody>
+  </table>
+</div>
+</section><section class="scenario-sub" id="8-2-protection-from-malware"><h2>8.2  Protection from malware</h2>
+<div class="checklist-table-wrap">
+  <table class="checklist-table">
+    <caption>8.2  Protection from malware — checklist items</caption>
+    <thead>
+      <tr>
+        <th scope="col" class="col-tick">Tick</th>
+        <th scope="col" class="col-desc">Description</th>
+        <th scope="col" class="col-clauses">Clauses</th>
+        <th scope="col" class="col-remarks">Remarks</th>
+      </tr>
+    </thead>
+    <tbody>
 
-<li class="item" id="SC-08-008" data-id="SC-08-008" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-08-008" data-tick="SC-08-008" aria-describedby="note-SC-08-008">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-08-008</span></div>
-      <label for="tick-SC-08-008">Ensure users do not intentionally write, generate, copy, propagate, execute or involve themselves in introducing malware.</label>
-      <p class="item-note clause-line" id="note-SC-08-008"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s14.html#c-14-2-4">S17 §14.2.4</a>; <a class="clause-ref" href="../core4/g3/s14.html#c-14-2">G3 §14.2(a)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> All users.</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-08-005" data-id="SC-08-005" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-08-005" data-tick="SC-08-005" aria-label="Mark item 5">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-08-005</span></div>
+    <label for="tick-SC-08-005"><span class="row-num">5.</span> Enable anti-malware protection on all local area network servers, personal computers, mobile devices, and computers connecting to the government internal network via a remote access channel. LAN/System Administrators shall ensure servers, workstations and mobile devices are installed with malware detection and recovery protection measures.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s14.html#c-14-2">S17 §14.2.1</a>; <a class="clause-ref" href="../core4/g3/s14.html#c-14-2">G3 §14.2(b)</a></td>
+  <td class="col-remarks">Enable protection to scan all incoming Internet traffic; configure the gateway to stop, quarantine or drop malicious content and create audit logs (Should).</td>
+</tr>
 
-<li class="item" id="SC-08-009" data-id="SC-08-009" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-08-009" data-tick="SC-08-009" aria-describedby="note-SC-08-009">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (trustworthy sources) / Should (integrity check and designated-officer approval before install)</span><span class="id-code">SC-08-009</span></div>
-      <label for="tick-SC-08-009">Run only software that comes from trustworthy sources on computers and networks. Before installing software, verify its integrity (for example a checksum) and ensure it is free of malware, and obtain prior approval from the officer designated by the B/D.</label>
-      <p class="item-note clause-line" id="note-SC-08-009"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s14.html#c-14-2-5">S17 §14.2.5</a>; <a class="clause-ref" href="../core4/g3/s14.html#c-14-2">G3 §14.2(a)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> See also authorised software in section 8.5.</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-08-006" data-id="SC-08-006" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-08-006" data-tick="SC-08-006" aria-label="Mark item 6">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (protect systems; update regularly and when necessary; follow outbreak instructions) / Should (automatic at least daily; manual at least weekly if auto not possible)</span><span class="id-code">SC-08-006</span></div>
+    <label for="tick-SC-08-006"><span class="row-num">6.</span> Protect information systems from malware. Update malware definitions and detection and repair engines regularly and whenever necessary. Configure updates as automatic, at least daily; if automatic updates are not possible, update manually at least once a week. Follow instructions immediately during ad hoc or serious malware outbreaks.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s14.html#c-14-2">S17 §14.2.2</a>; <a class="clause-ref" href="../core4/g3/s14.html#c-14-2">G3 §14.2(a)–(b)</a></td>
+  <td class="col-remarks">Users shall regularly update definitions and engines (G3 §14.2(a)).</td>
+</tr>
 
-<li class="item" id="SC-08-010" data-id="SC-08-010" data-modality="should" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-08-010" data-tick="SC-08-010" aria-describedby="note-SC-08-010">
-    <div>
-      <div class="item-meta"><span class="badge badge-should">Should</span><span class="id-code">SC-08-010</span></div>
-      <label for="tick-SC-08-010">Consider the value versus inconvenience of implementing technologies to block non-business websites, including whitelist or blacklist content filtering, to reduce abuse of resources and malware risk.</label>
-      <p class="item-note clause-line" id="note-SC-08-010"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s14.html#c-14-2-6">S17 §14.2.6</a>; <a class="clause-ref" href="../core4/g3/s14.html#c-14-2">G3 §14.2(d)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Content filtering.</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-08-007" data-id="SC-08-007" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-08-007" data-tick="SC-08-007" aria-label="Mark item 7">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-08-007</span></div>
+    <label for="tick-SC-08-007"><span class="row-num">7.</span> Do not use storage media and files from an unknown source or origin unless they have been checked and cleaned for malware. Screen and verify all software and files downloaded from the Internet with an anti-malware solution.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s14.html#c-14-2-3">S17 §14.2.3</a>, <a class="clause-ref" href="../core4/s17/s14.html#c-14-2-7">S17 §14.2.7</a>; <a class="clause-ref" href="../core4/g3/s14.html#c-14-2">G3 §14.2(a)</a></td>
+  <td class="col-remarks">Check files on storage media and files received over networks before use; check attachments and downloads before use (guidelines in G3 §14.2(a)).</td>
+</tr>
 
-<li class="item" id="SC-08-011" data-id="SC-08-011" data-modality="should" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-08-011" data-tick="SC-08-011" aria-describedby="note-SC-08-011">
-    <div>
-      <div class="item-meta"><span class="badge badge-should">Should</span><span class="id-code">SC-08-011</span></div>
-      <label for="tick-SC-08-011">Do not execute mobile code or software downloaded from the Internet unless the code is from a known and trusted source. Avoid opening suspicious electronic messages and do not follow URL links from un-trusted sources.</label>
-      <p class="item-note clause-line" id="note-SC-08-011"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s14.html#c-14-2-8">S17 §14.2.8</a>; <a class="clause-ref" href="../core4/g3/s14.html#c-14-2">G3 §14.2(a)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Users.</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-08-008" data-id="SC-08-008" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-08-008" data-tick="SC-08-008" aria-label="Mark item 8">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-08-008</span></div>
+    <label for="tick-SC-08-008"><span class="row-num">8.</span> Ensure users do not intentionally write, generate, copy, propagate, execute or involve themselves in introducing malware.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s14.html#c-14-2-4">S17 §14.2.4</a>; <a class="clause-ref" href="../core4/g3/s14.html#c-14-2">G3 §14.2(a)</a></td>
+  <td class="col-remarks">All users.</td>
+</tr>
 
-<li class="item" id="SC-08-012" data-id="SC-08-012" data-modality="should" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-08-012" data-tick="SC-08-012" aria-describedby="note-SC-08-012">
-    <div>
-      <div class="item-meta"><span class="badge badge-should">Should</span><span class="id-code">SC-08-012</span></div>
-      <label for="tick-SC-08-012">Perform full system scans for all computers of staff, contractors or outsourced staff before the machines are connected to government networks. Request an external vendor to scan for malware with the latest definitions after new machine installation, service maintenance or software installation.</label>
-      <p class="item-note clause-line" id="note-SC-08-012"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s14.html#c-14-2">G3 §14.2(b)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> LAN/System Administrators. Also: subscribe to advisories, promptly disseminate DPO security alerts, and educate users (Should).</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-08-009" data-id="SC-08-009" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-08-009" data-tick="SC-08-009" aria-label="Mark item 9">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (trustworthy sources) / Should (integrity check and designated-officer approval before install)</span><span class="id-code">SC-08-009</span></div>
+    <label for="tick-SC-08-009"><span class="row-num">9.</span> Run only software that comes from trustworthy sources on computers and networks. Before installing software, verify its integrity (for example a checksum) and ensure it is free of malware, and obtain prior approval from the officer designated by the B/D.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s14.html#c-14-2-5">S17 §14.2.5</a>; <a class="clause-ref" href="../core4/g3/s14.html#c-14-2">G3 §14.2(a)</a></td>
+  <td class="col-remarks">See also authorised software in section 8.5.</td>
+</tr>
 
-<li class="item" id="SC-08-013" data-id="SC-08-013" data-modality="should" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-08-013" data-tick="SC-08-013" aria-describedby="note-SC-08-013">
-    <div>
-      <div class="item-meta"><span class="badge badge-should">Should</span><span class="id-code">SC-08-013</span></div>
-      <label for="tick-SC-08-013">If a computer is suspected to be infected, stop activities, report immediately to management and the LAN/system administrator, and inform the DITSO if needed to determine whether it is a security event or a security incident. After removing malware, perform a complete scan of the computer and other storage media.</label>
-      <p class="item-note clause-line" id="note-SC-08-013"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s14.html#c-14-2">G3 §14.2(c)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> The DPO Central Computer Centre Helpdesk can provide technical assistance. Regular backups should be kept to facilitate recovery (Should).</p>
-    </div>
-  </div>
-</li>
-</ul></section><section class="scenario-sub" id="8-3-backup-and-recovery"><h2>8.3  Backup and recovery</h2><ul class="items">
-<li class="item" id="SC-08-014" data-id="SC-08-014" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-08-014" data-tick="SC-08-014" aria-describedby="note-SC-08-014">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-08-014</span></div>
-      <label for="tick-SC-08-014">Carry out backups at regular intervals, and establish and implement backup and recovery policies for information systems.</label>
-      <p class="item-note clause-line" id="note-SC-08-014"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s14.html#c-14-3-1">S17 §14.3.1</a>, <a class="clause-ref" href="../core4/s17/s14.html#c-14-3-2">S17 §14.3.2</a>; <a class="clause-ref" href="../core4/g3/s14.html#c-14-3">G3 §14.3(a)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Users should back up data on workstations, mobile devices and removable media regularly, with frequency based on the impact of loss of availability (Should).</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-08-010" data-id="SC-08-010" data-modality="should" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-08-010" data-tick="SC-08-010" aria-label="Mark item 10">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-should">Should</span><span class="id-code">SC-08-010</span></div>
+    <label for="tick-SC-08-010"><span class="row-num">10.</span> Consider the value versus inconvenience of implementing technologies to block non-business websites, including whitelist or blacklist content filtering, to reduce abuse of resources and malware risk.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s14.html#c-14-2-6">S17 §14.2.6</a>; <a class="clause-ref" href="../core4/g3/s14.html#c-14-2">G3 §14.2(d)</a></td>
+  <td class="col-remarks">Content filtering.</td>
+</tr>
 
-<li class="item" id="SC-08-015" data-id="SC-08-015" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-08-015" data-tick="SC-08-015" aria-describedby="note-SC-08-015">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-08-015</span></div>
-      <label for="tick-SC-08-015">Review backup activities regularly and conduct backup restoration tests regularly. Define and document the frequency of backup reviews and restoration tests. Establish procedures for data backup and recovery and, wherever possible, thoroughly test their effectiveness in real-life situations.</label>
-      <p class="item-note clause-line" id="note-SC-08-015"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s14.html#c-14-3">S17 §14.3.3</a>; <a class="clause-ref" href="../core4/g3/s14.html#c-14-3">G3 §14.3(a)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Restoration tests should combine testing of media, tools and procedures against required restoration time (Should).</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-08-011" data-id="SC-08-011" data-modality="should" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-08-011" data-tick="SC-08-011" aria-label="Mark item 11">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-should">Should</span><span class="id-code">SC-08-011</span></div>
+    <label for="tick-SC-08-011"><span class="row-num">11.</span> Do not execute mobile code or software downloaded from the Internet unless the code is from a known and trusted source. Avoid opening suspicious electronic messages and do not follow URL links from un-trusted sources.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s14.html#c-14-2-8">S17 §14.2.8</a>; <a class="clause-ref" href="../core4/g3/s14.html#c-14-2">G3 §14.2(a)</a></td>
+  <td class="col-remarks">Users.</td>
+</tr>
 
-<li class="item" id="SC-08-016" data-id="SC-08-016" data-modality="should" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-08-016" data-tick="SC-08-016" aria-describedby="note-SC-08-016">
-    <div>
-      <div class="item-meta"><span class="badge badge-should">Should</span> <span class="obligation-detail">Should (protect media) / Shall (authorised access only; no unauthorised access to library or off-site room; log movements; periodic inventory)</span><span class="id-code">SC-08-016</span></div>
-      <label for="tick-SC-08-016">Protect backup media against unauthorised access, misuse or corruption. Allow access to backup media only via authorised persons according to an established mechanism; do not allow unauthorised access to the media library or off-site storage room. Log movement of media in and out of a library or off-site storage, and conduct periodic inventory checks to detect loss or destruction.</label>
-      <p class="item-note clause-line" id="note-SC-08-016"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s14.html#c-14-3-4">S17 §14.3.4</a>; <a class="clause-ref" href="../core4/g3/s14.html#c-14-3">G3 §14.3(b)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Staff shall not leave the data centre or computer room with any media unless permission is granted.</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-08-012" data-id="SC-08-012" data-modality="should" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-08-012" data-tick="SC-08-012" aria-label="Mark item 12">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-should">Should</span><span class="id-code">SC-08-012</span></div>
+    <label for="tick-SC-08-012"><span class="row-num">12.</span> Perform full system scans for all computers of staff, contractors or outsourced staff before the machines are connected to government networks. Request an external vendor to scan for malware with the latest definitions after new machine installation, service maintenance or software installation.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/s14.html#c-14-2">G3 §14.2(b)</a></td>
+  <td class="col-remarks">LAN/System Administrators. Also: subscribe to advisories, promptly disseminate DPO security alerts, and educate users (Should).</td>
+</tr>
 
-<li class="item" id="SC-08-017" data-id="SC-08-017" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-08-017" data-tick="SC-08-017" aria-describedby="note-SC-08-017">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (remote siting for business essential or crucial information; disconnected copy) / Should (logical alternatives if physical disconnection is not possible)</span><span class="id-code">SC-08-017</span></div>
-      <label for="tick-SC-08-017">Site backup media containing business essential and/or crucial information at a safe distance from the main site. Store a copy that is disconnected from information systems to avoid corruption of backup data if a system is compromised. Where physical disconnection is not possible, consider logical disconnection or a non-updatable copy that cannot be accessed by malware.</label>
-      <p class="item-note clause-line" id="note-SC-08-017"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s14.html#c-14-3">S17 §14.3.5</a>; <a class="clause-ref" href="../core4/g3/s14.html#c-14-3">G3 §14.3(b)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Tier 2/3 off-site backup is also in section 1.2. Maintain multiple generations; at least three generations should be kept (Should).</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-08-013" data-id="SC-08-013" data-modality="should" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-08-013" data-tick="SC-08-013" aria-label="Mark item 13">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-should">Should</span><span class="id-code">SC-08-013</span></div>
+    <label for="tick-SC-08-013"><span class="row-num">13.</span> If a computer is suspected to be infected, stop activities, report immediately to management and the LAN/system administrator, and inform the DITSO if needed to determine whether it is a security event or a security incident. After removing malware, perform a complete scan of the computer and other storage media.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/s14.html#c-14-2">G3 §14.2(c)</a></td>
+  <td class="col-remarks">The DPO Central Computer Centre Helpdesk can provide technical assistance. Regular backups should be kept to facilitate recovery (Should).</td>
+</tr>
 
-<li class="item" id="SC-08-018" data-id="SC-08-018" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-08-018" data-tick="SC-08-018" aria-describedby="note-SC-08-018">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (procedures for storing and handling) / Should (labelling, environment, transport and encryption of media in transit)</span><span class="id-code">SC-08-018</span></div>
-      <label for="tick-SC-08-018">Establish proper procedures for storing and handling backup data, including labelling, protective boxes, write-protect tabs, environmental protection, and secure physical transportation when off-site storage is required (or consider secure network transfer as an alternative).</label>
-      <p class="item-note clause-line" id="note-SC-08-018"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s14.html#c-14-3">G3 §14.3(b)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> If external data recovery is required, follow the leakage-mitigation practices in G3 §14.3(a) (Should).</p>
-    </div>
-  </div>
-</li>
-</ul></section><section class="scenario-sub" id="8-4-logging-and-control-of-the-operational-environment"><h2>8.4  Logging and control of the operational environment</h2><ul class="items">
-<li class="item" id="SC-08-019" data-id="SC-08-019" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-08-019" data-tick="SC-08-019" aria-describedby="note-SC-08-019">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-08-019</span></div>
-      <label for="tick-SC-08-019">Define and document policies on logging of activities of information systems under the B/D’s control (including retention period) according to business needs and data classification. The policies shall include, at a minimum, logging of: log-in attempts; attempts to change passwords; access attempts to critical files; use of privileged rights (including addition and deletion of user accounts); changes to user access rights; modification to audit policy; and activation and de-activation of protection systems (such as anti-malware and intrusion detection). Justify and document any failure to log these activities.</label>
-      <p class="item-note clause-line" id="note-SC-08-019"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s14.html#c-14-4">S17 §14.4.1</a>; <a class="clause-ref" href="../core4/g3/s14.html#c-14-4">G3 §14.4(a)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Logging details should be commensurate with business needs and data classification (Should). Focus self-developed audit trails on failed transactions and unauthorised access attempts (guidance).</p>
-    </div>
-  </div>
-</li>
+    </tbody>
+  </table>
+</div>
+</section><section class="scenario-sub" id="8-3-backup-and-recovery"><h2>8.3  Backup and recovery</h2>
+<div class="checklist-table-wrap">
+  <table class="checklist-table">
+    <caption>8.3  Backup and recovery — checklist items</caption>
+    <thead>
+      <tr>
+        <th scope="col" class="col-tick">Tick</th>
+        <th scope="col" class="col-desc">Description</th>
+        <th scope="col" class="col-clauses">Clauses</th>
+        <th scope="col" class="col-remarks">Remarks</th>
+      </tr>
+    </thead>
+    <tbody>
 
-<li class="item" id="SC-08-020" data-id="SC-08-020" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-08-020" data-tick="SC-08-020" aria-describedby="note-SC-08-020">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-08-020</span></div>
-      <label for="tick-SC-08-020">Ensure any log kept provides sufficient information to support comprehensive audits of the effectiveness of and compliance with security measures. Retain logs for a period commensurate with their usefulness as an audit tool and sufficient to support investigation of a security breach. During the retention period, secure logs so they cannot be modified and can only be read by authorised persons. Regularly review the log retention period and storage capacity.</label>
-      <p class="item-note clause-line" id="note-SC-08-020"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s14.html#c-14-4-2">S17 §14.4.2</a>, <a class="clause-ref" href="../core4/s17/s14.html#c-14-4">S17 §14.4.3</a>; <a class="clause-ref" href="../core4/g3/s14.html#c-14-4">G3 §14.4(a)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Consider centralised log management (Should).</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-08-014" data-id="SC-08-014" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-08-014" data-tick="SC-08-014" aria-label="Mark item 14">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-08-014</span></div>
+    <label for="tick-SC-08-014"><span class="row-num">14.</span> Carry out backups at regular intervals, and establish and implement backup and recovery policies for information systems.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s14.html#c-14-3-1">S17 §14.3.1</a>, <a class="clause-ref" href="../core4/s17/s14.html#c-14-3-2">S17 §14.3.2</a>; <a class="clause-ref" href="../core4/g3/s14.html#c-14-3">G3 §14.3(a)</a></td>
+  <td class="col-remarks">Users should back up data on workstations, mobile devices and removable media regularly, with frequency based on the impact of loss of availability (Should).</td>
+</tr>
 
-<li class="item" id="SC-08-021" data-id="SC-08-021" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-08-021" data-tick="SC-08-021" aria-describedby="note-SC-08-021">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-08-021</span></div>
-      <label for="tick-SC-08-021">Do not use logs to profile the activity of a particular user unless it relates to a necessary audit activity or incident handling as approved by a directorate officer.</label>
-      <p class="item-note clause-line" id="note-SC-08-021"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s14.html#c-14-4-4">S17 §14.4.4</a>; <a class="clause-ref" href="../core4/g3/s14.html#c-14-4">G3 §14.4(a)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Requires directorate officer approval.</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-08-015" data-id="SC-08-015" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-08-015" data-tick="SC-08-015" aria-label="Mark item 15">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-08-015</span></div>
+    <label for="tick-SC-08-015"><span class="row-num">15.</span> Review backup activities regularly and conduct backup restoration tests regularly. Define and document the frequency of backup reviews and restoration tests. Establish procedures for data backup and recovery and, wherever possible, thoroughly test their effectiveness in real-life situations.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s14.html#c-14-3">S17 §14.3.3</a>; <a class="clause-ref" href="../core4/g3/s14.html#c-14-3">G3 §14.3(a)</a></td>
+  <td class="col-remarks">Restoration tests should combine testing of media, tools and procedures against required restoration time (Should).</td>
+</tr>
 
-<li class="item" id="SC-08-022" data-id="SC-08-022" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-08-022" data-tick="SC-08-022" aria-describedby="note-SC-08-022">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (synchronise to a trusted time source at least monthly) / Should (GNET or HKO NTP; control deviation)</span><span class="id-code">SC-08-022</span></div>
-      <label for="tick-SC-08-022">Synchronise the clocks of information systems to a trusted time source periodically (at least once per month). Prefer the clock synchronisation service from GNET or the Hong Kong Observatory time server via NTP, and control time deviation within a reasonable limit.</label>
-      <p class="item-note clause-line" id="note-SC-08-022"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s14.html#c-14-4-5">S17 §14.4.5</a>; <a class="clause-ref" href="../core4/g3/s14.html#c-14-4">G3 §14.4(a)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> All information systems.</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-08-016" data-id="SC-08-016" data-modality="should" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-08-016" data-tick="SC-08-016" aria-label="Mark item 16">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-should">Should</span> <span class="obligation-detail">Should (protect media) / Shall (authorised access only; no unauthorised access to library or off-site room; log movements; periodic inventory)</span><span class="id-code">SC-08-016</span></div>
+    <label for="tick-SC-08-016"><span class="row-num">16.</span> Protect backup media against unauthorised access, misuse or corruption. Allow access to backup media only via authorised persons according to an established mechanism; do not allow unauthorised access to the media library or off-site storage room. Log movement of media in and out of a library or off-site storage, and conduct periodic inventory checks to detect loss or destruction.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s14.html#c-14-3-4">S17 §14.3.4</a>; <a class="clause-ref" href="../core4/g3/s14.html#c-14-3">G3 §14.3(b)</a></td>
+  <td class="col-remarks">Staff shall not leave the data centre or computer room with any media unless permission is granted.</td>
+</tr>
 
-<li class="item" id="SC-08-023" data-id="SC-08-023" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-08-023" data-tick="SC-08-023" aria-describedby="note-SC-08-023">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-08-023</span></div>
-      <label for="tick-SC-08-023">Record logs of the Approved Email System and Internet access service centrally provided by DPO or B/Ds. Email logs shall include at least sending date and time, client IP address, sender and recipient addresses, and total email size. Internet access logs shall include at least access date and time, client IP address, and accessed website or URL. Retain these logs for no less than six months.</label>
-      <p class="item-note clause-line" id="note-SC-08-023"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s14.html#c-14-4">G3 §14.4(a)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Other valuable email fields and events should also be logged (Should).</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-08-017" data-id="SC-08-017" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-08-017" data-tick="SC-08-017" aria-label="Mark item 17">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (remote siting for business essential or crucial information; disconnected copy) / Should (logical alternatives if physical disconnection is not possible)</span><span class="id-code">SC-08-017</span></div>
+    <label for="tick-SC-08-017"><span class="row-num">17.</span> Site backup media containing business essential and/or crucial information at a safe distance from the main site. Store a copy that is disconnected from information systems to avoid corruption of backup data if a system is compromised. Where physical disconnection is not possible, consider logical disconnection or a non-updatable copy that cannot be accessed by malware.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s14.html#c-14-3">S17 §14.3.5</a>; <a class="clause-ref" href="../core4/g3/s14.html#c-14-3">G3 §14.3(b)</a></td>
+  <td class="col-remarks">Tier 2/3 off-site backup is also in section 1.2. Maintain multiple generations; at least three generations should be kept (Should).</td>
+</tr>
 
-<li class="item" id="SC-08-024" data-id="SC-08-024" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-08-024" data-tick="SC-08-024" aria-describedby="note-SC-08-024">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (upgrade plan if controls cannot be implemented) / Should (block unauthorised media; log printing and transfers)</span><span class="id-code">SC-08-024</span></div>
-      <label for="tick-SC-08-024">Have an upgrade plan for implementing endpoint protection solutions to strengthen security and support incident assessment on the use of removable media and printers for servers, workstations and mobile devices, in particular crucial systems, if such controls cannot be implemented on existing systems. Apply controls such as blocking unauthorised removable media and logging printing and file-transfer activities to removable media.</label>
-      <p class="item-note clause-line" id="note-SC-08-024"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s14.html#c-14-4">G3 §14.4(a)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> To reduce data-leakage risk from removable media and printers.</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-08-018" data-id="SC-08-018" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-08-018" data-tick="SC-08-018" aria-label="Mark item 18">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (procedures for storing and handling) / Should (labelling, environment, transport and encryption of media in transit)</span><span class="id-code">SC-08-018</span></div>
+    <label for="tick-SC-08-018"><span class="row-num">18.</span> Establish proper procedures for storing and handling backup data, including labelling, protective boxes, write-protect tabs, environmental protection, and secure physical transportation when off-site storage is required (or consider secure network transfer as an alternative).</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/s14.html#c-14-3">G3 §14.3(b)</a></td>
+  <td class="col-remarks">If external data recovery is required, follow the leakage-mitigation practices in G3 §14.3(a) (Should).</td>
+</tr>
 
-<li class="item" id="SC-08-025" data-id="SC-08-025" data-modality="should" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-08-025" data-tick="SC-08-025" aria-describedby="note-SC-08-025">
-    <div>
-      <div class="item-meta"><span class="badge badge-should">Should</span><span class="id-code">SC-08-025</span></div>
-      <label for="tick-SC-08-025">If shared accounts are used, maintain and periodically update an account inventory list (system name, persons who can share the account, shared user-ID, permissions, valid period, and reason for sharing).</label>
-      <p class="item-note clause-line" id="note-SC-08-025"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s14.html#c-14-4">G3 §14.4(a)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> To support investigation. Audit trail on shared access to CONFIDENTIAL or above is Shall — section 1.4.</p>
-    </div>
-  </div>
-</li>
+    </tbody>
+  </table>
+</div>
+</section><section class="scenario-sub" id="8-4-logging-and-control-of-the-operational-environment"><h2>8.4  Logging and control of the operational environment</h2>
+<div class="checklist-table-wrap">
+  <table class="checklist-table">
+    <caption>8.4  Logging and control of the operational environment — checklist items</caption>
+    <thead>
+      <tr>
+        <th scope="col" class="col-tick">Tick</th>
+        <th scope="col" class="col-desc">Description</th>
+        <th scope="col" class="col-clauses">Clauses</th>
+        <th scope="col" class="col-remarks">Remarks</th>
+      </tr>
+    </thead>
+    <tbody>
 
-<li class="item" id="SC-08-026" data-id="SC-08-026" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-08-026" data-tick="SC-08-026" aria-describedby="note-SC-08-026">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (controlled, authorised, approved installation that does not compromise existing controls) / Should (fully document and test changes; maintain an audit trail of installations and upgrades)</span><span class="id-code">SC-08-026</span></div>
-      <label for="tick-SC-08-026">Install computer equipment and software only by authorised staff after approval from the system owner or responsible manager, and only if the installation does not compromise existing security controls. Control and audit all installations.</label>
-      <p class="item-note clause-line" id="note-SC-08-026"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s14.html#c-14-5-1">S17 §14.5.1</a>; <a class="clause-ref" href="../core4/g3/s14.html#c-14-5">G3 §14.5(a)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Operational environment.</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-08-019" data-id="SC-08-019" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-08-019" data-tick="SC-08-019" aria-label="Mark item 19">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-08-019</span></div>
+    <label for="tick-SC-08-019"><span class="row-num">19.</span> Define and document policies on logging of activities of information systems under the B/D’s control (including retention period) according to business needs and data classification. The policies shall include, at a minimum, logging of: log-in attempts; attempts to change passwords; access attempts to critical files; use of privileged rights (including addition and deletion of user accounts); changes to user access rights; modification to audit policy; and activation and de-activation of protection systems (such as anti-malware and intrusion detection). Justify and document any failure to log these activities.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s14.html#c-14-4">S17 §14.4.1</a>; <a class="clause-ref" href="../core4/g3/s14.html#c-14-4">G3 §14.4(a)</a></td>
+  <td class="col-remarks">Logging details should be commensurate with business needs and data classification (Should). Focus self-developed audit trails on failed transactions and unauthorised access attempts (guidance).</td>
+</tr>
 
-<li class="item" id="SC-08-027" data-id="SC-08-027" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-08-027" data-tick="SC-08-027" aria-describedby="note-SC-08-027">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (control changes; define procedures and roles; maintain change records) / Should (include development, test and disaster-recovery environments)</span><span class="id-code">SC-08-027</span></div>
-      <label for="tick-SC-08-027">Control changes to information systems by documented change control procedures with defined roles and responsibilities. Maintain change records to keep track of applied changes. Subject development, testing and disaster-recovery environments to adequate change control as well as the operational environment.</label>
-      <p class="item-note clause-line" id="note-SC-08-027"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s14.html#c-14-5-2">S17 §14.5.2</a>; <a class="clause-ref" href="../core4/g3/s14.html#c-14-5">G3 §14.5(b)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> See also G3 §14.1(b) and §16.2(e).</p>
-    </div>
-  </div>
-</li>
-</ul></section><section class="scenario-sub" id="8-5-vulnerability-management-patching-authorised-software-and-threat-management"><h2>8.5  Vulnerability management, patching, authorised software and threat management</h2><ul class="items">
-<li class="item" id="SC-08-028" data-id="SC-08-028" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-08-028" data-tick="SC-08-028" aria-describedby="note-SC-08-028">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (implement the process covering identify, evaluate, mitigate and track) / Should (suggested activities and methods within each step)</span><span class="id-code">SC-08-028</span></div>
-      <label for="tick-SC-08-028">Implement a vulnerability management process that includes identifying, evaluating, mitigating and tracking vulnerabilities of information systems. Include continuous discovery (scanning, penetration testing, source code reviews, configuration reviews, simulated attacks, and monitoring of sources such as GovCERT.HK); evaluation of impact and severity; timely mitigation through patching, configuration, additional controls and authorised software, with temporary workarounds or compensating controls if immediate mitigation is not possible; and tracking via a vulnerability inventory, status updates, and regular updates to the DITSO.</label>
-      <p class="item-note clause-line" id="note-SC-08-028"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s14.html#c-14-6-1">S17 §14.6.1</a>; <a class="clause-ref" href="../core4/g3/s14.html#c-14-6">G3 §14.6(a)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Maintain a record of scanning results and remediation actions, and document results of penetration testing and follow-up actions (Shall, G3 §14.6(b)–(c)).</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-08-020" data-id="SC-08-020" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-08-020" data-tick="SC-08-020" aria-label="Mark item 20">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-08-020</span></div>
+    <label for="tick-SC-08-020"><span class="row-num">20.</span> Ensure any log kept provides sufficient information to support comprehensive audits of the effectiveness of and compliance with security measures. Retain logs for a period commensurate with their usefulness as an audit tool and sufficient to support investigation of a security breach. During the retention period, secure logs so they cannot be modified and can only be read by authorised persons. Regularly review the log retention period and storage capacity.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s14.html#c-14-4-2">S17 §14.4.2</a>, <a class="clause-ref" href="../core4/s17/s14.html#c-14-4">S17 §14.4.3</a>; <a class="clause-ref" href="../core4/g3/s14.html#c-14-4">G3 §14.4(a)</a></td>
+  <td class="col-remarks">Consider centralised log management (Should).</td>
+</tr>
 
-<li class="item" id="SC-08-029" data-id="SC-08-029" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-08-029" data-tick="SC-08-029" aria-describedby="note-SC-08-029">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-08-029</span></div>
-      <label for="tick-SC-08-029">Determine a risk-based patch management strategy, including patch checking and patching frequency, considering potential impact and the possibility of exploitation. Subject all servers and related devices in Internet-facing information systems to stringent patch management. Follow recommendations in GovCERT.HK security alerts.</label>
-      <p class="item-note clause-line" id="note-SC-08-029"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s14.html#c-14-6">S17 §14.6.2</a>; <a class="clause-ref" href="../core4/g3/s14.html#c-14-6">G3 §14.6(g)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Known vulnerabilities of Internet-facing systems should be fixed within a month of patch release (Should). High-risk systems should be addressed first. Tier 2/3 one-month fix with DITSO reporting is Shall — section 1.2.</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-08-021" data-id="SC-08-021" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-08-021" data-tick="SC-08-021" aria-label="Mark item 21">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-08-021</span></div>
+    <label for="tick-SC-08-021"><span class="row-num">21.</span> Do not use logs to profile the activity of a particular user unless it relates to a necessary audit activity or incident handling as approved by a directorate officer.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s14.html#c-14-4-4">S17 §14.4.4</a>; <a class="clause-ref" href="../core4/g3/s14.html#c-14-4">G3 §14.4(a)</a></td>
+  <td class="col-remarks">Requires directorate officer approval.</td>
+</tr>
 
-<li class="item" id="SC-08-030" data-id="SC-08-030" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-08-030" data-tick="SC-08-030" aria-describedby="note-SC-08-030">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-08-030</span></div>
-      <label for="tick-SC-08-030">Protect information systems from known vulnerabilities by applying the latest security patches recommended by product vendors according to the patch management strategy, or by implementing other compensating security measures, covering operating systems, database software, programming libraries and applications.</label>
-      <p class="item-note clause-line" id="note-SC-08-030"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s14.html#c-14-6">S17 §14.6.3</a>; <a class="clause-ref" href="../core4/g3/s14.html#c-14-6">G3 §14.6(g)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> LAN/System Administrators shall apply the latest patches or compensating measures.</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-08-022" data-id="SC-08-022" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-08-022" data-tick="SC-08-022" aria-label="Mark item 22">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (synchronise to a trusted time source at least monthly) / Should (GNET or HKO NTP; control deviation)</span><span class="id-code">SC-08-022</span></div>
+    <label for="tick-SC-08-022"><span class="row-num">22.</span> Synchronise the clocks of information systems to a trusted time source periodically (at least once per month). Prefer the clock synchronisation service from GNET or the Hong Kong Observatory time server via NTP, and control time deviation within a reasonable limit.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s14.html#c-14-4-5">S17 §14.4.5</a>; <a class="clause-ref" href="../core4/g3/s14.html#c-14-4">G3 §14.4(a)</a></td>
+  <td class="col-remarks">All information systems.</td>
+</tr>
 
-<li class="item" id="SC-08-031" data-id="SC-08-031" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-08-031" data-tick="SC-08-031" aria-describedby="note-SC-08-031">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (assess impacts; test and evaluate before install; apply via change control; document if not applying a patch) / Should (evaluate risk of installing versus not installing; consult DITSO; compensating control examples)</span><span class="id-code">SC-08-031</span></div>
-      <label for="tick-SC-08-031">When a security patch is available, assess the impacts of installation, and test and evaluate patches before they are installed, through an established change control process, to minimise undesirable effects. If installing a patch is not feasible, plan a product upgrade or implement and document alternate security controls. If a decision is made not to apply a patch, or no patch is available, consult the DITSO, document the case, and implement compensating controls (for example turning off related services, adapting or adding access controls, or increased monitoring).</label>
-      <p class="item-note clause-line" id="note-SC-08-031"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s14.html#c-14-6-4">S17 §14.6.4</a>; <a class="clause-ref" href="../core4/g3/s14.html#c-14-6">G3 §14.6(g)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> S17 uses Should for risk evaluation and testing before patches are applied; G3 uses Shall for testing and evaluation before installation.</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-08-023" data-id="SC-08-023" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-08-023" data-tick="SC-08-023" aria-label="Mark item 23">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-08-023</span></div>
+    <label for="tick-SC-08-023"><span class="row-num">23.</span> Record logs of the Approved Email System and Internet access service centrally provided by DPO or B/Ds. Email logs shall include at least sending date and time, client IP address, sender and recipient addresses, and total email size. Internet access logs shall include at least access date and time, client IP address, and accessed website or URL. Retain these logs for no less than six months.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/s14.html#c-14-4">G3 §14.4(a)</a></td>
+  <td class="col-remarks">Other valuable email fields and events should also be logged (Should).</td>
+</tr>
 
-<li class="item" id="SC-08-032" data-id="SC-08-032" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-08-032" data-tick="SC-08-032" aria-describedby="note-SC-08-032">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (assess risks and implement measures if end-of-support software is used) / Should (timing of migration plan and measures; plan content)</span><span class="id-code">SC-08-032</span></div>
-      <label for="tick-SC-08-032">If end-of-support software must be used, assess the security risks and implement appropriate security measures. Have a migration plan in place at least six months before the end-of-support date and associated security measures in place no later than that date (the plan should include risk assessment, planned replacement date, and measures such as physical isolation and application and USB whitelisting).</label>
-      <p class="item-note clause-line" id="note-SC-08-032"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s14.html#c-14-6">G3 §14.6(g)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Shall timing for Tier 2 and Tier 3 — section 1.2.</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-08-024" data-id="SC-08-024" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-08-024" data-tick="SC-08-024" aria-label="Mark item 24">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (upgrade plan if controls cannot be implemented) / Should (block unauthorised media; log printing and transfers)</span><span class="id-code">SC-08-024</span></div>
+    <label for="tick-SC-08-024"><span class="row-num">24.</span> Have an upgrade plan for implementing endpoint protection solutions to strengthen security and support incident assessment on the use of removable media and printers for servers, workstations and mobile devices, in particular crucial systems, if such controls cannot be implemented on existing systems. Apply controls such as blocking unauthorised removable media and logging printing and file-transfer activities to removable media.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/s14.html#c-14-4">G3 §14.4(a)</a></td>
+  <td class="col-remarks">To reduce data-leakage risk from removable media and printers.</td>
+</tr>
 
-<li class="item" id="SC-08-033" data-id="SC-08-033" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-08-033" data-tick="SC-08-033" aria-describedby="note-SC-08-033">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-08-033</span></div>
-      <label for="tick-SC-08-033">Do not load unauthorised application software onto a government information system without prior approval from the officer designated by the B/D. Define and maintain a list of authorised software (including freeware, open source software, mobile apps, programming libraries and related applications) based on operational needs, and obtain proper approval if installation of software not on the list is required.</label>
-      <p class="item-note clause-line" id="note-SC-08-033"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s14.html#c-14-6-5">S17 §14.6.5</a>; <a class="clause-ref" href="../core4/g3/s14.html#c-14-6">G3 §14.6(h)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Obtain software from official sources and verify integrity using vendor-supplied checksums (Shall). Consider the factors in G3 §14.6(h) before deployment, and consider software asset management tools (Should).</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-08-025" data-id="SC-08-025" data-modality="should" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-08-025" data-tick="SC-08-025" aria-label="Mark item 25">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-should">Should</span><span class="id-code">SC-08-025</span></div>
+    <label for="tick-SC-08-025"><span class="row-num">25.</span> If shared accounts are used, maintain and periodically update an account inventory list (system name, persons who can share the account, shared user-ID, permissions, valid period, and reason for sharing).</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/s14.html#c-14-4">G3 §14.4(a)</a></td>
+  <td class="col-remarks">To support investigation. Audit trail on shared access to CONFIDENTIAL or above is Shall — section 1.4.</td>
+</tr>
 
-<li class="item" id="SC-08-034" data-id="SC-08-034" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-08-034" data-tick="SC-08-034" aria-describedby="note-SC-08-034">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-08-034</span></div>
-      <label for="tick-SC-08-034">Establish a threat identification, detection and monitoring mechanism, and review it regularly to ensure its effectiveness given the nature of information systems and technology advancements. Cover at least regular monitoring of log records for information systems (for example servers, virtual private network gateways, firewalls) and a prompt response plan to IT security threats detected by security installations (for example anti-malware, intrusion detection, and endpoint detection and response).</label>
-      <p class="item-note clause-line" id="note-SC-08-034"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s14.html#c-14-7">S17 §14.7.1</a>; <a class="clause-ref" href="../core4/g3/s14.html#c-14-7">G3 §14.7(a)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> All B/Ds.</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-08-026" data-id="SC-08-026" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-08-026" data-tick="SC-08-026" aria-label="Mark item 26">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (controlled, authorised, approved installation that does not compromise existing controls) / Should (fully document and test changes; maintain an audit trail of installations and upgrades)</span><span class="id-code">SC-08-026</span></div>
+    <label for="tick-SC-08-026"><span class="row-num">26.</span> Install computer equipment and software only by authorised staff after approval from the system owner or responsible manager, and only if the installation does not compromise existing security controls. Control and audit all installations.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s14.html#c-14-5-1">S17 §14.5.1</a>; <a class="clause-ref" href="../core4/g3/s14.html#c-14-5">G3 §14.5(a)</a></td>
+  <td class="col-remarks">Operational environment.</td>
+</tr>
 
-<li class="item" id="SC-08-035" data-id="SC-08-035" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-08-035" data-tick="SC-08-035" aria-describedby="note-SC-08-035">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (be well aware via subscriptions and publications) / Should (formal threat-intelligence mechanism)</span><span class="id-code">SC-08-035</span></div>
-      <label for="tick-SC-08-035">Stay aware of emerging security threats and associated risks relevant to the B/D’s business and operations by subscribing to security news, alerts, reports and other information security publications (GovCERT.HK is one source). Consider establishing a mechanism to acquire, analyse and communicate threat intelligence.</label>
-      <p class="item-note clause-line" id="note-SC-08-035"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s14.html#c-14-7">G3 §14.7(b)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Threat identification and intelligence.</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-08-027" data-id="SC-08-027" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-08-027" data-tick="SC-08-027" aria-label="Mark item 27">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (control changes; define procedures and roles; maintain change records) / Should (include development, test and disaster-recovery environments)</span><span class="id-code">SC-08-027</span></div>
+    <label for="tick-SC-08-027"><span class="row-num">27.</span> Control changes to information systems by documented change control procedures with defined roles and responsibilities. Maintain change records to keep track of applied changes. Subject development, testing and disaster-recovery environments to adequate change control as well as the operational environment.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s14.html#c-14-5-2">S17 §14.5.2</a>; <a class="clause-ref" href="../core4/g3/s14.html#c-14-5">G3 §14.5(b)</a></td>
+  <td class="col-remarks">See also G3 §14.1(b) and §16.2(e).</td>
+</tr>
 
-<li class="item" id="SC-08-036" data-id="SC-08-036" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-08-036" data-tick="SC-08-036" aria-describedby="note-SC-08-036">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (regular log checking including completeness and integrity; report and log suspected breach-triggered errors; regularly review network device and server system logs) / Should (correlate logs; report unauthorised access; preferably daily violation-report checks)</span><span class="id-code">SC-08-036</span></div>
-      <label for="tick-SC-08-036">Perform regular checking of log records, especially on systems or applications where classified information is processed or stored, according to a defined frequency, covering both completeness and integrity. Report and log all system and application errors suspected to be triggered by security breaches. Review network device and server system logs regularly to detect anomalies. Report unauthorised accesses and check security violation reports, preferably daily.</label>
-      <p class="item-note clause-line" id="note-SC-08-036"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s14.html#c-14-7">S17 §14.7.2</a>; <a class="clause-ref" href="../core4/g3/s14.html#c-14-7">G3 §14.7(c)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Detailed investigation should be carried out if necessary (Should).</p>
-    </div>
-  </div>
-</li>
+    </tbody>
+  </table>
+</div>
+</section><section class="scenario-sub" id="8-5-vulnerability-management-patching-authorised-software-and-threat-management"><h2>8.5  Vulnerability management, patching, authorised software and threat management</h2>
+<div class="checklist-table-wrap">
+  <table class="checklist-table">
+    <caption>8.5  Vulnerability management, patching, authorised software and threat management — checklist items</caption>
+    <thead>
+      <tr>
+        <th scope="col" class="col-tick">Tick</th>
+        <th scope="col" class="col-desc">Description</th>
+        <th scope="col" class="col-clauses">Clauses</th>
+        <th scope="col" class="col-remarks">Remarks</th>
+      </tr>
+    </thead>
+    <tbody>
 
-<li class="item" id="SC-08-037" data-id="SC-08-037" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-08-037" data-tick="SC-08-037" aria-describedby="note-SC-08-037">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (endpoint detection and response where technically feasible) / May (network detection and response)</span><span class="id-code">SC-08-037</span></div>
-      <label for="tick-SC-08-037">Deploy endpoint detection and response solutions on all servers, workstations and mobile devices where technically feasible, to provide real-time identification of unusual or suspicious activities and early warning of potential security incidents. Network detection and response solutions may also be considered.</label>
-      <p class="item-note clause-line" id="note-SC-08-037"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s14.html#c-14-7">G3 §14.7(c)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Where technically feasible, all servers, workstations and mobile devices.</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-08-028" data-id="SC-08-028" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-08-028" data-tick="SC-08-028" aria-label="Mark item 28">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (implement the process covering identify, evaluate, mitigate and track) / Should (suggested activities and methods within each step)</span><span class="id-code">SC-08-028</span></div>
+    <label for="tick-SC-08-028"><span class="row-num">28.</span> Implement a vulnerability management process that includes identifying, evaluating, mitigating and tracking vulnerabilities of information systems. Include continuous discovery (scanning, penetration testing, source code reviews, configuration reviews, simulated attacks, and monitoring of sources such as GovCERT.HK); evaluation of impact and severity; timely mitigation through patching, configuration, additional controls and authorised software, with temporary workarounds or compensating controls if immediate mitigation is not possible; and tracking via a vulnerability inventory, status updates, and regular updates to the DITSO.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s14.html#c-14-6-1">S17 §14.6.1</a>; <a class="clause-ref" href="../core4/g3/s14.html#c-14-6">G3 §14.6(a)</a></td>
+  <td class="col-remarks">Maintain a record of scanning results and remediation actions, and document results of penetration testing and follow-up actions (Shall, G3 §14.6(b)–(c)).</td>
+</tr>
 
-<li class="item" id="SC-08-038" data-id="SC-08-038" data-modality="should" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-08-038" data-tick="SC-08-038" aria-describedby="note-SC-08-038">
-    <div>
-      <div class="item-meta"><span class="badge badge-should">Should</span><span class="id-code">SC-08-038</span></div>
-      <label for="tick-SC-08-038">Conduct regular evaluations and updates of the threat detection and monitoring process based on lessons learnt and changes in the risk landscape, and leverage vulnerability identification activities (scanning, penetration testing, simulated attacks) to verify detection and response capability.</label>
-      <p class="item-note clause-line" id="note-SC-08-038"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s14.html#c-14-7">G3 §14.7(d)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Continuous improvement. See the Practice Guide for IT Security Threat Management.</p>
-    </div>
-  </div>
-</li>
-</ul></section>
+<tr class="item" id="SC-08-029" data-id="SC-08-029" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-08-029" data-tick="SC-08-029" aria-label="Mark item 29">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-08-029</span></div>
+    <label for="tick-SC-08-029"><span class="row-num">29.</span> Determine a risk-based patch management strategy, including patch checking and patching frequency, considering potential impact and the possibility of exploitation. Subject all servers and related devices in Internet-facing information systems to stringent patch management. Follow recommendations in GovCERT.HK security alerts.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s14.html#c-14-6">S17 §14.6.2</a>; <a class="clause-ref" href="../core4/g3/s14.html#c-14-6">G3 §14.6(g)</a></td>
+  <td class="col-remarks">Known vulnerabilities of Internet-facing systems should be fixed within a month of patch release (Should). High-risk systems should be addressed first. Tier 2/3 one-month fix with DITSO reporting is Shall — section 1.2.</td>
+</tr>
+
+<tr class="item" id="SC-08-030" data-id="SC-08-030" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-08-030" data-tick="SC-08-030" aria-label="Mark item 30">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-08-030</span></div>
+    <label for="tick-SC-08-030"><span class="row-num">30.</span> Protect information systems from known vulnerabilities by applying the latest security patches recommended by product vendors according to the patch management strategy, or by implementing other compensating security measures, covering operating systems, database software, programming libraries and applications.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s14.html#c-14-6">S17 §14.6.3</a>; <a class="clause-ref" href="../core4/g3/s14.html#c-14-6">G3 §14.6(g)</a></td>
+  <td class="col-remarks">LAN/System Administrators shall apply the latest patches or compensating measures.</td>
+</tr>
+
+<tr class="item" id="SC-08-031" data-id="SC-08-031" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-08-031" data-tick="SC-08-031" aria-label="Mark item 31">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (assess impacts; test and evaluate before install; apply via change control; document if not applying a patch) / Should (evaluate risk of installing versus not installing; consult DITSO; compensating control examples)</span><span class="id-code">SC-08-031</span></div>
+    <label for="tick-SC-08-031"><span class="row-num">31.</span> When a security patch is available, assess the impacts of installation, and test and evaluate patches before they are installed, through an established change control process, to minimise undesirable effects. If installing a patch is not feasible, plan a product upgrade or implement and document alternate security controls. If a decision is made not to apply a patch, or no patch is available, consult the DITSO, document the case, and implement compensating controls (for example turning off related services, adapting or adding access controls, or increased monitoring).</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s14.html#c-14-6-4">S17 §14.6.4</a>; <a class="clause-ref" href="../core4/g3/s14.html#c-14-6">G3 §14.6(g)</a></td>
+  <td class="col-remarks">S17 uses Should for risk evaluation and testing before patches are applied; G3 uses Shall for testing and evaluation before installation.</td>
+</tr>
+
+<tr class="item" id="SC-08-032" data-id="SC-08-032" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-08-032" data-tick="SC-08-032" aria-label="Mark item 32">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (assess risks and implement measures if end-of-support software is used) / Should (timing of migration plan and measures; plan content)</span><span class="id-code">SC-08-032</span></div>
+    <label for="tick-SC-08-032"><span class="row-num">32.</span> If end-of-support software must be used, assess the security risks and implement appropriate security measures. Have a migration plan in place at least six months before the end-of-support date and associated security measures in place no later than that date (the plan should include risk assessment, planned replacement date, and measures such as physical isolation and application and USB whitelisting).</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/s14.html#c-14-6">G3 §14.6(g)</a></td>
+  <td class="col-remarks">Shall timing for Tier 2 and Tier 3 — section 1.2.</td>
+</tr>
+
+<tr class="item" id="SC-08-033" data-id="SC-08-033" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-08-033" data-tick="SC-08-033" aria-label="Mark item 33">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-08-033</span></div>
+    <label for="tick-SC-08-033"><span class="row-num">33.</span> Do not load unauthorised application software onto a government information system without prior approval from the officer designated by the B/D. Define and maintain a list of authorised software (including freeware, open source software, mobile apps, programming libraries and related applications) based on operational needs, and obtain proper approval if installation of software not on the list is required.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s14.html#c-14-6-5">S17 §14.6.5</a>; <a class="clause-ref" href="../core4/g3/s14.html#c-14-6">G3 §14.6(h)</a></td>
+  <td class="col-remarks">Obtain software from official sources and verify integrity using vendor-supplied checksums (Shall). Consider the factors in G3 §14.6(h) before deployment, and consider software asset management tools (Should).</td>
+</tr>
+
+<tr class="item" id="SC-08-034" data-id="SC-08-034" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-08-034" data-tick="SC-08-034" aria-label="Mark item 34">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-08-034</span></div>
+    <label for="tick-SC-08-034"><span class="row-num">34.</span> Establish a threat identification, detection and monitoring mechanism, and review it regularly to ensure its effectiveness given the nature of information systems and technology advancements. Cover at least regular monitoring of log records for information systems (for example servers, virtual private network gateways, firewalls) and a prompt response plan to IT security threats detected by security installations (for example anti-malware, intrusion detection, and endpoint detection and response).</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s14.html#c-14-7">S17 §14.7.1</a>; <a class="clause-ref" href="../core4/g3/s14.html#c-14-7">G3 §14.7(a)</a></td>
+  <td class="col-remarks">All B/Ds.</td>
+</tr>
+
+<tr class="item" id="SC-08-035" data-id="SC-08-035" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-08-035" data-tick="SC-08-035" aria-label="Mark item 35">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (be well aware via subscriptions and publications) / Should (formal threat-intelligence mechanism)</span><span class="id-code">SC-08-035</span></div>
+    <label for="tick-SC-08-035"><span class="row-num">35.</span> Stay aware of emerging security threats and associated risks relevant to the B/D’s business and operations by subscribing to security news, alerts, reports and other information security publications (GovCERT.HK is one source). Consider establishing a mechanism to acquire, analyse and communicate threat intelligence.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/s14.html#c-14-7">G3 §14.7(b)</a></td>
+  <td class="col-remarks">Threat identification and intelligence.</td>
+</tr>
+
+<tr class="item" id="SC-08-036" data-id="SC-08-036" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-08-036" data-tick="SC-08-036" aria-label="Mark item 36">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (regular log checking including completeness and integrity; report and log suspected breach-triggered errors; regularly review network device and server system logs) / Should (correlate logs; report unauthorised access; preferably daily violation-report checks)</span><span class="id-code">SC-08-036</span></div>
+    <label for="tick-SC-08-036"><span class="row-num">36.</span> Perform regular checking of log records, especially on systems or applications where classified information is processed or stored, according to a defined frequency, covering both completeness and integrity. Report and log all system and application errors suspected to be triggered by security breaches. Review network device and server system logs regularly to detect anomalies. Report unauthorised accesses and check security violation reports, preferably daily.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s14.html#c-14-7">S17 §14.7.2</a>; <a class="clause-ref" href="../core4/g3/s14.html#c-14-7">G3 §14.7(c)</a></td>
+  <td class="col-remarks">Detailed investigation should be carried out if necessary (Should).</td>
+</tr>
+
+<tr class="item" id="SC-08-037" data-id="SC-08-037" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-08-037" data-tick="SC-08-037" aria-label="Mark item 37">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (endpoint detection and response where technically feasible) / May (network detection and response)</span><span class="id-code">SC-08-037</span></div>
+    <label for="tick-SC-08-037"><span class="row-num">37.</span> Deploy endpoint detection and response solutions on all servers, workstations and mobile devices where technically feasible, to provide real-time identification of unusual or suspicious activities and early warning of potential security incidents. Network detection and response solutions may also be considered.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/s14.html#c-14-7">G3 §14.7(c)</a></td>
+  <td class="col-remarks">Where technically feasible, all servers, workstations and mobile devices.</td>
+</tr>
+
+<tr class="item" id="SC-08-038" data-id="SC-08-038" data-modality="should" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-08-038" data-tick="SC-08-038" aria-label="Mark item 38">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-should">Should</span><span class="id-code">SC-08-038</span></div>
+    <label for="tick-SC-08-038"><span class="row-num">38.</span> Conduct regular evaluations and updates of the threat detection and monitoring process based on lessons learnt and changes in the risk landscape, and leverage vulnerability identification activities (scanning, penetration testing, simulated attacks) to verify detection and response capability.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/s14.html#c-14-7">G3 §14.7(d)</a></td>
+  <td class="col-remarks">Continuous improvement. See the Practice Guide for IT Security Threat Management.</td>
+</tr>
+
+    </tbody>
+  </table>
+</div>
+</section>
 </div>
 <p class="scenario-nav fine"><a href="../scenario-checklists.html">All scenarios</a> · <a href="s07.html">Previous · 7</a> · <a href="s09.html">Next · 9</a></p>
 <p class="copy-notice">copied/distributed with the permission of the Government of the Hong Kong Special Administrative Region of the People's Republic of China. All rights reserved.</p>

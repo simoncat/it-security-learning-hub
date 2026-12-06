@@ -9,9 +9,9 @@
   <title>13. Business continuity and resilience · HKSARG IT Security Learning Hub</title>
   <meta name="description" content="13. Business continuity and resilience. Static learning aid for S17 v8.2 and G3 v10.2.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e2744'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='11' fill='white' font-family='Arial' font-weight='700'%3EGS%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="../assets/css/hub.css?v=fff9596407">
+  <link rel="stylesheet" href="../assets/css/hub.css?v=2c8cb0c09a">
 </head>
-<body data-page-id="P-CHECKLIST-13" data-page="P-CHECKLIST-13" data-hub-build="eecb83db5357" data-source-sections="S17/G3 scenario 13" data-last-reviewed="2026-10-26" data-owner-role="Hub Content Owner" data-glossary-page="../glossary.html" data-search-root="../">
+<body data-page-id="P-CHECKLIST-13" data-page="P-CHECKLIST-13" data-hub-build="72ed42272c06" data-source-sections="S17/G3 scenario 13" data-last-reviewed="2026-10-26" data-owner-role="Hub Content Owner" data-glossary-page="../glossary.html" data-search-root="../">
   <a class="skip" href="#main">Skip to content</a>
   <header class="mast">
     <div class="mast-inner">
@@ -85,67 +85,84 @@
 
 <p class="scenario-nav fine"><a href="../scenario-checklists.html">All scenarios</a> · <a href="s12.html">Previous · 12</a> · <a href="s14.html">Next · 14</a></p>
 <div data-checklist class="scenario-page-body">
-<p>Use this checklist for IT contingency and disaster recovery planning, and for resilience needed to meet availability requirements. Additional Tier 2 contingency-plan and Tier 3 resilience requirements are in sections 1.2 and 1.3.</p><section class="scenario-sub" id="13-1-it-security-continuity-disaster-recovery-and-resilience"><h2>13.1  IT security continuity, disaster recovery and resilience</h2><ul class="items">
-<li class="item" id="SC-13-001" data-id="SC-13-001" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-13-001" data-tick="SC-13-001" aria-describedby="note-SC-13-001">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (plan, implement and regularly review disaster recovery plans to ensure adequate security measures) / Should (define roles, security requirements and security continuity in the plans; assume requirements remain the same if plans are absent)</span><span class="id-code">SC-13-001</span></div>
-      <label for="tick-SC-13-001">Plan, implement and regularly review disaster recovery plans to ensure adequate security measures under such situations. Define roles and responsibilities, information security requirements, and the continuity of information security in the disaster recovery plans. In the absence of disaster recovery and contingency plans, assume that information security requirements remain the same as under normal operational conditions.</label>
-      <p class="item-note clause-line" id="note-SC-13-001"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s19.html#c-19-1-1">S17 §19.1.1</a>; <a class="clause-ref" href="../core4/g3/s19.html#c-19-1">G3 §19.1(c)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> All B/Ds.</p>
-    </div>
-  </div>
-</li>
+<p>Use this checklist for IT contingency and disaster recovery planning, and for resilience needed to meet availability requirements. Additional Tier 2 contingency-plan and Tier 3 resilience requirements are in sections 1.2 and 1.3.</p><section class="scenario-sub" id="13-1-it-security-continuity-disaster-recovery-and-resilience"><h2>13.1  IT security continuity, disaster recovery and resilience</h2>
+<div class="checklist-table-wrap">
+  <table class="checklist-table">
+    <caption>13.1  IT security continuity, disaster recovery and resilience — checklist items</caption>
+    <thead>
+      <tr>
+        <th scope="col" class="col-tick">Tick</th>
+        <th scope="col" class="col-desc">Description</th>
+        <th scope="col" class="col-clauses">Clauses</th>
+        <th scope="col" class="col-remarks">Remarks</th>
+      </tr>
+    </thead>
+    <tbody>
 
-<li class="item" id="SC-13-002" data-id="SC-13-002" data-modality="should" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-13-002" data-tick="SC-13-002" aria-describedby="note-SC-13-002">
-    <div>
-      <div class="item-meta"><span class="badge badge-should">Should</span><span class="id-code">SC-13-002</span></div>
-      <label for="tick-SC-13-002">Document IT contingency plans fully and test them regularly. Assess security risks in the business continuity site or alternate work site to ensure sufficient security controls are in place to protect classified government data.</label>
-      <p class="item-note clause-line" id="note-SC-13-002"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s19.html#c-19-1">G3 §19.1(a)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Shall for Tier 2 and Tier 3 IT contingency / disaster recovery plans — section 1.2 and 1.3. Interim measures may include relocation to an alternate site, recovery using alternate equipment, or manual methods.</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-13-001" data-id="SC-13-001" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-13-001" data-tick="SC-13-001" aria-label="Mark item 1">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (plan, implement and regularly review disaster recovery plans to ensure adequate security measures) / Should (define roles, security requirements and security continuity in the plans; assume requirements remain the same if plans are absent)</span><span class="id-code">SC-13-001</span></div>
+    <label for="tick-SC-13-001"><span class="row-num">1.</span> Plan, implement and regularly review disaster recovery plans to ensure adequate security measures under such situations. Define roles and responsibilities, information security requirements, and the continuity of information security in the disaster recovery plans. In the absence of disaster recovery and contingency plans, assume that information security requirements remain the same as under normal operational conditions.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s19.html#c-19-1-1">S17 §19.1.1</a>; <a class="clause-ref" href="../core4/g3/s19.html#c-19-1">G3 §19.1(c)</a></td>
+  <td class="col-remarks">All B/Ds.</td>
+</tr>
 
-<li class="item" id="SC-13-003" data-id="SC-13-003" data-modality="should" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-13-003" data-tick="SC-13-003" aria-describedby="note-SC-13-003">
-    <div>
-      <div class="item-meta"><span class="badge badge-should">Should</span><span class="id-code">SC-13-003</span></div>
-      <label for="tick-SC-13-003">In business continuity planning, have system owners from the business side assess the criticality of the systems and data concerned, conduct business impact assessments, identify recovery time objectives and recovery point objectives, and define minimum service levels.</label>
-      <p class="item-note clause-line" id="note-SC-13-003"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s19.html#c-19-1">G3 §19.1(a)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Business Continuity Plan focuses on sustaining critical business processes during and after a disruption.</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-13-002" data-id="SC-13-002" data-modality="should" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-13-002" data-tick="SC-13-002" aria-label="Mark item 2">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-should">Should</span><span class="id-code">SC-13-002</span></div>
+    <label for="tick-SC-13-002"><span class="row-num">2.</span> Document IT contingency plans fully and test them regularly. Assess security risks in the business continuity site or alternate work site to ensure sufficient security controls are in place to protect classified government data.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/s19.html#c-19-1">G3 §19.1(a)</a></td>
+  <td class="col-remarks">Shall for Tier 2 and Tier 3 IT contingency / disaster recovery plans — section 1.2 and 1.3. Interim measures may include relocation to an alternate site, recovery using alternate equipment, or manual methods.</td>
+</tr>
 
-<li class="item" id="SC-13-004" data-id="SC-13-004" data-modality="should" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-13-004" data-tick="SC-13-004" aria-describedby="note-SC-13-004">
-    <div>
-      <div class="item-meta"><span class="badge badge-should">Should</span><span class="id-code">SC-13-004</span></div>
-      <label for="tick-SC-13-004">Prepare a disaster recovery plan with detailed backup and recovery procedures to an alternate site, recognising that the primary site may be unavailable for a prolonged period and that the alternate site may not run at optimal performance. Include clear identification of responsibilities, persons responsible and contact information; a recovery strategy with detailed and well-tested procedures for data recovery and verification; preparation of all necessary materials and documents; arrangements for telecommunication network services at the alternate site; and a procedure to resume data back to the primary site when it is restored.</label>
-      <p class="item-note clause-line" id="note-SC-13-004"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s19.html#c-19-1">G3 §19.1(b)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Define what is being tested, how the test is conducted, and the expected result. Maintain the plan with updated information, especially when the primary-site system changes. Determine drill frequency according to the business environment.</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-13-003" data-id="SC-13-003" data-modality="should" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-13-003" data-tick="SC-13-003" aria-label="Mark item 3">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-should">Should</span><span class="id-code">SC-13-003</span></div>
+    <label for="tick-SC-13-003"><span class="row-num">3.</span> In business continuity planning, have system owners from the business side assess the criticality of the systems and data concerned, conduct business impact assessments, identify recovery time objectives and recovery point objectives, and define minimum service levels.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/s19.html#c-19-1">G3 §19.1(a)</a></td>
+  <td class="col-remarks">Business Continuity Plan focuses on sustaining critical business processes during and after a disruption.</td>
+</tr>
 
-<li class="item" id="SC-13-005" data-id="SC-13-005" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-13-005" data-tick="SC-13-005" aria-describedby="note-SC-13-005">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (adequate resilience to meet availability requirements) / Should (identify availability requirements; implement sufficient resilience; consider resilient services if needed; test failover; address integrity and confidentiality risks)</span><span class="id-code">SC-13-005</span></div>
-      <label for="tick-SC-13-005">Ensure adequate resilience to meet the availability requirements of IT services and facilities. Identify business requirements for availability. If availability cannot be guaranteed with the existing system architecture, consider resilient IT services and facilities. Test resilient information systems to ensure component failover works as intended, and address risks to integrity or confidentiality when designing resilient systems.</label>
-      <p class="item-note clause-line" id="note-SC-13-005"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s19.html#c-19-2-1">S17 §19.2.1</a>; <a class="clause-ref" href="../core4/g3/s19.html#c-19-2">G3 §19.2(a)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Sufficient resilience and regular failover testing are Shall for Tier 3 essential services — section 1.3.</p>
-    </div>
-  </div>
-</li>
-</ul></section>
+<tr class="item" id="SC-13-004" data-id="SC-13-004" data-modality="should" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-13-004" data-tick="SC-13-004" aria-label="Mark item 4">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-should">Should</span><span class="id-code">SC-13-004</span></div>
+    <label for="tick-SC-13-004"><span class="row-num">4.</span> Prepare a disaster recovery plan with detailed backup and recovery procedures to an alternate site, recognising that the primary site may be unavailable for a prolonged period and that the alternate site may not run at optimal performance. Include clear identification of responsibilities, persons responsible and contact information; a recovery strategy with detailed and well-tested procedures for data recovery and verification; preparation of all necessary materials and documents; arrangements for telecommunication network services at the alternate site; and a procedure to resume data back to the primary site when it is restored.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/s19.html#c-19-1">G3 §19.1(b)</a></td>
+  <td class="col-remarks">Define what is being tested, how the test is conducted, and the expected result. Maintain the plan with updated information, especially when the primary-site system changes. Determine drill frequency according to the business environment.</td>
+</tr>
+
+<tr class="item" id="SC-13-005" data-id="SC-13-005" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-13-005" data-tick="SC-13-005" aria-label="Mark item 5">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (adequate resilience to meet availability requirements) / Should (identify availability requirements; implement sufficient resilience; consider resilient services if needed; test failover; address integrity and confidentiality risks)</span><span class="id-code">SC-13-005</span></div>
+    <label for="tick-SC-13-005"><span class="row-num">5.</span> Ensure adequate resilience to meet the availability requirements of IT services and facilities. Identify business requirements for availability. If availability cannot be guaranteed with the existing system architecture, consider resilient IT services and facilities. Test resilient information systems to ensure component failover works as intended, and address risks to integrity or confidentiality when designing resilient systems.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s19.html#c-19-2-1">S17 §19.2.1</a>; <a class="clause-ref" href="../core4/g3/s19.html#c-19-2">G3 §19.2(a)</a></td>
+  <td class="col-remarks">Sufficient resilience and regular failover testing are Shall for Tier 3 essential services — section 1.3.</td>
+</tr>
+
+    </tbody>
+  </table>
+</div>
+</section>
 </div>
 <p class="scenario-nav fine"><a href="../scenario-checklists.html">All scenarios</a> · <a href="s12.html">Previous · 12</a> · <a href="s14.html">Next · 14</a></p>
 <p class="copy-notice">copied/distributed with the permission of the Government of the Hong Kong Special Administrative Region of the People's Republic of China. All rights reserved.</p>

@@ -9,9 +9,9 @@
   <title>6. Cryptographic controls · HKSARG IT Security Learning Hub</title>
   <meta name="description" content="6. Cryptographic controls. Static learning aid for S17 v8.2 and G3 v10.2.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e2744'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='11' fill='white' font-family='Arial' font-weight='700'%3EGS%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="../assets/css/hub.css?v=fff9596407">
+  <link rel="stylesheet" href="../assets/css/hub.css?v=2c8cb0c09a">
 </head>
-<body data-page-id="P-CHECKLIST-06" data-page="P-CHECKLIST-06" data-hub-build="eecb83db5357" data-source-sections="S17/G3 scenario 6" data-last-reviewed="2026-10-26" data-owner-role="Hub Content Owner" data-glossary-page="../glossary.html" data-search-root="../">
+<body data-page-id="P-CHECKLIST-06" data-page="P-CHECKLIST-06" data-hub-build="72ed42272c06" data-source-sections="S17/G3 scenario 6" data-last-reviewed="2026-10-26" data-owner-role="Hub Content Owner" data-glossary-page="../glossary.html" data-search-root="../">
   <a class="skip" href="#main">Skip to content</a>
   <header class="mast">
     <div class="mast-inner">
@@ -85,79 +85,96 @@
 
 <p class="scenario-nav fine"><a href="../scenario-checklists.html">All scenarios</a> · <a href="s05.html">Previous · 5</a> · <a href="s07.html">Next · 7</a></p>
 <div data-checklist class="scenario-page-body">
-<p>Use this checklist to confirm proper and effective use of cryptography to protect the confidentiality, authenticity and integrity of information, and to confirm cryptographic key management through the whole life cycle. Classification-specific key lengths and key-separation rules are also in section 1.4.</p><section class="scenario-sub" id="6-1-encryption-and-key-management"><h2>6.1  Encryption and key management</h2><ul class="items">
-<li class="item" id="SC-06-001" data-id="SC-06-001" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-06-001" data-tick="SC-06-001" aria-describedby="note-SC-06-001">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-06-001</span></div>
-      <label for="tick-SC-06-001">Ensure proper and effective use of cryptography to protect the confidentiality, authenticity and integrity of information, and comply with government security requirements on the use of encryption for classified data.</label>
-      <p class="item-note clause-line" id="note-SC-06-001"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s12.html#c-12">S17 §12 intro</a>; <a class="clause-ref" href="../core4/s17/s12.html#c-12-1-1">S17 §12.1.1</a>; <a class="clause-ref" href="../core4/g3/s12.html#c-12">G3 §12 intro</a>; <a class="clause-ref" href="../core4/g3/s12.html#c-12-1">G3 §12.1(a)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> All classified data. Prefer encrypting a file rather than relying only on an application protection feature (Should).</p>
-    </div>
-  </div>
-</li>
+<p>Use this checklist to confirm proper and effective use of cryptography to protect the confidentiality, authenticity and integrity of information, and to confirm cryptographic key management through the whole life cycle. Classification-specific key lengths and key-separation rules are also in section 1.4.</p><section class="scenario-sub" id="6-1-encryption-and-key-management"><h2>6.1  Encryption and key management</h2>
+<div class="checklist-table-wrap">
+  <table class="checklist-table">
+    <caption>6.1  Encryption and key management — checklist items</caption>
+    <thead>
+      <tr>
+        <th scope="col" class="col-tick">Tick</th>
+        <th scope="col" class="col-desc">Description</th>
+        <th scope="col" class="col-clauses">Clauses</th>
+        <th scope="col" class="col-remarks">Remarks</th>
+      </tr>
+    </thead>
+    <tbody>
 
-<li class="item" id="SC-06-002" data-id="SC-06-002" data-modality="should" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-06-002" data-tick="SC-06-002" aria-describedby="note-SC-06-002">
-    <div>
-      <div class="item-meta"><span class="badge badge-should">Should</span> <span class="obligation-detail">Should (hash or encrypt stored passwords; SHA-2 or equivalent) / Shall (do not use SHA-1 except legacy; keep encryption and decryption keys secret)</span><span class="id-code">SC-06-002</span></div>
-      <label for="tick-SC-06-002">Hash or encrypt user passwords used for authentication or administration when stored. Use at least SHA-2 or equivalent for hashing (SM3 may be used subject to operational needs). Do not use SHA-1 unless for legacy systems. If encryption is used, keep symmetric encryption keys and decryption keys secret and do not disclose them to unauthorised users.</label>
-      <p class="item-note clause-line" id="note-SC-06-002"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s12.html#c-12-1">G3 §12.1(a)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Storage of passwords and key secrecy.</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-06-001" data-id="SC-06-001" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-06-001" data-tick="SC-06-001" aria-label="Mark item 1">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-06-001</span></div>
+    <label for="tick-SC-06-001"><span class="row-num">1.</span> Ensure proper and effective use of cryptography to protect the confidentiality, authenticity and integrity of information, and comply with government security requirements on the use of encryption for classified data.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s12.html#c-12">S17 §12 intro</a>; <a class="clause-ref" href="../core4/s17/s12.html#c-12-1-1">S17 §12.1.1</a>; <a class="clause-ref" href="../core4/g3/s12.html#c-12">G3 §12 intro</a>; <a class="clause-ref" href="../core4/g3/s12.html#c-12-1">G3 §12.1(a)</a></td>
+  <td class="col-remarks">All classified data. Prefer encrypting a file rather than relying only on an application protection feature (Should).</td>
+</tr>
 
-<li class="item" id="SC-06-003" data-id="SC-06-003" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-06-003" data-tick="SC-06-003" aria-describedby="note-SC-06-003">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-06-003</span></div>
-      <label for="tick-SC-06-003">Manage cryptographic keys through their whole life cycle, including generating, storing, archiving, retrieving, distributing, retiring and destroying keys.</label>
-      <p class="item-note clause-line" id="note-SC-06-003"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s12.html#c-12-1-1">S17 §12.1.1</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> All cryptographic keys. “Key” in G3 §12.1(b) refers to a code used with respect to classified information for authentication, decryption or generation of a digital signature.</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-06-002" data-id="SC-06-002" data-modality="should" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-06-002" data-tick="SC-06-002" aria-label="Mark item 2">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-should">Should</span> <span class="obligation-detail">Should (hash or encrypt stored passwords; SHA-2 or equivalent) / Shall (do not use SHA-1 except legacy; keep encryption and decryption keys secret)</span><span class="id-code">SC-06-002</span></div>
+    <label for="tick-SC-06-002"><span class="row-num">2.</span> Hash or encrypt user passwords used for authentication or administration when stored. Use at least SHA-2 or equivalent for hashing (SM3 may be used subject to operational needs). Do not use SHA-1 unless for legacy systems. If encryption is used, keep symmetric encryption keys and decryption keys secret and do not disclose them to unauthorised users.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/s12.html#c-12-1">G3 §12.1(a)</a></td>
+  <td class="col-remarks">Storage of passwords and key secrecy.</td>
+</tr>
 
-<li class="item" id="SC-06-004" data-id="SC-06-004" data-modality="should" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-06-004" data-tick="SC-06-004" aria-describedby="note-SC-06-004">
-    <div>
-      <div class="item-meta"><span class="badge badge-should">Should</span><span class="id-code">SC-06-004</span></div>
-      <label for="tick-SC-06-004">Document and perform key management in accordance with the practices in G3 §12.1(b): physically protect key-generation equipment; store the master key securely (for example in a hardware security module or trusted platform module) and do not let it leave secure storage for its service life; recover keys only if needed and only by authorised personnel, with the recovery secret protected by at least two levels of independent access control; back up keys with proper protection and a documented access process; never transport keys together with the data or media containing the encrypted data; define activation and deactivation dates and establish revocation and replacement processes; record in an audit trail all access to key recovery passwords and to backed-up keys.</label>
-      <p class="item-note clause-line" id="note-SC-06-004"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s12.html#c-12-1">G3 §12.1(b)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Key life-cycle practices. Shall requirements for CONFIDENTIAL-or-above key length and separate key storage are in section 1.4.</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-06-003" data-id="SC-06-003" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-06-003" data-tick="SC-06-003" aria-label="Mark item 3">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-06-003</span></div>
+    <label for="tick-SC-06-003"><span class="row-num">3.</span> Manage cryptographic keys through their whole life cycle, including generating, storing, archiving, retrieving, distributing, retiring and destroying keys.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s12.html#c-12-1-1">S17 §12.1.1</a></td>
+  <td class="col-remarks">All cryptographic keys. “Key” in G3 §12.1(b) refers to a code used with respect to classified information for authentication, decryption or generation of a digital signature.</td>
+</tr>
 
-<li class="item" id="SC-06-005" data-id="SC-06-005" data-modality="should" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-06-005" data-tick="SC-06-005" aria-describedby="note-SC-06-005">
-    <div>
-      <div class="item-meta"><span class="badge badge-should">Should</span><span class="id-code">SC-06-005</span></div>
-      <label for="tick-SC-06-005">Protect the ultimate key-encryption key in accordance with relevant government security requirements where a data-encryption key is itself protected by another key.</label>
-      <p class="item-note clause-line" id="note-SC-06-005"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s12.html#c-12-1">G3 §12.1(b)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Layered key-encryption implementations.</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-06-004" data-id="SC-06-004" data-modality="should" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-06-004" data-tick="SC-06-004" aria-label="Mark item 4">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-should">Should</span><span class="id-code">SC-06-004</span></div>
+    <label for="tick-SC-06-004"><span class="row-num">4.</span> Document and perform key management in accordance with the practices in G3 §12.1(b): physically protect key-generation equipment; store the master key securely (for example in a hardware security module or trusted platform module) and do not let it leave secure storage for its service life; recover keys only if needed and only by authorised personnel, with the recovery secret protected by at least two levels of independent access control; back up keys with proper protection and a documented access process; never transport keys together with the data or media containing the encrypted data; define activation and deactivation dates and establish revocation and replacement processes; record in an audit trail all access to key recovery passwords and to backed-up keys.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/s12.html#c-12-1">G3 §12.1(b)</a></td>
+  <td class="col-remarks">Key life-cycle practices. Shall requirements for CONFIDENTIAL-or-above key length and separate key storage are in section 1.4.</td>
+</tr>
 
-<li class="item" id="SC-06-006" data-id="SC-06-006" data-modality="should" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-06-006" data-tick="SC-06-006" aria-describedby="note-SC-06-006">
-    <div>
-      <div class="item-meta"><span class="badge badge-should">Should</span><span class="id-code">SC-06-006</span></div>
-      <label for="tick-SC-06-006">Do not distribute a decryption key along with the encrypted file during file distribution.</label>
-      <p class="item-note clause-line" id="note-SC-06-006"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s12.html#c-12-1">G3 §12.1(b)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Stated as a danger to avoid; treat as required practice for classified file distribution.</p>
-    </div>
-  </div>
-</li>
-</ul></section>
+<tr class="item" id="SC-06-005" data-id="SC-06-005" data-modality="should" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-06-005" data-tick="SC-06-005" aria-label="Mark item 5">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-should">Should</span><span class="id-code">SC-06-005</span></div>
+    <label for="tick-SC-06-005"><span class="row-num">5.</span> Protect the ultimate key-encryption key in accordance with relevant government security requirements where a data-encryption key is itself protected by another key.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/s12.html#c-12-1">G3 §12.1(b)</a></td>
+  <td class="col-remarks">Layered key-encryption implementations.</td>
+</tr>
+
+<tr class="item" id="SC-06-006" data-id="SC-06-006" data-modality="should" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-06-006" data-tick="SC-06-006" aria-label="Mark item 6">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-should">Should</span><span class="id-code">SC-06-006</span></div>
+    <label for="tick-SC-06-006"><span class="row-num">6.</span> Do not distribute a decryption key along with the encrypted file during file distribution.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/s12.html#c-12-1">G3 §12.1(b)</a></td>
+  <td class="col-remarks">Stated as a danger to avoid; treat as required practice for classified file distribution.</td>
+</tr>
+
+    </tbody>
+  </table>
+</div>
+</section>
 </div>
 <p class="scenario-nav fine"><a href="../scenario-checklists.html">All scenarios</a> · <a href="s05.html">Previous · 5</a> · <a href="s07.html">Next · 7</a></p>
 <p class="copy-notice">copied/distributed with the permission of the Government of the Hong Kong Special Administrative Region of the People's Republic of China. All rights reserved.</p>

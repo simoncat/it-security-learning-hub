@@ -9,9 +9,9 @@
   <title>5. Access control, including privileged access, passwords, mobile and remote access, and IoT · HKSARG IT Security Learning Hub</title>
   <meta name="description" content="5. Access control, including privileged access, passwords, mobile and remote access, and IoT. Static learning aid for S17 v8.2 and G3 v10.2.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e2744'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='11' fill='white' font-family='Arial' font-weight='700'%3EGS%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="../assets/css/hub.css?v=fff9596407">
+  <link rel="stylesheet" href="../assets/css/hub.css?v=2c8cb0c09a">
 </head>
-<body data-page-id="P-CHECKLIST-05" data-page="P-CHECKLIST-05" data-hub-build="eecb83db5357" data-source-sections="S17/G3 scenario 5" data-last-reviewed="2026-10-26" data-owner-role="Hub Content Owner" data-glossary-page="../glossary.html" data-search-root="../">
+<body data-page-id="P-CHECKLIST-05" data-page="P-CHECKLIST-05" data-hub-build="72ed42272c06" data-source-sections="S17/G3 scenario 5" data-last-reviewed="2026-10-26" data-owner-role="Hub Content Owner" data-glossary-page="../glossary.html" data-search-root="../">
   <a class="skip" href="#main">Skip to content</a>
   <header class="mast">
     <div class="mast-inner">
@@ -85,379 +85,430 @@
 
 <p class="scenario-nav fine"><a href="../scenario-checklists.html">All scenarios</a> · <a href="s04.html">Previous · 4</a> · <a href="s06.html">Next · 6</a></p>
 <div data-checklist class="scenario-page-body">
-<p>Use this checklist to confirm that access to information systems and data is authorised, managed through the user-access life cycle, and protected by appropriate authentication, password, mobile, remote-access and IoT controls. Additional Tier 2 and Tier 3 privileged-access and strong-password controls are also listed in section 1.2. Classification-specific authentication rules are in section 1.4.</p><section class="scenario-sub" id="5-1-business-requirements-and-user-access-management"><h2>5.1  Business requirements and user access management</h2><ul class="items">
-<li class="item" id="SC-05-001" data-id="SC-05-001" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-05-001" data-tick="SC-05-001" aria-describedby="note-SC-05-001">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-05-001</span></div>
-      <label for="tick-SC-05-001">Enforce the least privilege principle when assigning resources and privileges of information systems to users and technical support staff, restricting access and type of access to the minimum necessary to perform their duties.</label>
-      <p class="item-note clause-line" id="note-SC-05-001"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s11.html#c-11-1-1">S17 §11.1.1</a>; <a class="clause-ref" href="../core4/g3/s11.html#c-11-1">G3 §11.1(a)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> All users and technical support staff.</p>
-    </div>
-  </div>
-</li>
+<p>Use this checklist to confirm that access to information systems and data is authorised, managed through the user-access life cycle, and protected by appropriate authentication, password, mobile, remote-access and IoT controls. Additional Tier 2 and Tier 3 privileged-access and strong-password controls are also listed in section 1.2. Classification-specific authentication rules are in section 1.4.</p><section class="scenario-sub" id="5-1-business-requirements-and-user-access-management"><h2>5.1  Business requirements and user access management</h2>
+<div class="checklist-table-wrap">
+  <table class="checklist-table">
+    <caption>5.1  Business requirements and user access management — checklist items</caption>
+    <thead>
+      <tr>
+        <th scope="col" class="col-tick">Tick</th>
+        <th scope="col" class="col-desc">Description</th>
+        <th scope="col" class="col-clauses">Clauses</th>
+        <th scope="col" class="col-remarks">Remarks</th>
+      </tr>
+    </thead>
+    <tbody>
 
-<li class="item" id="SC-05-002" data-id="SC-05-002" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-05-002" data-tick="SC-05-002" aria-describedby="note-SC-05-002">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (no access without Information Owner authorisation) / Should (owner-defined rules)</span><span class="id-code">SC-05-002</span></div>
-      <label for="tick-SC-05-002">Do not allow access to information unless authorised by the relevant Information Owner. Information Owners should determine access control rules, rights and restrictions for specific user roles, at a level of detail reflecting associated information security risks.</label>
-      <p class="item-note clause-line" id="note-SC-05-002"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s11.html#c-11-1-2">S17 §11.1.2</a>; <a class="clause-ref" href="../core4/g3/s11.html#c-11-1">G3 §11.1(b)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Information Owners.</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-05-001" data-id="SC-05-001" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-05-001" data-tick="SC-05-001" aria-label="Mark item 1">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-05-001</span></div>
+    <label for="tick-SC-05-001"><span class="row-num">1.</span> Enforce the least privilege principle when assigning resources and privileges of information systems to users and technical support staff, restricting access and type of access to the minimum necessary to perform their duties.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s11.html#c-11-1-1">S17 §11.1.1</a>; <a class="clause-ref" href="../core4/g3/s11.html#c-11-1">G3 §11.1(a)</a></td>
+  <td class="col-remarks">All users and technical support staff.</td>
+</tr>
 
-<li class="item" id="SC-05-003" data-id="SC-05-003" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-05-003" data-tick="SC-05-003" aria-describedby="note-SC-05-003">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-05-003</span></div>
-      <label for="tick-SC-05-003">Document formal procedures for approving, granting and managing user access, covering the full life cycle including user registration and de-registration, password delivery and password reset.</label>
-      <p class="item-note clause-line" id="note-SC-05-003"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s11.html#c-11-2-1">S17 §11.2.1</a>; <a class="clause-ref" href="../core4/g3/s11.html#c-11-2">G3 §11.2(a)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> All information systems and services.</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-05-002" data-id="SC-05-002" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-05-002" data-tick="SC-05-002" aria-label="Mark item 2">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (no access without Information Owner authorisation) / Should (owner-defined rules)</span><span class="id-code">SC-05-002</span></div>
+    <label for="tick-SC-05-002"><span class="row-num">2.</span> Do not allow access to information unless authorised by the relevant Information Owner. Information Owners should determine access control rules, rights and restrictions for specific user roles, at a level of detail reflecting associated information security risks.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s11.html#c-11-1-2">S17 §11.1.2</a>; <a class="clause-ref" href="../core4/g3/s11.html#c-11-1">G3 §11.1(b)</a></td>
+  <td class="col-remarks">Information Owners.</td>
+</tr>
 
-<li class="item" id="SC-05-004" data-id="SC-05-004" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-05-004" data-tick="SC-05-004" aria-describedby="note-SC-05-004">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-05-004</span></div>
-      <label for="tick-SC-05-004">Grant data access rights on a need-to-know basis. Clearly define, document and periodically review user privileges and data access rights, including temporary access. Define and document the review frequency, and maintain records of access rights approval and review.</label>
-      <p class="item-note clause-line" id="note-SC-05-004"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s11.html#c-11-2-2">S17 §11.2.2</a>, <a class="clause-ref" href="../core4/s17/s11.html#c-11-2">S17 §11.2.4</a>; <a class="clause-ref" href="../core4/g3/s11.html#c-11-2">G3 §11.2(a)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> G3 suggests review at least once annually, preferably twice per year (example). Manage access to information processing facilities on the same principle (Should).</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-05-003" data-id="SC-05-003" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-05-003" data-tick="SC-05-003" aria-label="Mark item 3">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-05-003</span></div>
+    <label for="tick-SC-05-003"><span class="row-num">3.</span> Document formal procedures for approving, granting and managing user access, covering the full life cycle including user registration and de-registration, password delivery and password reset.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s11.html#c-11-2-1">S17 §11.2.1</a>; <a class="clause-ref" href="../core4/g3/s11.html#c-11-2">G3 §11.2(a)</a></td>
+  <td class="col-remarks">All information systems and services.</td>
+</tr>
 
-<li class="item" id="SC-05-005" data-id="SC-05-005" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-05-005" data-tick="SC-05-005" aria-describedby="note-SC-05-005">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-05-005</span></div>
-      <label for="tick-SC-05-005">Identify special privileges and data access rights associated with each system or application and the users who need them. Grant them based on least privilege and segregation of duties, and on a user-ID different from that used for regular business activities. Do not perform regular business activities (including reading email, browsing the Internet and downloading files) from privileged accounts.</label>
-      <p class="item-note clause-line" id="note-SC-05-005"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s11.html#c-11-2-3">S17 §11.2.3</a>; <a class="clause-ref" href="../core4/g3/s11.html#c-11-2">G3 §11.2(b)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Privileged, administrator and system accounts. Establish procedures to avoid unauthorised use of default administration user-IDs (Should). Adopt additional authentication for high-risk access (Should in G3 §11.2(b); Shall for Tier 2 privileged interactive logon — section 1.2).</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-05-004" data-id="SC-05-004" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-05-004" data-tick="SC-05-004" aria-label="Mark item 4">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-05-004</span></div>
+    <label for="tick-SC-05-004"><span class="row-num">4.</span> Grant data access rights on a need-to-know basis. Clearly define, document and periodically review user privileges and data access rights, including temporary access. Define and document the review frequency, and maintain records of access rights approval and review.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s11.html#c-11-2-2">S17 §11.2.2</a>, <a class="clause-ref" href="../core4/s17/s11.html#c-11-2">S17 §11.2.4</a>; <a class="clause-ref" href="../core4/g3/s11.html#c-11-2">G3 §11.2(a)</a></td>
+  <td class="col-remarks">G3 suggests review at least once annually, preferably twice per year (example). Manage access to information processing facilities on the same principle (Should).</td>
+</tr>
 
-<li class="item" id="SC-05-006" data-id="SC-05-006" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-05-006" data-tick="SC-05-006" aria-describedby="note-SC-05-006">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (revoke and document) / Should (automatic or periodic manual enforcement)</span><span class="id-code">SC-05-006</span></div>
-      <label for="tick-SC-05-006">Revoke all user privileges and data access rights, including temporary and emergency access, after a pre-defined period of inactivity or when no longer required. Define and document the inactivity period and corresponding review frequency. Enforce this automatically or by periodic manual review (for example last logon time).</label>
-      <p class="item-note clause-line" id="note-SC-05-006"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s11.html#c-11-2">S17 §11.2.5</a>; <a class="clause-ref" href="../core4/g3/s11.html#c-11-2">G3 §11.2(c)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> See also leaver items in section 3.3.</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-05-005" data-id="SC-05-005" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-05-005" data-tick="SC-05-005" aria-label="Mark item 5">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-05-005</span></div>
+    <label for="tick-SC-05-005"><span class="row-num">5.</span> Identify special privileges and data access rights associated with each system or application and the users who need them. Grant them based on least privilege and segregation of duties, and on a user-ID different from that used for regular business activities. Do not perform regular business activities (including reading email, browsing the Internet and downloading files) from privileged accounts.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s11.html#c-11-2-3">S17 §11.2.3</a>; <a class="clause-ref" href="../core4/g3/s11.html#c-11-2">G3 §11.2(b)</a></td>
+  <td class="col-remarks">Privileged, administrator and system accounts. Establish procedures to avoid unauthorised use of default administration user-IDs (Should). Adopt additional authentication for high-risk access (Should in G3 §11.2(b); Shall for Tier 2 privileged interactive logon — section 1.2).</td>
+</tr>
 
-<li class="item" id="SC-05-007" data-id="SC-05-007" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-05-007" data-tick="SC-05-007" aria-describedby="note-SC-05-007">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-05-007</span></div>
-      <label for="tick-SC-05-007">Ensure each user-ID uniquely identifies only one user. Prohibit shared or group user-IDs unless explicitly approved by the DITSO with supporting reason, justified against the security risks, and reviewed periodically and removed when the justification is no longer valid.</label>
-      <p class="item-note clause-line" id="note-SC-05-007"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s11.html#c-11-2-6">S17 §11.2.6</a>; <a class="clause-ref" href="../core4/g3/s11.html#c-11-2">G3 §11.2(d)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Exemption only if unavoidable due to business needs or technical infeasibility, with DITSO approval. Individual accountability should be established (Should).</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-05-006" data-id="SC-05-006" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-05-006" data-tick="SC-05-006" aria-label="Mark item 6">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (revoke and document) / Should (automatic or periodic manual enforcement)</span><span class="id-code">SC-05-006</span></div>
+    <label for="tick-SC-05-006"><span class="row-num">6.</span> Revoke all user privileges and data access rights, including temporary and emergency access, after a pre-defined period of inactivity or when no longer required. Define and document the inactivity period and corresponding review frequency. Enforce this automatically or by periodic manual review (for example last logon time).</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s11.html#c-11-2">S17 §11.2.5</a>; <a class="clause-ref" href="../core4/g3/s11.html#c-11-2">G3 §11.2(c)</a></td>
+  <td class="col-remarks">See also leaver items in section 3.3.</td>
+</tr>
 
-<li class="item" id="SC-05-008" data-id="SC-05-008" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-05-008" data-tick="SC-05-008" aria-describedby="note-SC-05-008">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-05-008</span></div>
-      <label for="tick-SC-05-008">Hold users responsible for all activities performed with their user-IDs, and require that they use their user-IDs only to perform authorised tasks and functions.</label>
-      <p class="item-note clause-line" id="note-SC-05-008"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s11.html#c-11-3-1">S17 §11.3.1</a>; <a class="clause-ref" href="../core4/g3/s11.html#c-11-3">G3 §11.3(a)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> All users.</p>
-    </div>
-  </div>
-</li>
-</ul></section><section class="scenario-sub" id="5-2-passwords-and-authentication"><h2>5.2  Passwords and authentication</h2><ul class="items">
-<li class="item" id="SC-05-009" data-id="SC-05-009" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-05-009" data-tick="SC-05-009" aria-describedby="note-SC-05-009">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (commensurate authentication) / Should (e-Authentication Framework)</span><span class="id-code">SC-05-009</span></div>
-      <label for="tick-SC-05-009">Perform authentication in a manner commensurate with the sensitivity of the information to be accessed, and implement appropriate authentication mechanisms on information systems. Follow the e-Authentication Framework as far as possible when determining authentication requirements for e-government services.</label>
-      <p class="item-note clause-line" id="note-SC-05-009"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s11.html#c-11-4-1">S17 §11.4.1</a>; <a class="clause-ref" href="../core4/g3/s11.html#c-11-4">G3 §11.4(a)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> See also additional-factor authentication for CONFIDENTIAL or above in section 1.4.</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-05-007" data-id="SC-05-007" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-05-007" data-tick="SC-05-007" aria-label="Mark item 7">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-05-007</span></div>
+    <label for="tick-SC-05-007"><span class="row-num">7.</span> Ensure each user-ID uniquely identifies only one user. Prohibit shared or group user-IDs unless explicitly approved by the DITSO with supporting reason, justified against the security risks, and reviewed periodically and removed when the justification is no longer valid.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s11.html#c-11-2-6">S17 §11.2.6</a>; <a class="clause-ref" href="../core4/g3/s11.html#c-11-2">G3 §11.2(d)</a></td>
+  <td class="col-remarks">Exemption only if unavoidable due to business needs or technical infeasibility, with DITSO approval. Individual accountability should be established (Should).</td>
+</tr>
 
-<li class="item" id="SC-05-010" data-id="SC-05-010" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-05-010" data-tick="SC-05-010" aria-describedby="note-SC-05-010">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (control consecutive unsuccessful trials) / Should (define and enforce counts and durations)</span><span class="id-code">SC-05-010</span></div>
-      <label for="tick-SC-05-010">Control consecutive unsuccessful log-in trials. Define and enforce the number of log-in trials, account lock-out duration and lock-out timer reset duration (for example by disabling the account after a limited number of unsuccessful attempts, or by increasing the delay between attempts).</label>
-      <p class="item-note clause-line" id="note-SC-05-010"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s11.html#c-11-4-2">S17 §11.4.2</a>; <a class="clause-ref" href="../core4/g3/s11.html#c-11-4">G3 §11.4(a)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> To reduce guessing and brute-force risk.</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-05-008" data-id="SC-05-008" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-05-008" data-tick="SC-05-008" aria-label="Mark item 8">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-05-008</span></div>
+    <label for="tick-SC-05-008"><span class="row-num">8.</span> Hold users responsible for all activities performed with their user-IDs, and require that they use their user-IDs only to perform authorised tasks and functions.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s11.html#c-11-3-1">S17 §11.3.1</a>; <a class="clause-ref" href="../core4/g3/s11.html#c-11-3">G3 §11.3(a)</a></td>
+  <td class="col-remarks">All users.</td>
+</tr>
 
-<li class="item" id="SC-05-011" data-id="SC-05-011" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-05-011" data-tick="SC-05-011" aria-describedby="note-SC-05-011">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-05-011</span></div>
-      <label for="tick-SC-05-011">Define and document a strict policy on passwords for each category of account (including service accounts and user accounts for B/D users or citizens) covering at least minimum length, initial assignment, restricted words and format, life cycle, and selection rules, in combination with history, lockout and regular change controls. Enforce the policy for all information systems. Enforce a minimum length of at least eight characters unless technically infeasible or there is a genuine operational constraint.</label>
-      <p class="item-note clause-line" id="note-SC-05-011"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s11.html#c-11-4">S17 §11.4.3</a>; <a class="clause-ref" href="../core4/g3/s11.html#c-11-4">G3 §11.4(b)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Audit the policy regularly (Should). The strong policy for classified-data systems and Tier 2 systems is in sections 1.2 and 1.4.</p>
-    </div>
-  </div>
-</li>
+    </tbody>
+  </table>
+</div>
+</section><section class="scenario-sub" id="5-2-passwords-and-authentication"><h2>5.2  Passwords and authentication</h2>
+<div class="checklist-table-wrap">
+  <table class="checklist-table">
+    <caption>5.2  Passwords and authentication — checklist items</caption>
+    <thead>
+      <tr>
+        <th scope="col" class="col-tick">Tick</th>
+        <th scope="col" class="col-desc">Description</th>
+        <th scope="col" class="col-clauses">Clauses</th>
+        <th scope="col" class="col-remarks">Remarks</th>
+      </tr>
+    </thead>
+    <tbody>
 
-<li class="item" id="SC-05-012" data-id="SC-05-012" data-modality="should" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-05-012" data-tick="SC-05-012" aria-describedby="note-SC-05-012">
-    <div>
-      <div class="item-meta"><span class="badge badge-should">Should</span><span class="id-code">SC-05-012</span></div>
-      <label for="tick-SC-05-012">Define and distribute a good set of rules for selecting passwords, and enforce those rules in the relevant software where possible (see the DOs and DON’Ts in G3 §11.4(c)).</label>
-      <p class="item-note clause-line" id="note-SC-05-012"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s11.html#c-11-4">G3 §11.4(c)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> End users and administrators.</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-05-009" data-id="SC-05-009" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-05-009" data-tick="SC-05-009" aria-label="Mark item 9">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (commensurate authentication) / Should (e-Authentication Framework)</span><span class="id-code">SC-05-009</span></div>
+    <label for="tick-SC-05-009"><span class="row-num">9.</span> Perform authentication in a manner commensurate with the sensitivity of the information to be accessed, and implement appropriate authentication mechanisms on information systems. Follow the e-Authentication Framework as far as possible when determining authentication requirements for e-government services.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s11.html#c-11-4-1">S17 §11.4.1</a>; <a class="clause-ref" href="../core4/g3/s11.html#c-11-4">G3 §11.4(a)</a></td>
+  <td class="col-remarks">See also additional-factor authentication for CONFIDENTIAL or above in section 1.4.</td>
+</tr>
 
-<li class="item" id="SC-05-013" data-id="SC-05-013" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-05-013" data-tick="SC-05-013" aria-describedby="note-SC-05-013">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (no sharing unless necessary; DITSO approval) / Should (prompt reset and frequent change)</span><span class="id-code">SC-05-013</span></div>
-      <label for="tick-SC-05-013">Do not share or divulge passwords unless necessary and unless user identification can still be determined to enforce accountability (examples: helpdesk assistance, shared PC, shared files). If they must be shared and accountability cannot be enforced, obtain explicit DITSO approval with supporting reasons and justify usage against the security risks. Reset shared codes immediately when no longer needed, and change them frequently if sharing is required on a regular basis.</label>
-      <p class="item-note clause-line" id="note-SC-05-013"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s11.html#c-11-3">S17 §11.3.2</a>; <a class="clause-ref" href="../core4/g3/s11.html#c-11-3">G3 §11.3(b)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Shared passwords.</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-05-010" data-id="SC-05-010" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-05-010" data-tick="SC-05-010" aria-label="Mark item 10">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (control consecutive unsuccessful trials) / Should (define and enforce counts and durations)</span><span class="id-code">SC-05-010</span></div>
+    <label for="tick-SC-05-010"><span class="row-num">10.</span> Control consecutive unsuccessful log-in trials. Define and enforce the number of log-in trials, account lock-out duration and lock-out timer reset duration (for example by disabling the account after a limited number of unsuccessful attempts, or by increasing the delay between attempts).</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s11.html#c-11-4-2">S17 §11.4.2</a>; <a class="clause-ref" href="../core4/g3/s11.html#c-11-4">G3 §11.4(a)</a></td>
+  <td class="col-remarks">To reduce guessing and brute-force risk.</td>
+</tr>
 
-<li class="item" id="SC-05-014" data-id="SC-05-014" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-05-014" data-tick="SC-05-014" aria-describedby="note-SC-05-014">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-05-014</span></div>
-      <label for="tick-SC-05-014">Protect passwords held in storage with controls such as access control and encryption. Encrypt them when transmitted over an un-trusted communication network. If encryption in transit is not implementable, apply compensating controls (for example more frequent change) to reduce risk to an acceptable level.</label>
-      <p class="item-note clause-line" id="note-SC-05-014"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s11.html#c-11-3">S17 §11.3.3</a>; <a class="clause-ref" href="../core4/g3/s11.html#c-11-3">G3 §11.3(c)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> All passwords.</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-05-011" data-id="SC-05-011" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-05-011" data-tick="SC-05-011" aria-label="Mark item 11">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-05-011</span></div>
+    <label for="tick-SC-05-011"><span class="row-num">11.</span> Define and document a strict policy on passwords for each category of account (including service accounts and user accounts for B/D users or citizens) covering at least minimum length, initial assignment, restricted words and format, life cycle, and selection rules, in combination with history, lockout and regular change controls. Enforce the policy for all information systems. Enforce a minimum length of at least eight characters unless technically infeasible or there is a genuine operational constraint.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s11.html#c-11-4">S17 §11.4.3</a>; <a class="clause-ref" href="../core4/g3/s11.html#c-11-4">G3 §11.4(b)</a></td>
+  <td class="col-remarks">Audit the policy regularly (Should). The strong policy for classified-data systems and Tier 2 systems is in sections 1.2 and 1.4.</td>
+</tr>
 
-<li class="item" id="SC-05-015" data-id="SC-05-015" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-05-015" data-tick="SC-05-015" aria-describedby="note-SC-05-015">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (prohibition) / Should (remind staff of listed activities)</span><span class="id-code">SC-05-015</span></div>
-      <label for="tick-SC-05-015">Prohibit staff from capturing or otherwise obtaining passwords, decryption keys, or any other access control mechanism that could permit unauthorised access. Remind staff of the prohibition on guessing, brute force, social engineering or phishing, observation, and cracking through network eavesdropping.</label>
-      <p class="item-note clause-line" id="note-SC-05-015"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s11.html#c-11-4-4">S17 §11.4.4</a>; <a class="clause-ref" href="../core4/g3/s11.html#c-11-4">G3 §11.4(d)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> All staff.</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-05-012" data-id="SC-05-012" data-modality="should" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-05-012" data-tick="SC-05-012" aria-label="Mark item 12">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-should">Should</span><span class="id-code">SC-05-012</span></div>
+    <label for="tick-SC-05-012"><span class="row-num">12.</span> Define and distribute a good set of rules for selecting passwords, and enforce those rules in the relevant software where possible (see the DOs and DON’Ts in G3 §11.4(c)).</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/s11.html#c-11-4">G3 §11.4(c)</a></td>
+  <td class="col-remarks">End users and administrators.</td>
+</tr>
 
-<li class="item" id="SC-05-016" data-id="SC-05-016" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-05-016" data-tick="SC-05-016" aria-describedby="note-SC-05-016">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-05-016</span></div>
-      <label for="tick-SC-05-016">Change all vendor-supplied default passwords, including those for service accounts, before any information system is put into operation or after installation of a new system.</label>
-      <p class="item-note clause-line" id="note-SC-05-016"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s11.html#c-11-4-5">S17 §11.4.5</a>; <a class="clause-ref" href="../core4/g3/s11.html#c-11-4">G3 §11.4(e)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> System and security administrators.</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-05-013" data-id="SC-05-013" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-05-013" data-tick="SC-05-013" aria-label="Mark item 13">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (no sharing unless necessary; DITSO approval) / Should (prompt reset and frequent change)</span><span class="id-code">SC-05-013</span></div>
+    <label for="tick-SC-05-013"><span class="row-num">13.</span> Do not share or divulge passwords unless necessary and unless user identification can still be determined to enforce accountability (examples: helpdesk assistance, shared PC, shared files). If they must be shared and accountability cannot be enforced, obtain explicit DITSO approval with supporting reasons and justify usage against the security risks. Reset shared codes immediately when no longer needed, and change them frequently if sharing is required on a regular basis.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s11.html#c-11-3">S17 §11.3.2</a>; <a class="clause-ref" href="../core4/g3/s11.html#c-11-3">G3 §11.3(b)</a></td>
+  <td class="col-remarks">Shared passwords.</td>
+</tr>
 
-<li class="item" id="SC-05-017" data-id="SC-05-017" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-05-017" data-tick="SC-05-017" aria-describedby="note-SC-05-017">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-05-017</span></div>
-      <label for="tick-SC-05-017">Change all passwords promptly if they are suspected of being, or are, compromised, or if they have been disclosed to vendors for maintenance and support (change immediately once maintenance and support are completed).</label>
-      <p class="item-note clause-line" id="note-SC-05-017"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s11.html#c-11-4-6">S17 §11.4.6</a>; <a class="clause-ref" href="../core4/g3/s11.html#c-11-4">G3 §11.4(e)–(f)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Administrators and end users.</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-05-014" data-id="SC-05-014" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-05-014" data-tick="SC-05-014" aria-label="Mark item 14">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-05-014</span></div>
+    <label for="tick-SC-05-014"><span class="row-num">14.</span> Protect passwords held in storage with controls such as access control and encryption. Encrypt them when transmitted over an un-trusted communication network. If encryption in transit is not implementable, apply compensating controls (for example more frequent change) to reduce risk to an acceptable level.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s11.html#c-11-3">S17 §11.3.3</a>; <a class="clause-ref" href="../core4/g3/s11.html#c-11-3">G3 §11.3(c)</a></td>
+  <td class="col-remarks">All passwords.</td>
+</tr>
 
-<li class="item" id="SC-05-018" data-id="SC-05-018" data-modality="should" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-05-018" data-tick="SC-05-018" aria-describedby="note-SC-05-018">
-    <div>
-      <div class="item-meta"><span class="badge badge-should">Should</span> <span class="obligation-detail">Should (administrator DOs and DON’Ts) / Shall (accounts revoked or disabled after a pre-defined inactivity period — G3 §11.4(e))</span><span class="id-code">SC-05-018</span></div>
-      <label for="tick-SC-05-018">For administrators: do not disclose or reset a password on a user’s behalf unless identity is verified; do not allow the stored file of such codes to be publicly readable; do not send them unencrypted, especially via email. Choose good, unique initial values; technically enforce or request immediate change of the initial value; protect stored values with one-way functions and use salting where possible; deactivate a user account after multiple consecutive failed logons.</label>
-      <p class="item-note clause-line" id="note-SC-05-018"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s11.html#c-11-4">G3 §11.4(e)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Enable available system features for lockout, administrator-only reactivation, minimum length and history whenever possible (Should).</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-05-015" data-id="SC-05-015" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-05-015" data-tick="SC-05-015" aria-label="Mark item 15">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (prohibition) / Should (remind staff of listed activities)</span><span class="id-code">SC-05-015</span></div>
+    <label for="tick-SC-05-015"><span class="row-num">15.</span> Prohibit staff from capturing or otherwise obtaining passwords, decryption keys, or any other access control mechanism that could permit unauthorised access. Remind staff of the prohibition on guessing, brute force, social engineering or phishing, observation, and cracking through network eavesdropping.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s11.html#c-11-4-4">S17 §11.4.4</a>; <a class="clause-ref" href="../core4/g3/s11.html#c-11-4">G3 §11.4(d)</a></td>
+  <td class="col-remarks">All staff.</td>
+</tr>
 
-<li class="item" id="SC-05-019" data-id="SC-05-019" data-modality="should" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-05-019" data-tick="SC-05-019" aria-describedby="note-SC-05-019">
-    <div>
-      <div class="item-meta"><span class="badge badge-should">Should</span><span class="id-code">SC-05-019</span></div>
-      <label for="tick-SC-05-019">For end users: do not write down passwords unless sufficiently protected; do not tell or display them; do not send them unencrypted; do not use website “remember” features for sites holding personal particulars; do not store them in media unless protected; do not store encryption access codes in mobile devices. Change default or initial values at first logon and change them regularly.</label>
-      <p class="item-note clause-line" id="note-SC-05-019"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s11.html#c-11-4">G3 §11.4(f)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> End-user handling. Compromised or vendor-disclosed values are Shall to change — see the item above.</p>
-    </div>
-  </div>
-</li>
-</ul></section><section class="scenario-sub" id="5-3-mobile-computing-remote-access-and-iot-devices"><h2>5.3  Mobile computing, remote access and IoT devices</h2><ul class="items">
-<li class="item" id="SC-05-020" data-id="SC-05-020" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-05-020" data-tick="SC-05-020" aria-describedby="note-SC-05-020">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-05-020</span></div>
-      <label for="tick-SC-05-020">Define and implement formal usage policies and procedures specifying security requirements for mobile computing and remote access, taking into account risks of unprotected environments, and adopt appropriate security measures to prevent unauthorised access to or disclosure of information stored and processed by these facilities.</label>
-      <p class="item-note clause-line" id="note-SC-05-020"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s11.html#c-11-5">S17 §11.5.1</a>; <a class="clause-ref" href="../core4/g3/s11.html#c-11-5">G3 §11.5(a)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Policies should cover physical protection, access controls, cryptographic techniques, backups, malware protection, connection to networks, and use in public areas (Should). Brief authorised users on threats and obtain explicit acknowledgement of security responsibilities (Should).</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-05-016" data-id="SC-05-016" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-05-016" data-tick="SC-05-016" aria-label="Mark item 16">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-05-016</span></div>
+    <label for="tick-SC-05-016"><span class="row-num">16.</span> Change all vendor-supplied default passwords, including those for service accounts, before any information system is put into operation or after installation of a new system.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s11.html#c-11-4-5">S17 §11.4.5</a>; <a class="clause-ref" href="../core4/g3/s11.html#c-11-4">G3 §11.4(e)</a></td>
+  <td class="col-remarks">System and security administrators.</td>
+</tr>
 
-<li class="item" id="SC-05-021" data-id="SC-05-021" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-05-021" data-tick="SC-05-021" aria-describedby="note-SC-05-021">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-05-021</span></div>
-      <label for="tick-SC-05-021">Authorise remote access only if appropriate security arrangements and controls are in place and comply with security requirements, including physical protection against theft, proper access controls, and multi-factor authentication for remote access to the B/D’s internal systems.</label>
-      <p class="item-note clause-line" id="note-SC-05-021"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s11.html#c-11-5-2">S17 §11.5.2</a>; <a class="clause-ref" href="../core4/g3/s11.html#c-11-5">G3 §11.5(a)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Remote access and home office.</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-05-017" data-id="SC-05-017" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-05-017" data-tick="SC-05-017" aria-label="Mark item 17">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-05-017</span></div>
+    <label for="tick-SC-05-017"><span class="row-num">17.</span> Change all passwords promptly if they are suspected of being, or are, compromised, or if they have been disclosed to vendors for maintenance and support (change immediately once maintenance and support are completed).</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s11.html#c-11-4-6">S17 §11.4.6</a>; <a class="clause-ref" href="../core4/g3/s11.html#c-11-4">G3 §11.4(e)–(f)</a></td>
+  <td class="col-remarks">Administrators and end users.</td>
+</tr>
 
-<li class="item" id="SC-05-022" data-id="SC-05-022" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-05-022" data-tick="SC-05-022" aria-describedby="note-SC-05-022">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (no direct Internet remote-desktop access; required controls if remote access software is used) / Should (do not connect remote access software directly to a departmental server or workstation)</span><span class="id-code">SC-05-022</span></div>
-      <label for="tick-SC-05-022">Do not allow direct access to government resources by remote access software (for example remote desktop software) through the Internet. Do not use remote access software to connect directly to a departmental server or user workstation; if there is a business need to use such software, put in place the security controls listed in G3 §11.5(b) (secured end-to-end channels such as a virtual private network, restricted network access, segmentation and monitoring, idle timeout, logging and log monitoring, latest patches, a whitelist of registered users and endpoints, and regular review of remote-access need).</label>
-      <p class="item-note clause-line" id="note-SC-05-022"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s11.html#c-11-5">G3 §11.5(b)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Maintain communication requirements with other networks as in G3 §15.1(c).</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-05-018" data-id="SC-05-018" data-modality="should" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-05-018" data-tick="SC-05-018" aria-label="Mark item 18">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-should">Should</span> <span class="obligation-detail">Should (administrator DOs and DON’Ts) / Shall (accounts revoked or disabled after a pre-defined inactivity period — G3 §11.4(e))</span><span class="id-code">SC-05-018</span></div>
+    <label for="tick-SC-05-018"><span class="row-num">18.</span> For administrators: do not disclose or reset a password on a user’s behalf unless identity is verified; do not allow the stored file of such codes to be publicly readable; do not send them unencrypted, especially via email. Choose good, unique initial values; technically enforce or request immediate change of the initial value; protect stored values with one-way functions and use salting where possible; deactivate a user account after multiple consecutive failed logons.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/s11.html#c-11-4">G3 §11.4(e)</a></td>
+  <td class="col-remarks">Enable available system features for lockout, administrator-only reactivation, minimum length and history whenever possible (Should).</td>
+</tr>
 
-<li class="item" id="SC-05-023" data-id="SC-05-023" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-05-023" data-tick="SC-05-023" aria-describedby="note-SC-05-023">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-05-023</span></div>
-      <label for="tick-SC-05-023">Implement multi-factor authentication for remote access to the B/D’s internal network via virtual private network connections, and for access to the B/D’s internal email systems via the Internet.</label>
-      <p class="item-note clause-line" id="note-SC-05-023"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s11.html#c-11-5">G3 §11.5(b)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Virtual private network and Internet email access to internal systems.</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-05-019" data-id="SC-05-019" data-modality="should" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-05-019" data-tick="SC-05-019" aria-label="Mark item 19">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-should">Should</span><span class="id-code">SC-05-019</span></div>
+    <label for="tick-SC-05-019"><span class="row-num">19.</span> For end users: do not write down passwords unless sufficiently protected; do not tell or display them; do not send them unencrypted; do not use website “remember” features for sites holding personal particulars; do not store them in media unless protected; do not store encryption access codes in mobile devices. Change default or initial values at first logon and change them regularly.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/s11.html#c-11-4">G3 §11.4(f)</a></td>
+  <td class="col-remarks">End-user handling. Compromised or vendor-disclosed values are Shall to change — see the item above.</td>
+</tr>
 
-<li class="item" id="SC-05-024" data-id="SC-05-024" data-modality="should" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-05-024" data-tick="SC-05-024" aria-describedby="note-SC-05-024">
-    <div>
-      <div class="item-meta"><span class="badge badge-should">Should</span><span class="id-code">SC-05-024</span></div>
-      <label for="tick-SC-05-024">Carefully plan any use of remote desktop software within the government internal network. Where use is justified by operational necessity, assess the security risks and implement compensatory measures, including network segmentation, the strong password policy, restricted access to designated users or IP addresses, and multi-factor authentication.</label>
-      <p class="item-note clause-line" id="note-SC-05-024"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s11.html#c-11-5">G3 §11.5(b)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Internal remote desktop risk, including unauthorised lateral movement.</p>
-    </div>
-  </div>
-</li>
+    </tbody>
+  </table>
+</div>
+</section><section class="scenario-sub" id="5-3-mobile-computing-remote-access-and-iot-devices"><h2>5.3  Mobile computing, remote access and IoT devices</h2>
+<div class="checklist-table-wrap">
+  <table class="checklist-table">
+    <caption>5.3  Mobile computing, remote access and IoT devices — checklist items</caption>
+    <thead>
+      <tr>
+        <th scope="col" class="col-tick">Tick</th>
+        <th scope="col" class="col-desc">Description</th>
+        <th scope="col" class="col-clauses">Clauses</th>
+        <th scope="col" class="col-remarks">Remarks</th>
+      </tr>
+    </thead>
+    <tbody>
 
-<li class="item" id="SC-05-025" data-id="SC-05-025" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-05-025" data-tick="SC-05-025" aria-describedby="note-SC-05-025">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (latest security patches on remote computers) / Should (firewall, anti-malware, pre-connection scan)</span><span class="id-code">SC-05-025</span></div>
-      <label for="tick-SC-05-025">Apply the latest security patches to remote computers. Protect remote computers with a personal firewall and anti-malware (activated at all times, with latest signatures), and perform a full system scan before connecting to the government internal network.</label>
-      <p class="item-note clause-line" id="note-SC-05-025"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s11.html#c-11-5">G3 §11.5(b)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Remote and home-office computers.</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-05-020" data-id="SC-05-020" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-05-020" data-tick="SC-05-020" aria-label="Mark item 20">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-05-020</span></div>
+    <label for="tick-SC-05-020"><span class="row-num">20.</span> Define and implement formal usage policies and procedures specifying security requirements for mobile computing and remote access, taking into account risks of unprotected environments, and adopt appropriate security measures to prevent unauthorised access to or disclosure of information stored and processed by these facilities.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s11.html#c-11-5">S17 §11.5.1</a>; <a class="clause-ref" href="../core4/g3/s11.html#c-11-5">G3 §11.5(a)</a></td>
+  <td class="col-remarks">Policies should cover physical protection, access controls, cryptographic techniques, backups, malware protection, connection to networks, and use in public areas (Should). Brief authorised users on threats and obtain explicit acknowledgement of security responsibilities (Should).</td>
+</tr>
 
-<li class="item" id="SC-05-026" data-id="SC-05-026" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-05-026" data-tick="SC-05-026" aria-describedby="note-SC-05-026">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (assessment, Head of B/D approval, review, and specified controls for exceptions) / Should (VDI generally not allowed; screen-capture restriction; secured channels and device management)</span><span class="id-code">SC-05-026</span></div>
-      <label for="tick-SC-05-026">Do not generally allow viewing or interacting with RESTRICTED information using privately-owned IT equipment through virtual desktop infrastructure (VDI). If exceptional access is required, assess the security risks, obtain approval from the Head of B/D, regularly review and revoke or limit access without genuine need, and implement the specified controls (effective antivirus, automatic system updates, strong password policy; VDI in separate network segments outside the internal network, accessed with multi-factor authentication; restriction of screen capture and paste-out; terms and conditions; secured end-to-end channels; mobile device management if feasible).</label>
-      <p class="item-note clause-line" id="note-SC-05-026"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s11.html#c-11-5">G3 §11.5(b)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Privately-owned equipment. Storing or processing classified information on privately-owned devices is prohibited — section 1.4.</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-05-021" data-id="SC-05-021" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-05-021" data-tick="SC-05-021" aria-label="Mark item 21">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-05-021</span></div>
+    <label for="tick-SC-05-021"><span class="row-num">21.</span> Authorise remote access only if appropriate security arrangements and controls are in place and comply with security requirements, including physical protection against theft, proper access controls, and multi-factor authentication for remote access to the B/D’s internal systems.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s11.html#c-11-5-2">S17 §11.5.2</a>; <a class="clause-ref" href="../core4/g3/s11.html#c-11-5">G3 §11.5(a)</a></td>
+  <td class="col-remarks">Remote access and home office.</td>
+</tr>
 
-<li class="item" id="SC-05-027" data-id="SC-05-027" data-modality="should" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-05-027" data-tick="SC-05-027" aria-describedby="note-SC-05-027">
-    <div>
-      <div class="item-meta"><span class="badge badge-should">Should</span><span class="id-code">SC-05-027</span></div>
-      <label for="tick-SC-05-027">Minimise storing government information on remote or portable computers. When working in public areas, avoid working on sensitive documents and using public printers; protect remote computers with lockable screen savers and never leave them unattended. For remote access to a system containing classified information, log access activities and review the logs regularly.</label>
-      <p class="item-note clause-line" id="note-SC-05-027"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s11.html#c-11-5">G3 §11.5(b)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Users and B/Ds.</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-05-022" data-id="SC-05-022" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-05-022" data-tick="SC-05-022" aria-label="Mark item 22">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (no direct Internet remote-desktop access; required controls if remote access software is used) / Should (do not connect remote access software directly to a departmental server or workstation)</span><span class="id-code">SC-05-022</span></div>
+    <label for="tick-SC-05-022"><span class="row-num">22.</span> Do not allow direct access to government resources by remote access software (for example remote desktop software) through the Internet. Do not use remote access software to connect directly to a departmental server or user workstation; if there is a business need to use such software, put in place the security controls listed in G3 §11.5(b) (secured end-to-end channels such as a virtual private network, restricted network access, segmentation and monitoring, idle timeout, logging and log monitoring, latest patches, a whitelist of registered users and endpoints, and regular review of remote-access need).</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/s11.html#c-11-5">G3 §11.5(b)</a></td>
+  <td class="col-remarks">Maintain communication requirements with other networks as in G3 §15.1(c).</td>
+</tr>
 
-<li class="item" id="SC-05-028" data-id="SC-05-028" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-05-028" data-tick="SC-05-028" aria-describedby="note-SC-05-028">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-05-028</span></div>
-      <label for="tick-SC-05-028">Define and implement proper security measures so that the security of IoT devices and data is commensurate with the classification of the information. Maintain and review an inventory of IoT devices that handle sensitive data or connect to internal or external networks, and arrange for data to be handled in accordance with government security requirements.</label>
-      <p class="item-note clause-line" id="note-SC-05-028"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s11.html#c-11-6-1">S17 §11.6.1</a>; <a class="clause-ref" href="../core4/g3/s11.html#c-11-6">G3 §11.6(a)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Risk-based, end-to-end view of IoT security.</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-05-023" data-id="SC-05-023" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-05-023" data-tick="SC-05-023" aria-label="Mark item 23">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-05-023</span></div>
+    <label for="tick-SC-05-023"><span class="row-num">23.</span> Implement multi-factor authentication for remote access to the B/D’s internal network via virtual private network connections, and for access to the B/D’s internal email systems via the Internet.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/s11.html#c-11-5">G3 §11.5(b)</a></td>
+  <td class="col-remarks">Virtual private network and Internet email access to internal systems.</td>
+</tr>
 
-<li class="item" id="SC-05-029" data-id="SC-05-029" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-05-029" data-tick="SC-05-029" aria-describedby="note-SC-05-029">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (policy, procedures and appropriate measures) / Should (suggested policy content)</span><span class="id-code">SC-05-029</span></div>
-      <label for="tick-SC-05-029">Put in place a formal IoT usage policy and procedures, and adopt appropriate security measures against IoT risks. The policy should cover physical protection, access controls, network segmentation, cryptographic protection, log management, device management (patches and firmware), malware detection and prevention, and data protection (in particular personal data), plus rules on connecting IoT devices to government networks securely.</label>
-      <p class="item-note clause-line" id="note-SC-05-029"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s11.html#c-11-6">G3 §11.6(b)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> IoT devices.</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-05-024" data-id="SC-05-024" data-modality="should" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-05-024" data-tick="SC-05-024" aria-label="Mark item 24">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-should">Should</span><span class="id-code">SC-05-024</span></div>
+    <label for="tick-SC-05-024"><span class="row-num">24.</span> Carefully plan any use of remote desktop software within the government internal network. Where use is justified by operational necessity, assess the security risks and implement compensatory measures, including network segmentation, the strong password policy, restricted access to designated users or IP addresses, and multi-factor authentication.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/s11.html#c-11-5">G3 §11.5(b)</a></td>
+  <td class="col-remarks">Internal remote desktop risk, including unauthorised lateral movement.</td>
+</tr>
 
-<li class="item" id="SC-05-030" data-id="SC-05-030" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-05-030" data-tick="SC-05-030" aria-describedby="note-SC-05-030">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-05-030</span></div>
-      <label for="tick-SC-05-030">Apply the security requirements for mobile devices in S17/G3 to IoT devices unless it is not technically feasible. Disable unnecessary IoT functionalities to avoid collection of sensitive information and connection to unauthorised devices or networks.</label>
-      <p class="item-note clause-line" id="note-SC-05-030"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s11.html#c-11-6">S17 §11.6.2</a>; <a class="clause-ref" href="../core4/g3/s11.html#c-11-6">G3 §11.6(c)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Classified information shall not be stored or processed in privately-owned IoT devices (section 1.4).</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-05-025" data-id="SC-05-025" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-05-025" data-tick="SC-05-025" aria-label="Mark item 25">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (latest security patches on remote computers) / Should (firewall, anti-malware, pre-connection scan)</span><span class="id-code">SC-05-025</span></div>
+    <label for="tick-SC-05-025"><span class="row-num">25.</span> Apply the latest security patches to remote computers. Protect remote computers with a personal firewall and anti-malware (activated at all times, with latest signatures), and perform a full system scan before connecting to the government internal network.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/s11.html#c-11-5">G3 §11.5(b)</a></td>
+  <td class="col-remarks">Remote and home-office computers.</td>
+</tr>
 
-<li class="item" id="SC-05-031" data-id="SC-05-031" data-modality="should" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-05-031" data-tick="SC-05-031" aria-describedby="note-SC-05-031">
-    <div>
-      <div class="item-meta"><span class="badge badge-should">Should</span> <span class="obligation-detail">Should (avoid collection or storage in the device) / Shall (encrypt and transmit to secured backend if processed; physical protection and compensating measures if stored unattended)</span><span class="id-code">SC-05-031</span></div>
-      <label for="tick-SC-05-031">Avoid collecting and storing classified information in IoT devices. If classified information must be processed, encrypt it and transmit it to secured backend storage that conforms to government security requirements. If classified information must be stored in unattended IoT devices, implement proper physical protection with compensating measures such as data wiping and network disconnection when a break-in of physical protection is detected and confirmed.</label>
-      <p class="item-note clause-line" id="note-SC-05-031"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s11.html#c-11-6">G3 §11.6(c)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> IoT with classified data. Consider logical access control, disable unused ports, multi-factor authentication if available, encrypt data at rest and in transit, manage keys, apply patches, least privilege, and secure boot (Should).</p>
-    </div>
-  </div>
-</li>
-</ul></section>
+<tr class="item" id="SC-05-026" data-id="SC-05-026" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-05-026" data-tick="SC-05-026" aria-label="Mark item 26">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (assessment, Head of B/D approval, review, and specified controls for exceptions) / Should (VDI generally not allowed; screen-capture restriction; secured channels and device management)</span><span class="id-code">SC-05-026</span></div>
+    <label for="tick-SC-05-026"><span class="row-num">26.</span> Do not generally allow viewing or interacting with RESTRICTED information using privately-owned IT equipment through virtual desktop infrastructure (VDI). If exceptional access is required, assess the security risks, obtain approval from the Head of B/D, regularly review and revoke or limit access without genuine need, and implement the specified controls (effective antivirus, automatic system updates, strong password policy; VDI in separate network segments outside the internal network, accessed with multi-factor authentication; restriction of screen capture and paste-out; terms and conditions; secured end-to-end channels; mobile device management if feasible).</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/s11.html#c-11-5">G3 §11.5(b)</a></td>
+  <td class="col-remarks">Privately-owned equipment. Storing or processing classified information on privately-owned devices is prohibited — section 1.4.</td>
+</tr>
+
+<tr class="item" id="SC-05-027" data-id="SC-05-027" data-modality="should" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-05-027" data-tick="SC-05-027" aria-label="Mark item 27">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-should">Should</span><span class="id-code">SC-05-027</span></div>
+    <label for="tick-SC-05-027"><span class="row-num">27.</span> Minimise storing government information on remote or portable computers. When working in public areas, avoid working on sensitive documents and using public printers; protect remote computers with lockable screen savers and never leave them unattended. For remote access to a system containing classified information, log access activities and review the logs regularly.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/s11.html#c-11-5">G3 §11.5(b)</a></td>
+  <td class="col-remarks">Users and B/Ds.</td>
+</tr>
+
+<tr class="item" id="SC-05-028" data-id="SC-05-028" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-05-028" data-tick="SC-05-028" aria-label="Mark item 28">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-05-028</span></div>
+    <label for="tick-SC-05-028"><span class="row-num">28.</span> Define and implement proper security measures so that the security of IoT devices and data is commensurate with the classification of the information. Maintain and review an inventory of IoT devices that handle sensitive data or connect to internal or external networks, and arrange for data to be handled in accordance with government security requirements.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s11.html#c-11-6-1">S17 §11.6.1</a>; <a class="clause-ref" href="../core4/g3/s11.html#c-11-6">G3 §11.6(a)</a></td>
+  <td class="col-remarks">Risk-based, end-to-end view of IoT security.</td>
+</tr>
+
+<tr class="item" id="SC-05-029" data-id="SC-05-029" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-05-029" data-tick="SC-05-029" aria-label="Mark item 29">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (policy, procedures and appropriate measures) / Should (suggested policy content)</span><span class="id-code">SC-05-029</span></div>
+    <label for="tick-SC-05-029"><span class="row-num">29.</span> Put in place a formal IoT usage policy and procedures, and adopt appropriate security measures against IoT risks. The policy should cover physical protection, access controls, network segmentation, cryptographic protection, log management, device management (patches and firmware), malware detection and prevention, and data protection (in particular personal data), plus rules on connecting IoT devices to government networks securely.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/s11.html#c-11-6">G3 §11.6(b)</a></td>
+  <td class="col-remarks">IoT devices.</td>
+</tr>
+
+<tr class="item" id="SC-05-030" data-id="SC-05-030" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-05-030" data-tick="SC-05-030" aria-label="Mark item 30">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-05-030</span></div>
+    <label for="tick-SC-05-030"><span class="row-num">30.</span> Apply the security requirements for mobile devices in S17/G3 to IoT devices unless it is not technically feasible. Disable unnecessary IoT functionalities to avoid collection of sensitive information and connection to unauthorised devices or networks.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s11.html#c-11-6">S17 §11.6.2</a>; <a class="clause-ref" href="../core4/g3/s11.html#c-11-6">G3 §11.6(c)</a></td>
+  <td class="col-remarks">Classified information shall not be stored or processed in privately-owned IoT devices (section 1.4).</td>
+</tr>
+
+<tr class="item" id="SC-05-031" data-id="SC-05-031" data-modality="should" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-05-031" data-tick="SC-05-031" aria-label="Mark item 31">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-should">Should</span> <span class="obligation-detail">Should (avoid collection or storage in the device) / Shall (encrypt and transmit to secured backend if processed; physical protection and compensating measures if stored unattended)</span><span class="id-code">SC-05-031</span></div>
+    <label for="tick-SC-05-031"><span class="row-num">31.</span> Avoid collecting and storing classified information in IoT devices. If classified information must be processed, encrypt it and transmit it to secured backend storage that conforms to government security requirements. If classified information must be stored in unattended IoT devices, implement proper physical protection with compensating measures such as data wiping and network disconnection when a break-in of physical protection is detected and confirmed.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/s11.html#c-11-6">G3 §11.6(c)</a></td>
+  <td class="col-remarks">IoT with classified data. Consider logical access control, disable unused ports, multi-factor authentication if available, encrypt data at rest and in transit, manage keys, apply patches, least privilege, and secure boot (Should).</td>
+</tr>
+
+    </tbody>
+  </table>
+</div>
+</section>
 </div>
 <p class="scenario-nav fine"><a href="../scenario-checklists.html">All scenarios</a> · <a href="s04.html">Previous · 4</a> · <a href="s06.html">Next · 6</a></p>
 <p class="copy-notice">copied/distributed with the permission of the Government of the Hong Kong Special Administrative Region of the People's Republic of China. All rights reserved.</p>

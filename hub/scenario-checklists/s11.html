@@ -9,9 +9,9 @@
   <title>11. Outsourcing, vendor compliance and cloud computing security · HKSARG IT Security Learning Hub</title>
   <meta name="description" content="11. Outsourcing, vendor compliance and cloud computing security. Static learning aid for S17 v8.2 and G3 v10.2.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e2744'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='11' fill='white' font-family='Arial' font-weight='700'%3EGS%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="../assets/css/hub.css?v=fff9596407">
+  <link rel="stylesheet" href="../assets/css/hub.css?v=2c8cb0c09a">
 </head>
-<body data-page-id="P-CHECKLIST-11" data-page="P-CHECKLIST-11" data-hub-build="eecb83db5357" data-source-sections="S17/G3 scenario 11" data-last-reviewed="2026-10-26" data-owner-role="Hub Content Owner" data-glossary-page="../glossary.html" data-search-root="../">
+<body data-page-id="P-CHECKLIST-11" data-page="P-CHECKLIST-11" data-hub-build="72ed42272c06" data-source-sections="S17/G3 scenario 11" data-last-reviewed="2026-10-26" data-owner-role="Hub Content Owner" data-glossary-page="../glossary.html" data-search-root="../">
   <a class="skip" href="#main">Skip to content</a>
   <header class="mast">
     <div class="mast-inner">
@@ -85,187 +85,238 @@
 
 <p class="scenario-nav fine"><a href="../scenario-checklists.html">All scenarios</a> · <a href="s10.html">Previous · 10</a> · <a href="s12.html">Next · 12</a></p>
 <div data-checklist class="scenario-page-body">
-<p>Use this checklist when engaging external service providers, managing outsourcing service delivery, or using cloud computing. It is drawn from S17/G3 Section 17. The prohibition on storing or processing RESTRICTED or above information in public cloud services is stated in S17 §17.3.1; G3 §17.3 addresses shared responsibilities and does not repeat that prohibition.</p><section class="scenario-sub" id="11-1-it-security-in-outsourcing-service-and-contracts"><h2>11.1  IT security in outsourcing service and contracts</h2><ul class="items">
-<li class="item" id="SC-11-001" data-id="SC-11-001" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-11-001" data-tick="SC-11-001" aria-describedby="note-SC-11-001">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-11-001</span></div>
-      <label for="tick-SC-11-001">Ensure external service providers engaged in government work observe and comply with the B/D’s departmental IT security policy and other information security requirements issued by the Government. Put proper security management processes in place to protect data and to mitigate security risks associated with outsourced IT projects and services.</label>
-      <p class="item-note clause-line" id="note-SC-11-001"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s17.html#c-17-1-1">S17 §17.1.1</a>; <a class="clause-ref" href="../core4/g3/s17.html#c-17-1">G3 §17.1(a)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> The overall responsibility for the information system remains with the B/D even if development, implementation or maintenance is outsourced (Should/note, G3 §17.1(a) and §17.3(a)).</p>
-    </div>
-  </div>
-</li>
+<p>Use this checklist when engaging external service providers, managing outsourcing service delivery, or using cloud computing. It is drawn from S17/G3 Section 17. The prohibition on storing or processing RESTRICTED or above information in public cloud services is stated in S17 §17.3.1; G3 §17.3 addresses shared responsibilities and does not repeat that prohibition.</p><section class="scenario-sub" id="11-1-it-security-in-outsourcing-service-and-contracts"><h2>11.1  IT security in outsourcing service and contracts</h2>
+<div class="checklist-table-wrap">
+  <table class="checklist-table">
+    <caption>11.1  IT security in outsourcing service and contracts — checklist items</caption>
+    <thead>
+      <tr>
+        <th scope="col" class="col-tick">Tick</th>
+        <th scope="col" class="col-desc">Description</th>
+        <th scope="col" class="col-clauses">Clauses</th>
+        <th scope="col" class="col-remarks">Remarks</th>
+      </tr>
+    </thead>
+    <tbody>
 
-<li class="item" id="SC-11-002" data-id="SC-11-002" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-11-002" data-tick="SC-11-002" aria-describedby="note-SC-11-002">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (identify and assess risks; document and implement commensurate measures, service levels and management requirements; define and agree security responsibilities) / May (data masking)</span><span class="id-code">SC-11-002</span></div>
-      <label for="tick-SC-11-002">When utilising external services or facilities, identify and assess the risks to government data and business operations. Clearly and properly classify all data to be handled. Document and implement security measures, service levels and management requirements commensurate with data classification and business requirements, and define and agree the security responsibilities of external service providers. Grant security privileges for access only on a need-to-know basis. Information transferred to providers may adopt data masking with appropriate techniques according to the nature and use case of the data.</label>
-      <p class="item-note clause-line" id="note-SC-11-002"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s17.html#c-17-1">S17 §17.1.2</a>; <a class="clause-ref" href="../core4/g3/s17.html#c-17-1">G3 §17.1(a)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> All data to be handled shall be clearly and properly classified (G3 §17.1(a)).</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-11-001" data-id="SC-11-001" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-11-001" data-tick="SC-11-001" aria-label="Mark item 1">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-11-001</span></div>
+    <label for="tick-SC-11-001"><span class="row-num">1.</span> Ensure external service providers engaged in government work observe and comply with the B/D’s departmental IT security policy and other information security requirements issued by the Government. Put proper security management processes in place to protect data and to mitigate security risks associated with outsourced IT projects and services.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s17.html#c-17-1-1">S17 §17.1.1</a>; <a class="clause-ref" href="../core4/g3/s17.html#c-17-1">G3 §17.1(a)</a></td>
+  <td class="col-remarks">The overall responsibility for the information system remains with the B/D even if development, implementation or maintenance is outsourced (Should/note, G3 §17.1(a) and §17.3(a)).</td>
+</tr>
 
-<li class="item" id="SC-11-003" data-id="SC-11-003" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-11-003" data-tick="SC-11-003" aria-describedby="note-SC-11-003">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-11-003</span></div>
-      <label for="tick-SC-11-003">Do not allow external service providers access rights to government information systems and data in a production environment. If access is deemed necessary (for example for system maintenance and support), closely supervise it by authorised personnel under a controlled environment. Strictly prohibit remote access to production systems and data by external service providers for day-to-day management and operation.</label>
-      <p class="item-note clause-line" id="note-SC-11-003"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s17.html#c-17-1">G3 §17.1(a)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Production environment. Closely supervised, controlled access may be allowed if deemed necessary.</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-11-002" data-id="SC-11-002" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-11-002" data-tick="SC-11-002" aria-label="Mark item 2">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (identify and assess risks; document and implement commensurate measures, service levels and management requirements; define and agree security responsibilities) / May (data masking)</span><span class="id-code">SC-11-002</span></div>
+    <label for="tick-SC-11-002"><span class="row-num">2.</span> When utilising external services or facilities, identify and assess the risks to government data and business operations. Clearly and properly classify all data to be handled. Document and implement security measures, service levels and management requirements commensurate with data classification and business requirements, and define and agree the security responsibilities of external service providers. Grant security privileges for access only on a need-to-know basis. Information transferred to providers may adopt data masking with appropriate techniques according to the nature and use case of the data.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s17.html#c-17-1">S17 §17.1.2</a>; <a class="clause-ref" href="../core4/g3/s17.html#c-17-1">G3 §17.1(a)</a></td>
+  <td class="col-remarks">All data to be handled shall be clearly and properly classified (G3 §17.1(a)).</td>
+</tr>
 
-<li class="item" id="SC-11-004" data-id="SC-11-004" data-modality="should" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-11-004" data-tick="SC-11-004" aria-describedby="note-SC-11-004">
-    <div>
-      <div class="item-meta"><span class="badge badge-should">Should</span><span class="id-code">SC-11-004</span></div>
-      <label for="tick-SC-11-004">Clearly define, agree and document the security roles and responsibilities of the external service provider, the B/D and end users pertaining to the outsourced information system. The information or system owner should be aware of the location of data hosted by the provider and ensure measures comply with relevant security requirements and local laws. Ensure adequacy of the provider’s contingency plan and backup process, and that the provider employs adequate security controls in accordance with government regulations, policies and guidelines. Provider staff should receive appropriate awareness training.</label>
-      <p class="item-note clause-line" id="note-SC-11-004"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s17.html#c-17-1">G3 §17.1(a)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Outsourcing security management.</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-11-003" data-id="SC-11-003" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-11-003" data-tick="SC-11-003" aria-label="Mark item 3">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-11-003</span></div>
+    <label for="tick-SC-11-003"><span class="row-num">3.</span> Do not allow external service providers access rights to government information systems and data in a production environment. If access is deemed necessary (for example for system maintenance and support), closely supervise it by authorised personnel under a controlled environment. Strictly prohibit remote access to production systems and data by external service providers for day-to-day management and operation.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/s17.html#c-17-1">G3 §17.1(a)</a></td>
+  <td class="col-remarks">Production environment. Closely supervised, controlled access may be allowed if deemed necessary.</td>
+</tr>
 
-<li class="item" id="SC-11-005" data-id="SC-11-005" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-11-005" data-tick="SC-11-005" aria-describedby="note-SC-11-005">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-11-005</span></div>
-      <label for="tick-SC-11-005">Put controls in place to administer access to information systems by external consultants, contractors and temporary staff, and reflect security requirements resulting from third-party access or internal controls in the third-party contract or other agreement. Do not allow such access until appropriate controls have been implemented and a contract has been signed defining the terms for access.</label>
-      <p class="item-note clause-line" id="note-SC-11-005"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s17.html#c-17-1">G3 §17.1(b)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Contracts and access.</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-11-004" data-id="SC-11-004" data-modality="should" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-11-004" data-tick="SC-11-004" aria-label="Mark item 4">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-should">Should</span><span class="id-code">SC-11-004</span></div>
+    <label for="tick-SC-11-004"><span class="row-num">4.</span> Clearly define, agree and document the security roles and responsibilities of the external service provider, the B/D and end users pertaining to the outsourced information system. The information or system owner should be aware of the location of data hosted by the provider and ensure measures comply with relevant security requirements and local laws. Ensure adequacy of the provider’s contingency plan and backup process, and that the provider employs adequate security controls in accordance with government regulations, policies and guidelines. Provider staff should receive appropriate awareness training.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/s17.html#c-17-1">G3 §17.1(a)</a></td>
+  <td class="col-remarks">Outsourcing security management.</td>
+</tr>
 
-<li class="item" id="SC-11-006" data-id="SC-11-006" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-11-006" data-tick="SC-11-006" aria-describedby="note-SC-11-006">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-11-006</span></div>
-      <label for="tick-SC-11-006">When preparing the outsourcing service contract, define the security requirements of the information systems to be outsourced; use those requirements as the basis of the tendering process and to determine tenderer compliance.</label>
-      <p class="item-note clause-line" id="note-SC-11-006"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s17.html#c-17-1">G3 §17.1(b)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Tendering and contracts.</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-11-005" data-id="SC-11-005" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-11-005" data-tick="SC-11-005" aria-label="Mark item 5">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-11-005</span></div>
+    <label for="tick-SC-11-005"><span class="row-num">5.</span> Put controls in place to administer access to information systems by external consultants, contractors and temporary staff, and reflect security requirements resulting from third-party access or internal controls in the third-party contract or other agreement. Do not allow such access until appropriate controls have been implemented and a contract has been signed defining the terms for access.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/s17.html#c-17-1">G3 §17.1(b)</a></td>
+  <td class="col-remarks">Contracts and access.</td>
+</tr>
 
-<li class="item" id="SC-11-007" data-id="SC-11-007" data-modality="should" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-11-007" data-tick="SC-11-007" aria-describedby="note-SC-11-007">
-    <div>
-      <div class="item-meta"><span class="badge badge-should">Should</span> <span class="obligation-detail">Should (include these terms in the contract) / Shall (provider commitments not to transfer or disclose classified data without prior written consent; to inform and redirect non-rejectable third-party requests; and to put in place secure erasure procedures with written confirmation)</span><span class="id-code">SC-11-007</span></div>
-      <label for="tick-SC-11-007">Include in the outsourcing contract (Should): a requirement for provider staff to sign a non-disclosure agreement where access to classified information is required; a set of service level agreements defining expected performance, measurable outcomes, and remedies and response requirements for non-compliance, addressing liability, reliability and response times; a commitment not to transfer or disclose classified government data to any third parties without the Government’s prior written consent; an obligation to inform and redirect to the B/D any special third-party requests for classified data that cannot be rejected directly; procedures for securely erasing government data on all platforms with written confirmation after erasure; and an escalation process for problem resolution and incident response. External service providers shall also make the commitments described above regarding non-disclosure, redirection of disclosure requests, and secure erasure with written confirmation.</label>
-      <p class="item-note clause-line" id="note-SC-11-007"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s17.html#c-17-1">G3 §17.1(b)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> The Shall commitments are stated for external service providers in G3 §17.1(b).</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-11-006" data-id="SC-11-006" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-11-006" data-tick="SC-11-006" aria-label="Mark item 6">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-11-006</span></div>
+    <label for="tick-SC-11-006"><span class="row-num">6.</span> When preparing the outsourcing service contract, define the security requirements of the information systems to be outsourced; use those requirements as the basis of the tendering process and to determine tenderer compliance.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/s17.html#c-17-1">G3 §17.1(b)</a></td>
+  <td class="col-remarks">Tendering and contracts.</td>
+</tr>
 
-<li class="item" id="SC-11-008" data-id="SC-11-008" data-modality="should" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-11-008" data-tick="SC-11-008" aria-describedby="note-SC-11-008">
-    <div>
-      <div class="item-meta"><span class="badge badge-should">Should</span><span class="id-code">SC-11-008</span></div>
-      <label for="tick-SC-11-008">Include appropriate and effective indemnity clauses in all contracts for external services to protect the Government from damage or loss resulting from disruption of services or malpractice of contractors’ staff.</label>
-      <p class="item-note clause-line" id="note-SC-11-008"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s17.html#c-17-1">G3 §17.1(c)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> All external service contracts.</p>
-    </div>
-  </div>
-</li>
-</ul></section><section class="scenario-sub" id="11-2-outsourcing-service-delivery-and-contract-expiry"><h2>11.2  Outsourcing service delivery and contract expiry</h2><ul class="items">
-<li class="item" id="SC-11-009" data-id="SC-11-009" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-11-009" data-tick="SC-11-009" aria-describedby="note-SC-11-009">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-11-009</span></div>
-      <label for="tick-SC-11-009">Monitor and review with external service providers to ensure that operations by external service providers are documented and managed properly. Properly manage confidentiality and non-disclosure agreements and review them when changes occur that affect the security requirement.</label>
-      <p class="item-note clause-line" id="note-SC-11-009"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s17.html#c-17-2">S17 §17.2.1</a>; <a class="clause-ref" href="../core4/g3/s17.html#c-17-2">G3 §17.2(a)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Service delivery management.</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-11-007" data-id="SC-11-007" data-modality="should" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-11-007" data-tick="SC-11-007" aria-label="Mark item 7">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-should">Should</span> <span class="obligation-detail">Should (include these terms in the contract) / Shall (provider commitments not to transfer or disclose classified data without prior written consent; to inform and redirect non-rejectable third-party requests; and to put in place secure erasure procedures with written confirmation)</span><span class="id-code">SC-11-007</span></div>
+    <label for="tick-SC-11-007"><span class="row-num">7.</span> Include in the outsourcing contract (Should): a requirement for provider staff to sign a non-disclosure agreement where access to classified information is required; a set of service level agreements defining expected performance, measurable outcomes, and remedies and response requirements for non-compliance, addressing liability, reliability and response times; a commitment not to transfer or disclose classified government data to any third parties without the Government’s prior written consent; an obligation to inform and redirect to the B/D any special third-party requests for classified data that cannot be rejected directly; procedures for securely erasing government data on all platforms with written confirmation after erasure; and an escalation process for problem resolution and incident response. External service providers shall also make the commitments described above regarding non-disclosure, redirection of disclosure requests, and secure erasure with written confirmation.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/s17.html#c-17-1">G3 §17.1(b)</a></td>
+  <td class="col-remarks">The Shall commitments are stated for external service providers in G3 §17.1(b).</td>
+</tr>
 
-<li class="item" id="SC-11-010" data-id="SC-11-010" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-11-010" data-tick="SC-11-010" aria-describedby="note-SC-11-010">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (reserve audit and monitoring rights, or obtain periodic satisfactory security audit or certification reports) / Should (use contractual means with the stated audit rights)</span><span class="id-code">SC-11-010</span></div>
-      <label for="tick-SC-11-010">Reserve audit and compliance monitoring rights to ensure external service providers have implemented sufficient controls on government information systems, facilities and data, preferably by contractual means allowing the B/D to audit responsibilities defined in the SLA, to have audits carried out by an independent third party, and to enumerate statutory rights of auditors. Alternatively, require the external service providers to provide security audit or certification reports periodically to prove that the measures in place are satisfactory.</label>
-      <p class="item-note clause-line" id="note-SC-11-010"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s17.html#c-17-2">S17 §17.2.2</a>; <a class="clause-ref" href="../core4/g3/s17.html#c-17-2">G3 §17.2(a)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> S17 allows either reserved audit rights or periodic provider audit reports.</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-11-008" data-id="SC-11-008" data-modality="should" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-11-008" data-tick="SC-11-008" aria-label="Mark item 8">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-should">Should</span><span class="id-code">SC-11-008</span></div>
+    <label for="tick-SC-11-008"><span class="row-num">8.</span> Include appropriate and effective indemnity clauses in all contracts for external services to protect the Government from damage or loss resulting from disruption of services or malpractice of contractors’ staff.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/s17.html#c-17-1">G3 §17.1(c)</a></td>
+  <td class="col-remarks">All external service contracts.</td>
+</tr>
 
-<li class="item" id="SC-11-011" data-id="SC-11-011" data-modality="should" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-11-011" data-tick="SC-11-011" aria-describedby="note-SC-11-011">
-    <div>
-      <div class="item-meta"><span class="badge badge-should">Should</span><span class="id-code">SC-11-011</span></div>
-      <label for="tick-SC-11-011">Establish processes to monitor performance against the service agreement, conduct regular progress meetings and review service activities, review security issues, operational problems and security audit reports and follow up issues identified, and retain sufficient overall control and visibility into security activities of the outsourcing services (including change management, vulnerability management, and incident monitoring and response).</label>
-      <p class="item-note clause-line" id="note-SC-11-011"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s17.html#c-17-2">G3 §17.2(a)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Ongoing vendor management.</p>
-    </div>
-  </div>
-</li>
+    </tbody>
+  </table>
+</div>
+</section><section class="scenario-sub" id="11-2-outsourcing-service-delivery-and-contract-expiry"><h2>11.2  Outsourcing service delivery and contract expiry</h2>
+<div class="checklist-table-wrap">
+  <table class="checklist-table">
+    <caption>11.2  Outsourcing service delivery and contract expiry — checklist items</caption>
+    <thead>
+      <tr>
+        <th scope="col" class="col-tick">Tick</th>
+        <th scope="col" class="col-desc">Description</th>
+        <th scope="col" class="col-clauses">Clauses</th>
+        <th scope="col" class="col-remarks">Remarks</th>
+      </tr>
+    </thead>
+    <tbody>
 
-<li class="item" id="SC-11-012" data-id="SC-11-012" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-11-012" data-tick="SC-11-012" aria-describedby="note-SC-11-012">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-11-012</span></div>
-      <label for="tick-SC-11-012">At expiry or termination of the service, or upon request of the Government, ensure all government data in external services or facilities are cleared or destroyed according to government security requirements and the data classification. Ensure staff of external service providers return all government assets in their possession. Define and document the termination process.</label>
-      <p class="item-note clause-line" id="note-SC-11-012"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s17.html#c-17-2">S17 §17.2.3</a>; <a class="clause-ref" href="../core4/g3/s17.html#c-17-2">G3 §17.2(b)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> See also decommissioning in the SDLC checklist and media erasure in section 4.2.</p>
-    </div>
-  </div>
-</li>
-</ul></section><section class="scenario-sub" id="11-3-cloud-computing-security"><h2>11.3  Cloud computing security</h2><ul class="items">
-<li class="item" id="SC-11-013" data-id="SC-11-013" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-11-013" data-tick="SC-11-013" aria-describedby="note-SC-11-013">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-11-013</span></div>
-      <label for="tick-SC-11-013">Do not store or process information classified as RESTRICTED or above in public cloud services.</label>
-      <p class="item-note clause-line" id="note-SC-11-013"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s17.html#c-17-3-1">S17 §17.3.1</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> RESTRICTED or above. G3 §17.3 elaborates shared responsibilities but does not repeat this prohibition; the S17 mandatory requirement still applies.</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-11-009" data-id="SC-11-009" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-11-009" data-tick="SC-11-009" aria-label="Mark item 9">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-11-009</span></div>
+    <label for="tick-SC-11-009"><span class="row-num">9.</span> Monitor and review with external service providers to ensure that operations by external service providers are documented and managed properly. Properly manage confidentiality and non-disclosure agreements and review them when changes occur that affect the security requirement.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s17.html#c-17-2">S17 §17.2.1</a>; <a class="clause-ref" href="../core4/g3/s17.html#c-17-2">G3 §17.2(a)</a></td>
+  <td class="col-remarks">Service delivery management.</td>
+</tr>
 
-<li class="item" id="SC-11-014" data-id="SC-11-014" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-11-014" data-tick="SC-11-014" aria-describedby="note-SC-11-014">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (define, document and understand shared responsibilities before signing) / Should (carefully review terms, data protection policy and security measures)</span><span class="id-code">SC-11-014</span></div>
-      <label for="tick-SC-11-014">Before signing an agreement with a cloud service provider (public or private), ensure that the shared responsibilities of both parties are clearly defined, documented and understood. Carefully review the terms of service, the data protection policy, and the security measures implemented by the provider.</label>
-      <p class="item-note clause-line" id="note-SC-11-014"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s17.html#c-17-3">S17 §17.3.2</a>; <a class="clause-ref" href="../core4/g3/s17.html#c-17-3">G3 §17.3(a)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Shared responsibility model. Overall accountability of the information system remains with the B/D.</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-11-010" data-id="SC-11-010" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-11-010" data-tick="SC-11-010" aria-label="Mark item 10">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (reserve audit and monitoring rights, or obtain periodic satisfactory security audit or certification reports) / Should (use contractual means with the stated audit rights)</span><span class="id-code">SC-11-010</span></div>
+    <label for="tick-SC-11-010"><span class="row-num">10.</span> Reserve audit and compliance monitoring rights to ensure external service providers have implemented sufficient controls on government information systems, facilities and data, preferably by contractual means allowing the B/D to audit responsibilities defined in the SLA, to have audits carried out by an independent third party, and to enumerate statutory rights of auditors. Alternatively, require the external service providers to provide security audit or certification reports periodically to prove that the measures in place are satisfactory.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s17.html#c-17-2">S17 §17.2.2</a>; <a class="clause-ref" href="../core4/g3/s17.html#c-17-2">G3 §17.2(a)</a></td>
+  <td class="col-remarks">S17 allows either reserved audit rights or periodic provider audit reports.</td>
+</tr>
 
-<li class="item" id="SC-11-015" data-id="SC-11-015" data-modality="should" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-11-015" data-tick="SC-11-015" aria-describedby="note-SC-11-015">
-    <div>
-      <div class="item-meta"><span class="badge badge-should">Should</span><span class="id-code">SC-11-015</span></div>
-      <label for="tick-SC-11-015">After the agreement is signed, ensure continuous compliance with the shared responsibilities defined in the contract, and conduct regular reviews to verify that the cloud service provider is adhering to its part of the shared responsibility model.</label>
-      <p class="item-note clause-line" id="note-SC-11-015"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s17.html#c-17-3">G3 §17.3(a)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> See the Practice Guide for Cloud Computing Security.</p>
-    </div>
-  </div>
-</li>
-</ul></section>
+<tr class="item" id="SC-11-011" data-id="SC-11-011" data-modality="should" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-11-011" data-tick="SC-11-011" aria-label="Mark item 11">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-should">Should</span><span class="id-code">SC-11-011</span></div>
+    <label for="tick-SC-11-011"><span class="row-num">11.</span> Establish processes to monitor performance against the service agreement, conduct regular progress meetings and review service activities, review security issues, operational problems and security audit reports and follow up issues identified, and retain sufficient overall control and visibility into security activities of the outsourcing services (including change management, vulnerability management, and incident monitoring and response).</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/s17.html#c-17-2">G3 §17.2(a)</a></td>
+  <td class="col-remarks">Ongoing vendor management.</td>
+</tr>
+
+<tr class="item" id="SC-11-012" data-id="SC-11-012" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-11-012" data-tick="SC-11-012" aria-label="Mark item 12">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-11-012</span></div>
+    <label for="tick-SC-11-012"><span class="row-num">12.</span> At expiry or termination of the service, or upon request of the Government, ensure all government data in external services or facilities are cleared or destroyed according to government security requirements and the data classification. Ensure staff of external service providers return all government assets in their possession. Define and document the termination process.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s17.html#c-17-2">S17 §17.2.3</a>; <a class="clause-ref" href="../core4/g3/s17.html#c-17-2">G3 §17.2(b)</a></td>
+  <td class="col-remarks">See also decommissioning in the SDLC checklist and media erasure in section 4.2.</td>
+</tr>
+
+    </tbody>
+  </table>
+</div>
+</section><section class="scenario-sub" id="11-3-cloud-computing-security"><h2>11.3  Cloud computing security</h2>
+<div class="checklist-table-wrap">
+  <table class="checklist-table">
+    <caption>11.3  Cloud computing security — checklist items</caption>
+    <thead>
+      <tr>
+        <th scope="col" class="col-tick">Tick</th>
+        <th scope="col" class="col-desc">Description</th>
+        <th scope="col" class="col-clauses">Clauses</th>
+        <th scope="col" class="col-remarks">Remarks</th>
+      </tr>
+    </thead>
+    <tbody>
+
+<tr class="item" id="SC-11-013" data-id="SC-11-013" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-11-013" data-tick="SC-11-013" aria-label="Mark item 13">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-11-013</span></div>
+    <label for="tick-SC-11-013"><span class="row-num">13.</span> Do not store or process information classified as RESTRICTED or above in public cloud services.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s17.html#c-17-3-1">S17 §17.3.1</a></td>
+  <td class="col-remarks">RESTRICTED or above. G3 §17.3 elaborates shared responsibilities but does not repeat this prohibition; the S17 mandatory requirement still applies.</td>
+</tr>
+
+<tr class="item" id="SC-11-014" data-id="SC-11-014" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-11-014" data-tick="SC-11-014" aria-label="Mark item 14">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (define, document and understand shared responsibilities before signing) / Should (carefully review terms, data protection policy and security measures)</span><span class="id-code">SC-11-014</span></div>
+    <label for="tick-SC-11-014"><span class="row-num">14.</span> Before signing an agreement with a cloud service provider (public or private), ensure that the shared responsibilities of both parties are clearly defined, documented and understood. Carefully review the terms of service, the data protection policy, and the security measures implemented by the provider.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s17.html#c-17-3">S17 §17.3.2</a>; <a class="clause-ref" href="../core4/g3/s17.html#c-17-3">G3 §17.3(a)</a></td>
+  <td class="col-remarks">Shared responsibility model. Overall accountability of the information system remains with the B/D.</td>
+</tr>
+
+<tr class="item" id="SC-11-015" data-id="SC-11-015" data-modality="should" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-11-015" data-tick="SC-11-015" aria-label="Mark item 15">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-should">Should</span><span class="id-code">SC-11-015</span></div>
+    <label for="tick-SC-11-015"><span class="row-num">15.</span> After the agreement is signed, ensure continuous compliance with the shared responsibilities defined in the contract, and conduct regular reviews to verify that the cloud service provider is adhering to its part of the shared responsibility model.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/s17.html#c-17-3">G3 §17.3(a)</a></td>
+  <td class="col-remarks">See the Practice Guide for Cloud Computing Security.</td>
+</tr>
+
+    </tbody>
+  </table>
+</div>
+</section>
 </div>
 <p class="scenario-nav fine"><a href="../scenario-checklists.html">All scenarios</a> · <a href="s10.html">Previous · 10</a> · <a href="s12.html">Next · 12</a></p>
 <p class="copy-notice">copied/distributed with the permission of the Government of the Hong Kong Special Administrative Region of the People's Republic of China. All rights reserved.</p>

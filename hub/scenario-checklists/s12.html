@@ -9,9 +9,9 @@
   <title>12. Incident response and security incident management · HKSARG IT Security Learning Hub</title>
   <meta name="description" content="12. Incident response and security incident management. Static learning aid for S17 v8.2 and G3 v10.2.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e2744'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='11' fill='white' font-family='Arial' font-weight='700'%3EGS%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="../assets/css/hub.css?v=fff9596407">
+  <link rel="stylesheet" href="../assets/css/hub.css?v=2c8cb0c09a">
 </head>
-<body data-page-id="P-CHECKLIST-12" data-page="P-CHECKLIST-12" data-hub-build="eecb83db5357" data-source-sections="S17/G3 scenario 12" data-last-reviewed="2026-10-26" data-owner-role="Hub Content Owner" data-glossary-page="../glossary.html" data-search-root="../">
+<body data-page-id="P-CHECKLIST-12" data-page="P-CHECKLIST-12" data-hub-build="72ed42272c06" data-source-sections="S17/G3 scenario 12" data-last-reviewed="2026-10-26" data-owner-role="Hub Content Owner" data-glossary-page="../glossary.html" data-search-root="../">
   <a class="skip" href="#main">Skip to content</a>
   <header class="mast">
     <div class="mast-inner">
@@ -85,175 +85,226 @@
 
 <p class="scenario-nav fine"><a href="../scenario-checklists.html">All scenarios</a> · <a href="s11.html">Previous · 11</a> · <a href="s13.html">Next · 13</a></p>
 <div data-checklist class="scenario-page-body">
-<p>Use this checklist to confirm incident detection, the security incident response plan, ISIRT arrangements, reporting to GIRO / GovCERT.HK-related channels, Director of Bureau reporting where General Circular No. 6/2024 applies, and restrictions on disclosure. It draws on S17/G3 Section 18 and the related role clauses in Section 5, plus logging obligations that support incident tracing.</p><section class="scenario-sub" id="12-1-detection-monitoring-and-evidence"><h2>12.1  Detection, monitoring and evidence</h2><ul class="items">
-<li class="item" id="SC-12-001" data-id="SC-12-001" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-12-001" data-tick="SC-12-001" aria-describedby="note-SC-12-001">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-12-001</span></div>
-      <label for="tick-SC-12-001">Establish an incident detection and monitoring mechanism to detect, contain and ultimately prevent security incidents. Implement a sufficient level of security measures for incident monitoring and detection, depending on the importance and sensitivity of the system and its data, as well as its functions.</label>
-      <p class="item-note clause-line" id="note-SC-12-001"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s18.html#c-18-1-1">S17 §18.1.1</a>; <a class="clause-ref" href="../core4/g3/s18.html#c-18-1">G3 §18.1(a)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Typical measures listed in G3 §18.1(a) include firewalls and access control, intrusion detection, anti-malware, periodic security scanning, content filtering, audit logging, and programs or scripts to detect suspicious activities and analyse logs.</p>
-    </div>
-  </div>
-</li>
+<p>Use this checklist to confirm incident detection, the security incident response plan, ISIRT arrangements, reporting to GIRO / GovCERT.HK-related channels, Director of Bureau reporting where General Circular No. 6/2024 applies, and restrictions on disclosure. It draws on S17/G3 Section 18 and the related role clauses in Section 5, plus logging obligations that support incident tracing.</p><section class="scenario-sub" id="12-1-detection-monitoring-and-evidence"><h2>12.1  Detection, monitoring and evidence</h2>
+<div class="checklist-table-wrap">
+  <table class="checklist-table">
+    <caption>12.1  Detection, monitoring and evidence — checklist items</caption>
+    <thead>
+      <tr>
+        <th scope="col" class="col-tick">Tick</th>
+        <th scope="col" class="col-desc">Description</th>
+        <th scope="col" class="col-clauses">Clauses</th>
+        <th scope="col" class="col-remarks">Remarks</th>
+      </tr>
+    </thead>
+    <tbody>
 
-<li class="item" id="SC-12-002" data-id="SC-12-002" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-12-002" data-tick="SC-12-002" aria-describedby="note-SC-12-002">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (retain logs and supporting information; record incidents, actions and results; minimum log content) / Should (log throughout the process; an incident reference number may be assigned)</span><span class="id-code">SC-12-002</span></div>
-      <label for="tick-SC-12-002">Ensure that system logs and other supporting information are retained for the proof and tracing of security incidents. Record all security incidents, actions taken and corresponding results. As a minimum, log: system events and other relevant information such as audit logs; all actions taken, including date, time and personnel involved; and all external correspondence, including date, time, content and parties involved. Logging should be carried out throughout the whole security incident response process.</label>
-      <p class="item-note clause-line" id="note-SC-12-002"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s18.html#c-18-1-2">S17 §18.1.2</a>; <a class="clause-ref" href="../core4/g3/s18.html#c-18-1">G3 §18.1(c)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> See also logging in the operations checklist.</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-12-001" data-id="SC-12-001" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-12-001" data-tick="SC-12-001" aria-label="Mark item 1">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-12-001</span></div>
+    <label for="tick-SC-12-001"><span class="row-num">1.</span> Establish an incident detection and monitoring mechanism to detect, contain and ultimately prevent security incidents. Implement a sufficient level of security measures for incident monitoring and detection, depending on the importance and sensitivity of the system and its data, as well as its functions.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s18.html#c-18-1-1">S17 §18.1.1</a>; <a class="clause-ref" href="../core4/g3/s18.html#c-18-1">G3 §18.1(a)</a></td>
+  <td class="col-remarks">Typical measures listed in G3 §18.1(a) include firewalls and access control, intrusion detection, anti-malware, periodic security scanning, content filtering, audit logging, and programs or scripts to detect suspicious activities and analyse logs.</td>
+</tr>
 
-<li class="item" id="SC-12-003" data-id="SC-12-003" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-12-003" data-tick="SC-12-003" aria-describedby="note-SC-12-003">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-12-003</span></div>
-      <label for="tick-SC-12-003">Appoint two 7×24 contact points for receiving emergency calls on IT security issues. The contact points shall be capable of handling security incidents or of relaying emergency security messages to responsible personnel in a timely manner.</label>
-      <p class="item-note clause-line" id="note-SC-12-003"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s18.html#c-18-1">G3 §18.1(c)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> For incidents during non-working hours.</p>
-    </div>
-  </div>
-</li>
-</ul></section><section class="scenario-sub" id="12-2-incident-response-plan-isirt-and-drills"><h2>12.2  Incident response plan, ISIRT and drills</h2><ul class="items">
-<li class="item" id="SC-12-004" data-id="SC-12-004" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-12-004" data-tick="SC-12-004" aria-describedby="note-SC-12-004">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-12-004</span></div>
-      <label for="tick-SC-12-004">Establish, document, test and maintain a security incident response plan for the B/D’s information systems. The plan shall cover at least: structure of the incident response team and corresponding roles and responsibilities; reporting procedures as stipulated in G3 §18.1(b); procedures for mitigating impact, preserving evidence, and investigating cause and impact; a recovery plan; a communication plan with stakeholders and the general public; and post-incident review procedures.</label>
-      <p class="item-note clause-line" id="note-SC-12-004"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s18.html#c-18-1-3">S17 §18.1.3</a>; <a class="clause-ref" href="../core4/g3/s18.html#c-18-1">G3 §18.1(c)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Refer to the Practice Guide for Information Security Incident Handling. For Tier 3 systems, submit the plan to DPO upon request — section 1.3.</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-12-002" data-id="SC-12-002" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-12-002" data-tick="SC-12-002" aria-label="Mark item 2">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (retain logs and supporting information; record incidents, actions and results; minimum log content) / Should (log throughout the process; an incident reference number may be assigned)</span><span class="id-code">SC-12-002</span></div>
+    <label for="tick-SC-12-002"><span class="row-num">2.</span> Ensure that system logs and other supporting information are retained for the proof and tracing of security incidents. Record all security incidents, actions taken and corresponding results. As a minimum, log: system events and other relevant information such as audit logs; all actions taken, including date, time and personnel involved; and all external correspondence, including date, time, content and parties involved. Logging should be carried out throughout the whole security incident response process.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s18.html#c-18-1-2">S17 §18.1.2</a>; <a class="clause-ref" href="../core4/g3/s18.html#c-18-1">G3 §18.1(c)</a></td>
+  <td class="col-remarks">See also logging in the operations checklist.</td>
+</tr>
 
-<li class="item" id="SC-12-005" data-id="SC-12-005" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-12-005" data-tick="SC-12-005" aria-describedby="note-SC-12-005">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (review at least every two years or on material change; regularly test and update; conduct drills at least once every two years) / Should (preferably annually)</span><span class="id-code">SC-12-005</span></div>
-      <label for="tick-SC-12-005">Review the security incident response plan regularly, at least once every two years, or when there is any material change in the B/D’s operating environment. Regularly test and update the plan. Conduct drills at least once every two years, preferably annually, with participation of incident response team members.</label>
-      <p class="item-note clause-line" id="note-SC-12-005"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s18.html#c-18-1">G3 §18.1(c)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Drills on incident handling should also be organised regularly for staff (Should, G3 §18.1(d)).</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-12-003" data-id="SC-12-003" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-12-003" data-tick="SC-12-003" aria-label="Mark item 3">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-12-003</span></div>
+    <label for="tick-SC-12-003"><span class="row-num">3.</span> Appoint two 7×24 contact points for receiving emergency calls on IT security issues. The contact points shall be capable of handling security incidents or of relaying emergency security messages to responsible personnel in a timely manner.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/s18.html#c-18-1">G3 §18.1(c)</a></td>
+  <td class="col-remarks">For incidents during non-working hours.</td>
+</tr>
 
-<li class="item" id="SC-12-006" data-id="SC-12-006" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-12-006" data-tick="SC-12-006" aria-describedby="note-SC-12-006">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (staff made aware; observe and follow; all relevant personnel familiar) / Should (known to all staff; clear and straightforward)</span><span class="id-code">SC-12-006</span></div>
-      <label for="tick-SC-12-006">Ensure staff are made aware of the security incident response plan, and that they observe and follow it. Ensure all relevant personnel are familiar with the plan, and make the plan known to all staff, including management, for reference and compliance. The plan should be clear, straightforward and easily understood.</label>
-      <p class="item-note clause-line" id="note-SC-12-006"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s18.html#c-18-1-4">S17 §18.1.4</a>; <a class="clause-ref" href="../core4/g3/s18.html#c-18-1">G3 §18.1(c)–(d)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> All staff.</p>
-    </div>
-  </div>
-</li>
+    </tbody>
+  </table>
+</div>
+</section><section class="scenario-sub" id="12-2-incident-response-plan-isirt-and-drills"><h2>12.2  Incident response plan, ISIRT and drills</h2>
+<div class="checklist-table-wrap">
+  <table class="checklist-table">
+    <caption>12.2  Incident response plan, ISIRT and drills — checklist items</caption>
+    <thead>
+      <tr>
+        <th scope="col" class="col-tick">Tick</th>
+        <th scope="col" class="col-desc">Description</th>
+        <th scope="col" class="col-clauses">Clauses</th>
+        <th scope="col" class="col-remarks">Remarks</th>
+      </tr>
+    </thead>
+    <tbody>
 
-<li class="item" id="SC-12-007" data-id="SC-12-007" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-12-007" data-tick="SC-12-007" aria-describedby="note-SC-12-007">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (participate in DPO-designated security drills) / Should (training for operation and support staff)</span><span class="id-code">SC-12-007</span></div>
-      <label for="tick-SC-12-007">Participate in security drills designated by DPO. Provide sufficient training for system operation and support staff on security precaution knowledge to strengthen protection and reduce the chance that an incident may occur.</label>
-      <p class="item-note clause-line" id="note-SC-12-007"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s18.html#c-18-1">G3 §18.1(d)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> B/D obligation.</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-12-004" data-id="SC-12-004" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-12-004" data-tick="SC-12-004" aria-label="Mark item 4">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-12-004</span></div>
+    <label for="tick-SC-12-004"><span class="row-num">4.</span> Establish, document, test and maintain a security incident response plan for the B/D’s information systems. The plan shall cover at least: structure of the incident response team and corresponding roles and responsibilities; reporting procedures as stipulated in G3 §18.1(b); procedures for mitigating impact, preserving evidence, and investigating cause and impact; a recovery plan; a communication plan with stakeholders and the general public; and post-incident review procedures.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s18.html#c-18-1-3">S17 §18.1.3</a>; <a class="clause-ref" href="../core4/g3/s18.html#c-18-1">G3 §18.1(c)</a></td>
+  <td class="col-remarks">Refer to the Practice Guide for Information Security Incident Handling. For Tier 3 systems, submit the plan to DPO upon request — section 1.3.</td>
+</tr>
 
-<li class="item" id="SC-12-008" data-id="SC-12-008" data-modality="should" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-12-008" data-tick="SC-12-008" aria-describedby="note-SC-12-008">
-    <div>
-      <div class="item-meta"><span class="badge badge-should">Should</span><span class="id-code">SC-12-008</span></div>
-      <label for="tick-SC-12-008">Designate an ISIRT Commander from senior management with the authority and responsibilities in G3 §5.2.4, including supervision and co-ordination of incident handling, critical decisions, triggering departmental disaster recovery where appropriate, endorsing resources and line-to-take, collaborating with GIRO, and facilitating experience sharing.</label>
-      <p class="item-note clause-line" id="note-SC-12-008"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s05.html#c-5-2-4">S17 §5.2.4</a>; <a class="clause-ref" href="../core4/g3/s05.html#c-5-2-4">G3 §5.2.4</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> See also the governance checklist. The ISIRT is the central focal point for co-ordinating handling of information security incidents within the B/D.</p>
-    </div>
-  </div>
-</li>
-</ul></section><section class="scenario-sub" id="12-3-reporting-escalation-and-disclosure"><h2>12.3  Reporting, escalation and disclosure</h2><ul class="items">
-<li class="item" id="SC-12-009" data-id="SC-12-009" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-12-009" data-tick="SC-12-009" aria-describedby="note-SC-12-009">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (establish and document the reporting procedure) / Should (contact details, publication, familiarity, form, and non-office-hour arrangements)</span><span class="id-code">SC-12-009</span></div>
-      <label for="tick-SC-12-009">Establish and document a reporting procedure that clearly defines the steps and processes for reporting any suspicious activities to all parties involved in a timely manner. Include comprehensive contact information. Publish the procedure to all concerned staff, ensure they are familiar with it and capable of reporting instantly, and prepare a standard reporting form. Consider separate non-office-hour procedures and contacts if needed.</label>
-      <p class="item-note clause-line" id="note-SC-12-009"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s18.html#c-18-1">S17 §18.1.5</a>; <a class="clause-ref" href="../core4/g3/s18.html#c-18-1">G3 §18.1(b)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Any observed or suspected security incidents or problems shall be reported immediately to the responsible party and handled according to the incident handling procedure (S17 §18.1.5, Shall). Advice may be sought from the GIRO Standing Office in case of suspected system abnormalities (welcome, not mandatory).</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-12-005" data-id="SC-12-005" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-12-005" data-tick="SC-12-005" aria-label="Mark item 5">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (review at least every two years or on material change; regularly test and update; conduct drills at least once every two years) / Should (preferably annually)</span><span class="id-code">SC-12-005</span></div>
+    <label for="tick-SC-12-005"><span class="row-num">5.</span> Review the security incident response plan regularly, at least once every two years, or when there is any material change in the B/D’s operating environment. Regularly test and update the plan. Conduct drills at least once every two years, preferably annually, with participation of incident response team members.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/s18.html#c-18-1">G3 §18.1(c)</a></td>
+  <td class="col-remarks">Drills on incident handling should also be organised regularly for staff (Should, G3 §18.1(d)).</td>
+</tr>
 
-<li class="item" id="SC-12-010" data-id="SC-12-010" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-12-010" data-tick="SC-12-010" aria-describedby="note-SC-12-010">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-12-010</span></div>
-      <label for="tick-SC-12-010">Upon becoming aware of an information security incident (that is, having a reasonable degree of certainty that an information security event has caused harm to the confidentiality, integrity or availability of government information systems or data assets, or has compromised their operations), the departmental ISIRT shall: (i) report to the GIRO Standing Office within 60 minutes by phone and submit a completed Preliminary Information Security Incident Reporting Form within 48 hours; (ii) share with the GIRO Standing Office, upon availability, the type and assessment of scope, damage and impact, actions being taken or to be taken, line-to-take if the case may attract media attention, and media enquiries and suggested responses, if the incident involves critical e-government services, has significant security implications, or might attract media attention; (iii) update recovery status to the GIRO Standing Office daily for affected critical e-government services until services are resumed; and (iv) notify the GIRO Standing Office of any security incident reported to HKPF, PCPD, or issued to media organisations.</label>
-      <p class="item-note clause-line" id="note-SC-12-010"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s18.html#c-18-1">G3 §18.1(b)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Departmental ISIRT. If the incident involves a personal data breach, it shall be reported to the PCPD as soon as possible via the PCPD Data Breach Notification Form (G3 footnote 7).</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-12-006" data-id="SC-12-006" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-12-006" data-tick="SC-12-006" aria-label="Mark item 6">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (staff made aware; observe and follow; all relevant personnel familiar) / Should (known to all staff; clear and straightforward)</span><span class="id-code">SC-12-006</span></div>
+    <label for="tick-SC-12-006"><span class="row-num">6.</span> Ensure staff are made aware of the security incident response plan, and that they observe and follow it. Ensure all relevant personnel are familiar with the plan, and make the plan known to all staff, including management, for reference and compliance. The plan should be clear, straightforward and easily understood.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s18.html#c-18-1-4">S17 §18.1.4</a>; <a class="clause-ref" href="../core4/g3/s18.html#c-18-1">G3 §18.1(c)–(d)</a></td>
+  <td class="col-remarks">All staff.</td>
+</tr>
 
-<li class="item" id="SC-12-011" data-id="SC-12-011" data-modality="should" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-12-011" data-tick="SC-12-011" aria-describedby="note-SC-12-011">
-    <div>
-      <div class="item-meta"><span class="badge badge-should">Should</span> <span class="obligation-detail">Should (post-incident report within one week) / Shall (interim reports on the stated timetable if investigation takes longer)</span><span class="id-code">SC-12-011</span></div>
-      <label for="tick-SC-12-011">Submit a post-incident report to the GIRO Standing Office no later than one week after the incident is resolved. If investigation requires a longer time, the ISIRT shall submit the first interim report no later than 14 days after the incident was first reported, and then report progress at three-month intervals until the case is closed.</label>
-      <p class="item-note clause-line" id="note-SC-12-011"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s18.html#c-18-1">G3 §18.1(b)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> ISIRT reporting to GIRO Standing Office.</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-12-007" data-id="SC-12-007" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-12-007" data-tick="SC-12-007" aria-label="Mark item 7">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (participate in DPO-designated security drills) / Should (training for operation and support staff)</span><span class="id-code">SC-12-007</span></div>
+    <label for="tick-SC-12-007"><span class="row-num">7.</span> Participate in security drills designated by DPO. Provide sufficient training for system operation and support staff on security precaution knowledge to strengthen protection and reduce the chance that an incident may occur.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/s18.html#c-18-1">G3 §18.1(d)</a></td>
+  <td class="col-remarks">B/D obligation.</td>
+</tr>
 
-<li class="item" id="SC-12-012" data-id="SC-12-012" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-12-012" data-tick="SC-12-012" aria-describedby="note-SC-12-012">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (where the circular as invoked by G3 applies)</span><span class="id-code">SC-12-012</span></div>
-      <label for="tick-SC-12-012">Where General Circular No. 6/2024 applies — an IT security incident in respect of a government IT system which the Director of Bureau considers has embarrassed the Government or undermined the image of its monitoring role — the Project Person-In-Charge (for a Specified IT System) or the DITSO (for all other information systems of the B/D) shall submit an initial government IT security incident report to the Director of Bureau within two calendar days from the onset of the incident, followed by a full report in seven calendar days. Submit the full incident report, with recommended follow-up actions and endorsement of the Director of Bureau, to DPO for record, monitoring and technical advice as appropriate.</label>
-      <p class="item-note clause-line" id="note-SC-12-012"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s18.html#c-18-1">G3 §18.1(b)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Refer to General Circular No. 6/2024 and its thematic website. The DITSO’s role in initiating investigation and co-ordinating required submission of incident reports to the Director of Bureau is also in G3 §5.2.1.</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-12-008" data-id="SC-12-008" data-modality="should" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-12-008" data-tick="SC-12-008" aria-label="Mark item 8">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-should">Should</span><span class="id-code">SC-12-008</span></div>
+    <label for="tick-SC-12-008"><span class="row-num">8.</span> Designate an ISIRT Commander from senior management with the authority and responsibilities in G3 §5.2.4, including supervision and co-ordination of incident handling, critical decisions, triggering departmental disaster recovery where appropriate, endorsing resources and line-to-take, collaborating with GIRO, and facilitating experience sharing.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s05.html#c-5-2-4">S17 §5.2.4</a>; <a class="clause-ref" href="../core4/g3/s05.html#c-5-2-4">G3 §5.2.4</a></td>
+  <td class="col-remarks">See also the governance checklist. The ISIRT is the central focal point for co-ordinating handling of information security incidents within the B/D.</td>
+</tr>
 
-<li class="item" id="SC-12-013" data-id="SC-12-013" data-modality="should" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-12-013" data-tick="SC-12-013" aria-describedby="note-SC-12-013">
-    <div>
-      <div class="item-meta"><span class="badge badge-should">Should</span><span class="id-code">SC-12-013</span></div>
-      <label for="tick-SC-12-013">Disclose information about incidents only on a “need to know” basis, and only the ISIRT Commander has the authority to share, or authorise others to share, information about security incidents with others.</label>
-      <p class="item-note clause-line" id="note-SC-12-013"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s18.html#c-18-1">G3 §18.1(b)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Need-to-know for incident information.</p>
-    </div>
-  </div>
-</li>
+    </tbody>
+  </table>
+</div>
+</section><section class="scenario-sub" id="12-3-reporting-escalation-and-disclosure"><h2>12.3  Reporting, escalation and disclosure</h2>
+<div class="checklist-table-wrap">
+  <table class="checklist-table">
+    <caption>12.3  Reporting, escalation and disclosure — checklist items</caption>
+    <thead>
+      <tr>
+        <th scope="col" class="col-tick">Tick</th>
+        <th scope="col" class="col-desc">Description</th>
+        <th scope="col" class="col-clauses">Clauses</th>
+        <th scope="col" class="col-remarks">Remarks</th>
+      </tr>
+    </thead>
+    <tbody>
 
-<li class="item" id="SC-12-014" data-id="SC-12-014" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-12-014" data-tick="SC-12-014" aria-describedby="note-SC-12-014">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-12-014</span></div>
-      <label for="tick-SC-12-014">Staff shall not disclose information about the individuals, B/Ds or specific systems that have suffered damage from computer crimes or computer abuses, or the specific methods used to exploit certain system vulnerabilities, to anyone other than those handling the incident and responsible for the security of such systems, or authorised investigators involved in the investigation of the crime or abuse.</label>
-      <p class="item-note clause-line" id="note-SC-12-014"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s18.html#c-18-1">S17 §18.1.6</a>; <a class="clause-ref" href="../core4/g3/s18.html#c-18-1">G3 §18.1(e)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> All staff. Disclosure may encourage further intrusion and may influence forensic and prosecution processes.</p>
-    </div>
-  </div>
-</li>
-</ul></section>
+<tr class="item" id="SC-12-009" data-id="SC-12-009" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-12-009" data-tick="SC-12-009" aria-label="Mark item 9">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (establish and document the reporting procedure) / Should (contact details, publication, familiarity, form, and non-office-hour arrangements)</span><span class="id-code">SC-12-009</span></div>
+    <label for="tick-SC-12-009"><span class="row-num">9.</span> Establish and document a reporting procedure that clearly defines the steps and processes for reporting any suspicious activities to all parties involved in a timely manner. Include comprehensive contact information. Publish the procedure to all concerned staff, ensure they are familiar with it and capable of reporting instantly, and prepare a standard reporting form. Consider separate non-office-hour procedures and contacts if needed.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s18.html#c-18-1">S17 §18.1.5</a>; <a class="clause-ref" href="../core4/g3/s18.html#c-18-1">G3 §18.1(b)</a></td>
+  <td class="col-remarks">Any observed or suspected security incidents or problems shall be reported immediately to the responsible party and handled according to the incident handling procedure (S17 §18.1.5, Shall). Advice may be sought from the GIRO Standing Office in case of suspected system abnormalities (welcome, not mandatory).</td>
+</tr>
+
+<tr class="item" id="SC-12-010" data-id="SC-12-010" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-12-010" data-tick="SC-12-010" aria-label="Mark item 10">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-12-010</span></div>
+    <label for="tick-SC-12-010"><span class="row-num">10.</span> Upon becoming aware of an information security incident (that is, having a reasonable degree of certainty that an information security event has caused harm to the confidentiality, integrity or availability of government information systems or data assets, or has compromised their operations), the departmental ISIRT shall: (i) report to the GIRO Standing Office within 60 minutes by phone and submit a completed Preliminary Information Security Incident Reporting Form within 48 hours; (ii) share with the GIRO Standing Office, upon availability, the type and assessment of scope, damage and impact, actions being taken or to be taken, line-to-take if the case may attract media attention, and media enquiries and suggested responses, if the incident involves critical e-government services, has significant security implications, or might attract media attention; (iii) update recovery status to the GIRO Standing Office daily for affected critical e-government services until services are resumed; and (iv) notify the GIRO Standing Office of any security incident reported to HKPF, PCPD, or issued to media organisations.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/s18.html#c-18-1">G3 §18.1(b)</a></td>
+  <td class="col-remarks">Departmental ISIRT. If the incident involves a personal data breach, it shall be reported to the PCPD as soon as possible via the PCPD Data Breach Notification Form (G3 footnote 7).</td>
+</tr>
+
+<tr class="item" id="SC-12-011" data-id="SC-12-011" data-modality="should" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-12-011" data-tick="SC-12-011" aria-label="Mark item 11">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-should">Should</span> <span class="obligation-detail">Should (post-incident report within one week) / Shall (interim reports on the stated timetable if investigation takes longer)</span><span class="id-code">SC-12-011</span></div>
+    <label for="tick-SC-12-011"><span class="row-num">11.</span> Submit a post-incident report to the GIRO Standing Office no later than one week after the incident is resolved. If investigation requires a longer time, the ISIRT shall submit the first interim report no later than 14 days after the incident was first reported, and then report progress at three-month intervals until the case is closed.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/s18.html#c-18-1">G3 §18.1(b)</a></td>
+  <td class="col-remarks">ISIRT reporting to GIRO Standing Office.</td>
+</tr>
+
+<tr class="item" id="SC-12-012" data-id="SC-12-012" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-12-012" data-tick="SC-12-012" aria-label="Mark item 12">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (where the circular as invoked by G3 applies)</span><span class="id-code">SC-12-012</span></div>
+    <label for="tick-SC-12-012"><span class="row-num">12.</span> Where General Circular No. 6/2024 applies — an IT security incident in respect of a government IT system which the Director of Bureau considers has embarrassed the Government or undermined the image of its monitoring role — the Project Person-In-Charge (for a Specified IT System) or the DITSO (for all other information systems of the B/D) shall submit an initial government IT security incident report to the Director of Bureau within two calendar days from the onset of the incident, followed by a full report in seven calendar days. Submit the full incident report, with recommended follow-up actions and endorsement of the Director of Bureau, to DPO for record, monitoring and technical advice as appropriate.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/s18.html#c-18-1">G3 §18.1(b)</a></td>
+  <td class="col-remarks">Refer to General Circular No. 6/2024 and its thematic website. The DITSO’s role in initiating investigation and co-ordinating required submission of incident reports to the Director of Bureau is also in G3 §5.2.1.</td>
+</tr>
+
+<tr class="item" id="SC-12-013" data-id="SC-12-013" data-modality="should" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-12-013" data-tick="SC-12-013" aria-label="Mark item 13">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-should">Should</span><span class="id-code">SC-12-013</span></div>
+    <label for="tick-SC-12-013"><span class="row-num">13.</span> Disclose information about incidents only on a “need to know” basis, and only the ISIRT Commander has the authority to share, or authorise others to share, information about security incidents with others.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/s18.html#c-18-1">G3 §18.1(b)</a></td>
+  <td class="col-remarks">Need-to-know for incident information.</td>
+</tr>
+
+<tr class="item" id="SC-12-014" data-id="SC-12-014" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-12-014" data-tick="SC-12-014" aria-label="Mark item 14">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-12-014</span></div>
+    <label for="tick-SC-12-014"><span class="row-num">14.</span> Staff shall not disclose information about the individuals, B/Ds or specific systems that have suffered damage from computer crimes or computer abuses, or the specific methods used to exploit certain system vulnerabilities, to anyone other than those handling the incident and responsible for the security of such systems, or authorised investigators involved in the investigation of the crime or abuse.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s18.html#c-18-1">S17 §18.1.6</a>; <a class="clause-ref" href="../core4/g3/s18.html#c-18-1">G3 §18.1(e)</a></td>
+  <td class="col-remarks">All staff. Disclosure may encourage further intrusion and may influence forensic and prosecution processes.</td>
+</tr>
+
+    </tbody>
+  </table>
+</div>
+</section>
 </div>
 <p class="scenario-nav fine"><a href="../scenario-checklists.html">All scenarios</a> · <a href="s11.html">Previous · 11</a> · <a href="s13.html">Next · 13</a></p>
 <p class="copy-notice">copied/distributed with the permission of the Government of the Hong Kong Special Administrative Region of the People's Republic of China. All rights reserved.</p>

@@ -9,9 +9,9 @@
   <title>10. Security in the system development life cycle · HKSARG IT Security Learning Hub</title>
   <meta name="description" content="10. Security in the system development life cycle. Static learning aid for S17 v8.2 and G3 v10.2.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e2744'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='11' fill='white' font-family='Arial' font-weight='700'%3EGS%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="../assets/css/hub.css?v=fff9596407">
+  <link rel="stylesheet" href="../assets/css/hub.css?v=2c8cb0c09a">
 </head>
-<body data-page-id="P-CHECKLIST-10" data-page="P-CHECKLIST-10" data-hub-build="eecb83db5357" data-source-sections="S17/G3 scenario 10" data-last-reviewed="2026-10-26" data-owner-role="Hub Content Owner" data-glossary-page="../glossary.html" data-search-root="../">
+<body data-page-id="P-CHECKLIST-10" data-page="P-CHECKLIST-10" data-hub-build="72ed42272c06" data-source-sections="S17/G3 scenario 10" data-last-reviewed="2026-10-26" data-owner-role="Hub Content Owner" data-glossary-page="../glossary.html" data-search-root="../">
   <a class="skip" href="#main">Skip to content</a>
   <header class="mast">
     <div class="mast-inner">
@@ -85,319 +85,438 @@
 
 <p class="scenario-nav fine"><a href="../scenario-checklists.html">All scenarios</a> · <a href="s09.html">Previous · 9</a> · <a href="s11.html">Next · 11</a></p>
 <div data-checklist class="scenario-page-body">
-<p>Use this checklist when acquiring, developing, testing, releasing, maintaining or withdrawing an information system. Items are mapped from S17/G3 Section 16 and related clauses in Sections 7, 10, 17 and 20 onto practical stages. G3 §2.1 also illustrates security considerations against a more detailed SDLC chart (project initiation, feasibility study, stages 0–6, implementation and post-implementation review). Section 16 does not define a standalone decommissioning stage; the decommissioning items below are only those clearly supported by asset, media-erasure and outsourcing-termination clauses.</p><section class="scenario-sub" id="10-1-requirements-and-project-initiation"><h2>10.1  Requirements and project initiation</h2><ul class="items">
-<li class="item" id="SC-10-001" data-id="SC-10-001" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-10-001" data-tick="SC-10-001" aria-describedby="note-SC-10-001">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-10-001</span></div>
-      <label for="tick-SC-10-001">Determine the classification of the information system during the project initiation stage, making reference to G3 Appendix B, and ensure the classification aligns with business objectives across the entire life cycle.</label>
-      <p class="item-note clause-line" id="note-SC-10-001"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s07.html#c-7-2">G3 §7.2(b)</a>; <a class="clause-ref" href="../core4/g3/s16.html#c-16-1">G3 §16.1(a)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Project initiation / requirements. See also section 1.1.</p>
-    </div>
-  </div>
-</li>
+<p>Use this checklist when acquiring, developing, testing, releasing, maintaining or withdrawing an information system. Items are mapped from S17/G3 Section 16 and related clauses in Sections 7, 10, 17 and 20 onto practical stages. G3 §2.1 also illustrates security considerations against a more detailed SDLC chart (project initiation, feasibility study, stages 0–6, implementation and post-implementation review). Section 16 does not define a standalone decommissioning stage; the decommissioning items below are only those clearly supported by asset, media-erasure and outsourcing-termination clauses.</p><section class="scenario-sub" id="10-1-requirements-and-project-initiation"><h2>10.1  Requirements and project initiation</h2>
+<div class="checklist-table-wrap">
+  <table class="checklist-table">
+    <caption>10.1  Requirements and project initiation — checklist items</caption>
+    <thead>
+      <tr>
+        <th scope="col" class="col-tick">Tick</th>
+        <th scope="col" class="col-desc">Description</th>
+        <th scope="col" class="col-clauses">Clauses</th>
+        <th scope="col" class="col-remarks">Remarks</th>
+      </tr>
+    </thead>
+    <tbody>
 
-<li class="item" id="SC-10-002" data-id="SC-10-002" data-modality="should" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-10-002" data-tick="SC-10-002" aria-describedby="note-SC-10-002">
-    <div>
-      <div class="item-meta"><span class="badge badge-should">Should</span><span class="id-code">SC-10-002</span></div>
-      <label for="tick-SC-10-002">Introduce security and privacy early and throughout all phases of the development process (security by design). Define IT security requirements in the system design stage for new information systems or enhancements to existing systems.</label>
-      <p class="item-note clause-line" id="note-SC-10-002"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s16.html#c-16-1">G3 §16.1(a)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Shall to include security planning and implementation of appropriate measures according to the system’s security requirements (S17 §16.1.1).</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-10-001" data-id="SC-10-001" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-10-001" data-tick="SC-10-001" aria-label="Mark item 1">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-10-001</span></div>
+    <label for="tick-SC-10-001"><span class="row-num">1.</span> Determine the classification of the information system during the project initiation stage, making reference to G3 Appendix B, and ensure the classification aligns with business objectives across the entire life cycle.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/s07.html#c-7-2">G3 §7.2(b)</a>; <a class="clause-ref" href="../core4/g3/s16.html#c-16-1">G3 §16.1(a)</a></td>
+  <td class="col-remarks">Project initiation / requirements. See also section 1.1.</td>
+</tr>
 
-<li class="item" id="SC-10-003" data-id="SC-10-003" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-10-003" data-tick="SC-10-003" aria-describedby="note-SC-10-003">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-10-003</span></div>
-      <label for="tick-SC-10-003">Include security planning and implementation of appropriate security measures and controls for systems under development, according to the systems’ security requirements.</label>
-      <p class="item-note clause-line" id="note-SC-10-003"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s16.html#c-16-1">S17 §16.1.1</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> All systems under development or enhancement.</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-10-002" data-id="SC-10-002" data-modality="should" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-10-002" data-tick="SC-10-002" aria-label="Mark item 2">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-should">Should</span><span class="id-code">SC-10-002</span></div>
+    <label for="tick-SC-10-002"><span class="row-num">2.</span> Introduce security and privacy early and throughout all phases of the development process (security by design). Define IT security requirements in the system design stage for new information systems or enhancements to existing systems.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/s16.html#c-16-1">G3 §16.1(a)</a></td>
+  <td class="col-remarks">Shall to include security planning and implementation of appropriate measures according to the system’s security requirements (S17 §16.1.1).</td>
+</tr>
 
-<li class="item" id="SC-10-004" data-id="SC-10-004" data-modality="should" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-10-004" data-tick="SC-10-004" aria-describedby="note-SC-10-004">
-    <div>
-      <div class="item-meta"><span class="badge badge-should">Should</span><span class="id-code">SC-10-004</span></div>
-      <label for="tick-SC-10-004">Adopt a security shift-left approach, including secure coding practices and conducting security reviews in the system design stage. Conduct a design-stage security review as a checkpoint that necessary security requirements are identified and incorporated, assessing business needs, legal and regulatory requirements (including the Personal Data (Privacy) Ordinance) and government security requirements, and documenting identified risks and recommendations.</label>
-      <p class="item-note clause-line" id="note-SC-10-004"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s16.html#c-16-1">G3 §16.1(a)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Shall for Tier 2 and Tier 3 — section 1.2. The pre-production security risk assessment should verify follow-up of the security review and programming code review before production rollout (Should; Shall for Tier 2/3).</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-10-003" data-id="SC-10-003" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-10-003" data-tick="SC-10-003" aria-label="Mark item 3">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-10-003</span></div>
+    <label for="tick-SC-10-003"><span class="row-num">3.</span> Include security planning and implementation of appropriate security measures and controls for systems under development, according to the systems’ security requirements.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s16.html#c-16-1">S17 §16.1.1</a></td>
+  <td class="col-remarks">All systems under development or enhancement.</td>
+</tr>
 
-<li class="item" id="SC-10-005" data-id="SC-10-005" data-modality="should" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-10-005" data-tick="SC-10-005" aria-describedby="note-SC-10-005">
-    <div>
-      <div class="item-meta"><span class="badge badge-should">Should</span><span class="id-code">SC-10-005</span></div>
-      <label for="tick-SC-10-005">In the system specification and design phase, check compliance with acceptable accounting policies and application controls for authentication, authorisation and accountability and with legislative measures; build a threat model with mitigations in design and functional specifications; review design with the user for integrity loopholes; evaluate impact of loss of data-processing capability and formulate a contingency plan; evaluate data sensitivity with the Information Owner (level of security, data origin, access and manipulation by grade of staff, auditability, data to be maintained, backup copies and frequency); and conduct a Privacy Impact Assessment for systems with potential privacy implications.</label>
-      <p class="item-note clause-line" id="note-SC-10-005"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s16.html#c-16-1">G3 §16.1(b)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Assemble user requirements into a security statement that forms part of the functional specification and is reflected in the design (Should). For agile development, document the security architecture, include a security role in the team, document security-related programming activities, and conduct code review if necessary (Should).</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-10-004" data-id="SC-10-004" data-modality="should" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-10-004" data-tick="SC-10-004" aria-label="Mark item 4">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-should">Should</span><span class="id-code">SC-10-004</span></div>
+    <label for="tick-SC-10-004"><span class="row-num">4.</span> Adopt a security shift-left approach, including secure coding practices and conducting security reviews in the system design stage. Conduct a design-stage security review as a checkpoint that necessary security requirements are identified and incorporated, assessing business needs, legal and regulatory requirements (including the Personal Data (Privacy) Ordinance) and government security requirements, and documenting identified risks and recommendations.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/s16.html#c-16-1">G3 §16.1(a)</a></td>
+  <td class="col-remarks">Shall for Tier 2 and Tier 3 — section 1.2. The pre-production security risk assessment should verify follow-up of the security review and programming code review before production rollout (Should; Shall for Tier 2/3).</td>
+</tr>
 
-<li class="item" id="SC-10-006" data-id="SC-10-006" data-modality="should" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-10-006" data-tick="SC-10-006" aria-describedby="note-SC-10-006">
-    <div>
-      <div class="item-meta"><span class="badge badge-should">Should</span> <span class="obligation-detail">Should (design measures and PIA) / Shall (refer to the mandatory requirements of the cited Data Protection Principles as specified in G3)</span><span class="id-code">SC-10-006</span></div>
-      <label for="tick-SC-10-006">When designing information systems containing personal data, adopt appropriate technical and organisational measures to protect personal data, including conducting a privacy impact assessment, limiting collection and processing to what is necessary, and improving staff awareness of the consequences of a personal data breach. For personal data protection in design, also refer to Data Protection Principle 4 (and, as cited for application design, Data Protection Principle 6) of the Personal Data (Privacy) Ordinance.</label>
-      <p class="item-note clause-line" id="note-SC-10-006"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s16.html#c-16-1">G3 §16.1(b)–(c)</a>; <a class="clause-ref" href="../core4/g3/s20.html#c-20-1">G3 §20.1(d)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> PIA before rollout for systems involving personal data is also Shall under S17 §20.2.1 / G3 §20.2(a) — see the compliance checklist.</p>
-    </div>
-  </div>
-</li>
-</ul></section><section class="scenario-sub" id="10-2-design"><h2>10.2  Design</h2><ul class="items">
-<li class="item" id="SC-10-007" data-id="SC-10-007" data-modality="should" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-10-007" data-tick="SC-10-007" aria-describedby="note-SC-10-007">
-    <div>
-      <div class="item-meta"><span class="badge badge-should">Should</span><span class="id-code">SC-10-007</span></div>
-      <label for="tick-SC-10-007">Observe the security principles for application design and development in G3 §16.1(c), including: secure architecture, design and structure; least privilege; segregation of duties; need to know; securing the weakest link; proper authentication and authorisation; proper session management; input validation; proper error handling; fail securely; proper configuration management; removal of unnecessary items; data confidentiality; data authenticity and integrity; secure deployment; and log management (with audit trails for important events and a prohibition on tampering with audit trails).</label>
-      <p class="item-note clause-line" id="note-SC-10-007"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s16.html#c-16-1">G3 §16.1(c)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Need-to-know access rights for system documentation and application listings shall be kept to a minimum and authorised by the application owner (Shall, within this principle list). Encrypt classified data in storage or during transmission, and mask classified information when displayed, printed or used for testing where applicable.</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-10-005" data-id="SC-10-005" data-modality="should" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-10-005" data-tick="SC-10-005" aria-label="Mark item 5">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-should">Should</span><span class="id-code">SC-10-005</span></div>
+    <label for="tick-SC-10-005"><span class="row-num">5.</span> In the system specification and design phase, check compliance with acceptable accounting policies and application controls for authentication, authorisation and accountability and with legislative measures; build a threat model with mitigations in design and functional specifications; review design with the user for integrity loopholes; evaluate impact of loss of data-processing capability and formulate a contingency plan; evaluate data sensitivity with the Information Owner (level of security, data origin, access and manipulation by grade of staff, auditability, data to be maintained, backup copies and frequency); and conduct a Privacy Impact Assessment for systems with potential privacy implications.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/s16.html#c-16-1">G3 §16.1(b)</a></td>
+  <td class="col-remarks">Assemble user requirements into a security statement that forms part of the functional specification and is reflected in the design (Should). For agile development, document the security architecture, include a security role in the team, document security-related programming activities, and conduct code review if necessary (Should).</td>
+</tr>
 
-<li class="item" id="SC-10-008" data-id="SC-10-008" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-10-008" data-tick="SC-10-008" aria-describedby="note-SC-10-008">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-10-008</span></div>
-      <label for="tick-SC-10-008">Keep access rights given for system documentation and listings of applications to a minimum and authorised by the application owner.</label>
-      <p class="item-note clause-line" id="note-SC-10-008"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s16.html#c-16-2-2">S17 §16.2.2</a>; <a class="clause-ref" href="../core4/g3/s16.html#c-16-1">G3 §16.1(c)</a>; <a class="clause-ref" href="../core4/g3/s16.html#c-16-2">G3 §16.2(b)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Need-to-know control of documentation.</p>
-    </div>
-  </div>
-</li>
-</ul></section><section class="scenario-sub" id="10-3-development"><h2>10.3  Development</h2><ul class="items">
-<li class="item" id="SC-10-009" data-id="SC-10-009" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-10-009" data-tick="SC-10-009" aria-describedby="note-SC-10-009">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (establish and appropriately secure development environments covering the SDLC) / Should (risk assessment of each effort; factors in G3 §16.2(a); documented procedures)</span><span class="id-code">SC-10-009</span></div>
-      <label for="tick-SC-10-009">Establish and appropriately secure development environments for system development and integration efforts that cover the entire system development life cycle. Assess risks associated with individual application development efforts and consider the factors listed in G3 §16.2(a). Document the corresponding processes in secure development procedures and provide them to staff who need them.</label>
-      <p class="item-note clause-line" id="note-SC-10-009"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s16.html#c-16-2-1">S17 §16.2.1</a>; <a class="clause-ref" href="../core4/g3/s16.html#c-16-2">G3 §16.2(a)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Factors include data sensitivity, internal and external requirements, existing security controls, trustworthiness of staff, level of outsourcing, segregation of environments, access control, monitoring of changes, secure off-site backup storage, and control of data moving in and out.</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-10-006" data-id="SC-10-006" data-modality="should" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-10-006" data-tick="SC-10-006" aria-label="Mark item 6">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-should">Should</span> <span class="obligation-detail">Should (design measures and PIA) / Shall (refer to the mandatory requirements of the cited Data Protection Principles as specified in G3)</span><span class="id-code">SC-10-006</span></div>
+    <label for="tick-SC-10-006"><span class="row-num">6.</span> When designing information systems containing personal data, adopt appropriate technical and organisational measures to protect personal data, including conducting a privacy impact assessment, limiting collection and processing to what is necessary, and improving staff awareness of the consequences of a personal data breach. For personal data protection in design, also refer to Data Protection Principle 4 (and, as cited for application design, Data Protection Principle 6) of the Personal Data (Privacy) Ordinance.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/s16.html#c-16-1">G3 §16.1(b)–(c)</a>; <a class="clause-ref" href="../core4/g3/s20.html#c-20-1">G3 §20.1(d)</a></td>
+  <td class="col-remarks">PIA before rollout for systems involving personal data is also Shall under S17 §20.2.1 / G3 §20.2(a) — see the compliance checklist.</td>
+</tr>
 
-<li class="item" id="SC-10-010" data-id="SC-10-010" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-10-010" data-tick="SC-10-010" aria-describedby="note-SC-10-010">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (maintain and restrict access, authorised by the application owner) / Should (classify documents; source-library controls)</span><span class="id-code">SC-10-010</span></div>
-      <label for="tick-SC-10-010">Properly maintain documentation, program source code (including directly executable scripts) and listings of applications, and restrict access on a need-to-know basis with strict access control, authorised by the application owner. Suitably classify these documents. If source code is stored in program source libraries, do not hold those libraries in a production system; record all access in the audit log; and follow strict change control.</label>
-      <p class="item-note clause-line" id="note-SC-10-010"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s16.html#c-16-2-2">S17 §16.2.2</a>; <a class="clause-ref" href="../core4/g3/s16.html#c-16-2">G3 §16.2(b)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Development and support.</p>
-    </div>
-  </div>
-</li>
+    </tbody>
+  </table>
+</div>
+</section><section class="scenario-sub" id="10-2-design"><h2>10.2  Design</h2>
+<div class="checklist-table-wrap">
+  <table class="checklist-table">
+    <caption>10.2  Design — checklist items</caption>
+    <thead>
+      <tr>
+        <th scope="col" class="col-tick">Tick</th>
+        <th scope="col" class="col-desc">Description</th>
+        <th scope="col" class="col-clauses">Clauses</th>
+        <th scope="col" class="col-remarks">Remarks</th>
+      </tr>
+    </thead>
+    <tbody>
 
-<li class="item" id="SC-10-011" data-id="SC-10-011" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-10-011" data-tick="SC-10-011" aria-describedby="note-SC-10-011">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (programming controls achieve the stated purposes) / Should (establish and adhere to a programming standard; divide labour for risky and sensitive systems)</span><span class="id-code">SC-10-011</span></div>
-      <label for="tick-SC-10-011">Establish a programming standard and enforce programming controls that at least ensure the program conforms to its specification with no undocumented features, adheres to the necessary programming standards, and prevents and detects fraud. For risky and sensitive systems, consider dividing programs dealing with very sensitive information into modules assigned to several programmers.</label>
-      <p class="item-note clause-line" id="note-SC-10-011"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s16.html#c-16-1">G3 §16.1(d)–(e)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Development.</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-10-007" data-id="SC-10-007" data-modality="should" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-10-007" data-tick="SC-10-007" aria-label="Mark item 7">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-should">Should</span><span class="id-code">SC-10-007</span></div>
+    <label for="tick-SC-10-007"><span class="row-num">7.</span> Observe the security principles for application design and development in G3 §16.1(c), including: secure architecture, design and structure; least privilege; segregation of duties; need to know; securing the weakest link; proper authentication and authorisation; proper session management; input validation; proper error handling; fail securely; proper configuration management; removal of unnecessary items; data confidentiality; data authenticity and integrity; secure deployment; and log management (with audit trails for important events and a prohibition on tampering with audit trails).</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/s16.html#c-16-1">G3 §16.1(c)</a></td>
+  <td class="col-remarks">Need-to-know access rights for system documentation and application listings shall be kept to a minimum and authorised by the application owner (Shall, within this principle list). Encrypt classified data in storage or during transmission, and mask classified information when displayed, printed or used for testing where applicable.</td>
+</tr>
 
-<li class="item" id="SC-10-012" data-id="SC-10-012" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-10-012" data-tick="SC-10-012" aria-describedby="note-SC-10-012">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (maintain integrity with measures such as version control and environment separation) / Should (version convention, change history, and the environment-separation practices listed in G3 §16.2(d))</span><span class="id-code">SC-10-012</span></div>
-      <label for="tick-SC-10-012">Maintain application integrity with appropriate security measures such as a version control mechanism and separation of environments for development, system testing, acceptance testing, and live operation. Define, document and follow a version convention, and maintain a change history.</label>
-      <p class="item-note clause-line" id="note-SC-10-012"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s16.html#c-16-2">S17 §16.2.4</a>; <a class="clause-ref" href="../core4/g3/s16.html#c-16-2">G3 §16.2(d)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Isolate those four environments whenever possible (S17 section 16 intro, Shall as an overall requirement to isolate whenever possible).</p>
-    </div>
-  </div>
-</li>
-</ul></section><section class="scenario-sub" id="10-4-testing"><h2>10.4  Testing</h2><ul class="items">
-<li class="item" id="SC-10-013" data-id="SC-10-013" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-10-013" data-tick="SC-10-013" aria-describedby="note-SC-10-013">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (formal testing and review prior to implementation) / Should (thorough testing with the stated preparation, in proportion to nature and criticality)</span><span class="id-code">SC-10-013</span></div>
-      <label for="tick-SC-10-013">Perform formal testing and review of security measures prior to implementation. Ensure thorough testing and verification of security measures during development for any new or updated applications before production rollout, including a detailed schedule of activities, test inputs and expected outputs under a range of conditions, in proportion to the nature and criticality of the system.</label>
-      <p class="item-note clause-line" id="note-SC-10-013"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s16.html#c-16-2-3">S17 §16.2.3</a>; <a class="clause-ref" href="../core4/g3/s16.html#c-16-2">G3 §16.2(c)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Testing stage.</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-10-008" data-id="SC-10-008" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-10-008" data-tick="SC-10-008" aria-label="Mark item 8">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-10-008</span></div>
+    <label for="tick-SC-10-008"><span class="row-num">8.</span> Keep access rights given for system documentation and listings of applications to a minimum and authorised by the application owner.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s16.html#c-16-2-2">S17 §16.2.2</a>; <a class="clause-ref" href="../core4/g3/s16.html#c-16-1">G3 §16.1(c)</a>; <a class="clause-ref" href="../core4/g3/s16.html#c-16-2">G3 §16.2(b)</a></td>
+  <td class="col-remarks">Need-to-know control of documentation.</td>
+</tr>
 
-<li class="item" id="SC-10-014" data-id="SC-10-014" data-modality="should" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-10-014" data-tick="SC-10-014" aria-describedby="note-SC-10-014">
-    <div>
-      <div class="item-meta"><span class="badge badge-should">Should</span><span class="id-code">SC-10-014</span></div>
-      <label for="tick-SC-10-014">Have the user department carry out user acceptance testing, preparing the test plan and test data and examining all outputs in detail. Cover valid and invalid combinations, data and cases that violate editing and control rules, rounding/truncation/overflow cases, and unexpected input. Document each test record and expected results, and use the same files for regression comparison after changes.</label>
-      <p class="item-note clause-line" id="note-SC-10-014"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s16.html#c-16-1">G3 §16.1(f)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Also useful: unit, interface, system, stress or load, and regression tests (guidance).</p>
-    </div>
-  </div>
-</li>
+    </tbody>
+  </table>
+</div>
+</section><section class="scenario-sub" id="10-3-development"><h2>10.3  Development</h2>
+<div class="checklist-table-wrap">
+  <table class="checklist-table">
+    <caption>10.3  Development — checklist items</caption>
+    <thead>
+      <tr>
+        <th scope="col" class="col-tick">Tick</th>
+        <th scope="col" class="col-desc">Description</th>
+        <th scope="col" class="col-clauses">Clauses</th>
+        <th scope="col" class="col-remarks">Remarks</th>
+      </tr>
+    </thead>
+    <tbody>
 
-<li class="item" id="SC-10-015" data-id="SC-10-015" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-10-015" data-tick="SC-10-015" aria-describedby="note-SC-10-015">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (where those circulars apply as invoked by G3)</span><span class="id-code">SC-10-015</span></div>
-      <label for="tick-SC-10-015">For information systems supporting large-scale public-facing digital services selected by DPO, complete the additional tests stipulated in OGCIO Circular No. 5/2023. For “Specified IT Systems”, complete the additional tests by independent third parties prior to rollout as stipulated in General Circular No. 6/2024.</label>
-      <p class="item-note clause-line" id="note-SC-10-015"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s16.html#c-16-1">G3 §16.1(f)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Only where the system is in the DPO-selected large-scale public-facing category or is a Specified IT System under the cited circulars.</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-10-009" data-id="SC-10-009" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-10-009" data-tick="SC-10-009" aria-label="Mark item 9">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (establish and appropriately secure development environments covering the SDLC) / Should (risk assessment of each effort; factors in G3 §16.2(a); documented procedures)</span><span class="id-code">SC-10-009</span></div>
+    <label for="tick-SC-10-009"><span class="row-num">9.</span> Establish and appropriately secure development environments for system development and integration efforts that cover the entire system development life cycle. Assess risks associated with individual application development efforts and consider the factors listed in G3 §16.2(a). Document the corresponding processes in secure development procedures and provide them to staff who need them.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s16.html#c-16-2-1">S17 §16.2.1</a>; <a class="clause-ref" href="../core4/g3/s16.html#c-16-2">G3 §16.2(a)</a></td>
+  <td class="col-remarks">Factors include data sensitivity, internal and external requirements, existing security controls, trustworthiness of staff, level of outsourcing, segregation of environments, access control, monitoring of changes, secure off-site backup storage, and control of data moving in and out.</td>
+</tr>
 
-<li class="item" id="SC-10-016" data-id="SC-10-016" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-10-016" data-tick="SC-10-016" aria-describedby="note-SC-10-016">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (select, protect and control test data; do not use production data; if classified production data is genuinely required, review, document and obtain Information Owner approval) / Should (avoid operational databases with personal or classified information; de-personalise; remove or modify classified information; clear after testing)</span><span class="id-code">SC-10-016</span></div>
-      <label for="tick-SC-10-016">Select, protect and control test data commensurate with its classification. Do not use production data for testing purposes. Avoid using operational databases containing personal or classified information for testing. If use of classified or operational data from production is genuinely required, review, document and obtain approval from the Information Owner. De-personalise personal data and remove or modify classified information beyond recognition before use, and clear all such data immediately after testing.</label>
-      <p class="item-note clause-line" id="note-SC-10-016"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s16.html#c-16-3">S17 §16.3.1</a>; <a class="clause-ref" href="../core4/g3/s16.html#c-16-3">G3 §16.3(a)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> G3 states production data shall not be used for testing, and personal data shall be de-personalised before use if it cannot be avoided. S17 requires Information Owner approval if classified production data is genuinely required.</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-10-010" data-id="SC-10-010" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-10-010" data-tick="SC-10-010" aria-label="Mark item 10">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (maintain and restrict access, authorised by the application owner) / Should (classify documents; source-library controls)</span><span class="id-code">SC-10-010</span></div>
+    <label for="tick-SC-10-010"><span class="row-num">10.</span> Properly maintain documentation, program source code (including directly executable scripts) and listings of applications, and restrict access on a need-to-know basis with strict access control, authorised by the application owner. Suitably classify these documents. If source code is stored in program source libraries, do not hold those libraries in a production system; record all access in the audit log; and follow strict change control.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s16.html#c-16-2-2">S17 §16.2.2</a>; <a class="clause-ref" href="../core4/g3/s16.html#c-16-2">G3 §16.2(b)</a></td>
+  <td class="col-remarks">Development and support.</td>
+</tr>
 
-<li class="item" id="SC-10-017" data-id="SC-10-017" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-10-017" data-tick="SC-10-017" aria-describedby="note-SC-10-017">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-10-017</span></div>
-      <label for="tick-SC-10-017">Do not copy classified information to the testing environment unless approved by the Information Owner and equivalent security controls are implemented in the testing system.</label>
-      <p class="item-note clause-line" id="note-SC-10-017"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s16.html#c-16-2">G3 §16.2(d)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Environment separation.</p>
-    </div>
-  </div>
-</li>
-</ul></section><section class="scenario-sub" id="10-5-deployment-and-release"><h2>10.5  Deployment and release</h2><ul class="items">
-<li class="item" id="SC-10-018" data-id="SC-10-018" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-10-018" data-tick="SC-10-018" aria-describedby="note-SC-10-018">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-10-018</span></div>
-      <label for="tick-SC-10-018">Use the pre-production security risk assessment (and, where personal data is involved, a privacy impact assessment) to verify that necessary security measures and controls, including follow-up of design-stage security and code reviews, are implemented before production rollout. Also perform these assessments prior to major enhancements and changes.</label>
-      <p class="item-note clause-line" id="note-SC-10-018"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s20.html#c-20-2">S17 §20.2.1</a>; <a class="clause-ref" href="../core4/g3/s16.html#c-16-1">G3 §16.1(a)</a>; <a class="clause-ref" href="../core4/g3/s20.html#c-20-2">G3 §20.2(a)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> All information systems before production rollout. Tier 2/3 additional verification is in section 1.2.</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-10-011" data-id="SC-10-011" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-10-011" data-tick="SC-10-011" aria-label="Mark item 11">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (programming controls achieve the stated purposes) / Should (establish and adhere to a programming standard; divide labour for risky and sensitive systems)</span><span class="id-code">SC-10-011</span></div>
+    <label for="tick-SC-10-011"><span class="row-num">11.</span> Establish a programming standard and enforce programming controls that at least ensure the program conforms to its specification with no undocumented features, adheres to the necessary programming standards, and prevents and detects fraud. For risky and sensitive systems, consider dividing programs dealing with very sensitive information into modules assigned to several programmers.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/s16.html#c-16-1">G3 §16.1(d)–(e)</a></td>
+  <td class="col-remarks">Development.</td>
+</tr>
 
-<li class="item" id="SC-10-019" data-id="SC-10-019" data-modality="should" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-10-019" data-tick="SC-10-019" aria-describedby="note-SC-10-019">
-    <div>
-      <div class="item-meta"><span class="badge badge-should">Should</span><span class="id-code">SC-10-019</span></div>
-      <label for="tick-SC-10-019">Perform hardening of the program or system before production rollout, and use the hardened program or system as a baseline for any further changes.</label>
-      <p class="item-note clause-line" id="note-SC-10-019"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s16.html#c-16-2">G3 §16.2(f)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Shall for Tier 2 and Tier 3 — section 1.2.</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-10-012" data-id="SC-10-012" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-10-012" data-tick="SC-10-012" aria-label="Mark item 12">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (maintain integrity with measures such as version control and environment separation) / Should (version convention, change history, and the environment-separation practices listed in G3 §16.2(d))</span><span class="id-code">SC-10-012</span></div>
+    <label for="tick-SC-10-012"><span class="row-num">12.</span> Maintain application integrity with appropriate security measures such as a version control mechanism and separation of environments for development, system testing, acceptance testing, and live operation. Define, document and follow a version convention, and maintain a change history.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s16.html#c-16-2">S17 §16.2.4</a>; <a class="clause-ref" href="../core4/g3/s16.html#c-16-2">G3 §16.2(d)</a></td>
+  <td class="col-remarks">Isolate those four environments whenever possible (S17 section 16 intro, Shall as an overall requirement to isolate whenever possible).</td>
+</tr>
 
-<li class="item" id="SC-10-020" data-id="SC-10-020" data-modality="should" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-10-020" data-tick="SC-10-020" aria-describedby="note-SC-10-020">
-    <div>
-      <div class="item-meta"><span class="badge badge-should">Should</span><span class="id-code">SC-10-020</span></div>
-      <label for="tick-SC-10-020">Define and document rules for the movement of data and applications from development to operational status. Run development and operational software on different systems and in different domains. Test changes to operational systems and applications in system and acceptance testing environments before production rollout. Restrict access to testing and development systems from unauthorised persons and unnecessary network connections such as the Internet, and avoid system names that attract attention for systems exposed to the Internet. Restrict unauthorised access to system utilities such as compilers on operational systems unless technically or operationally necessary. Have users use different accounts for testing and operational systems, with appropriate identification displayed.</label>
-      <p class="item-note clause-line" id="note-SC-10-020"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s16.html#c-16-2">G3 §16.2(d)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Deployment and environment separation. Classified data copy restriction is Shall — see the testing subsection.</p>
-    </div>
-  </div>
-</li>
+    </tbody>
+  </table>
+</div>
+</section><section class="scenario-sub" id="10-4-testing"><h2>10.4  Testing</h2>
+<div class="checklist-table-wrap">
+  <table class="checklist-table">
+    <caption>10.4  Testing — checklist items</caption>
+    <thead>
+      <tr>
+        <th scope="col" class="col-tick">Tick</th>
+        <th scope="col" class="col-desc">Description</th>
+        <th scope="col" class="col-clauses">Clauses</th>
+        <th scope="col" class="col-remarks">Remarks</th>
+      </tr>
+    </thead>
+    <tbody>
 
-<li class="item" id="SC-10-021" data-id="SC-10-021" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-10-021" data-tick="SC-10-021" aria-describedby="note-SC-10-021">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (formally advise staff of the impact of security changes and usage) / Should (appropriate training)</span><span class="id-code">SC-10-021</span></div>
-      <label for="tick-SC-10-021">Formally advise staff of the impact of security changes and usage on information systems, and provide appropriate training so they are aware of their security responsibilities.</label>
-      <p class="item-note clause-line" id="note-SC-10-021"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s16.html#c-16-2-6">S17 §16.2.6</a>; <a class="clause-ref" href="../core4/g3/s16.html#c-16-2">G3 §16.2(e)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Deployment and change.</p>
-    </div>
-  </div>
-</li>
-</ul></section><section class="scenario-sub" id="10-6-maintenance-and-change"><h2>10.6  Maintenance and change</h2><ul class="items">
-<li class="item" id="SC-10-022" data-id="SC-10-022" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-10-022" data-tick="SC-10-022" aria-describedby="note-SC-10-022">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (document request and approval procedures) / Should (approval process, security-control changes, notification, and related document updates)</span><span class="id-code">SC-10-022</span></div>
-      <label for="tick-SC-10-022">Document change control procedures for requesting and approving program or system changes. Process changes only after formal approval commensurate with the extent of the changes, through a change coordinator who ensures quality and completeness of requests. Identify, document, test and review all changes related to security controls. Provide timely notification of changes. Update operational and administrative procedures, business continuity plans, and audit trails as applicable to reflect changes.</label>
-      <p class="item-note clause-line" id="note-SC-10-022"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s16.html#c-16-2-5">S17 §16.2.5</a>; <a class="clause-ref" href="../core4/g3/s16.html#c-16-2">G3 §16.2(e)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Covers changes to operating systems, databases and middleware platforms as well as applications. Avoid changes to vendor-supplied packages as far as possible, considering the points in G3 §16.2(e) (Should).</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-10-013" data-id="SC-10-013" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-10-013" data-tick="SC-10-013" aria-label="Mark item 13">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (formal testing and review prior to implementation) / Should (thorough testing with the stated preparation, in proportion to nature and criticality)</span><span class="id-code">SC-10-013</span></div>
+    <label for="tick-SC-10-013"><span class="row-num">13.</span> Perform formal testing and review of security measures prior to implementation. Ensure thorough testing and verification of security measures during development for any new or updated applications before production rollout, including a detailed schedule of activities, test inputs and expected outputs under a range of conditions, in proportion to the nature and criticality of the system.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s16.html#c-16-2-3">S17 §16.2.3</a>; <a class="clause-ref" href="../core4/g3/s16.html#c-16-2">G3 §16.2(c)</a></td>
+  <td class="col-remarks">Testing stage.</td>
+</tr>
 
-<li class="item" id="SC-10-023" data-id="SC-10-023" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-10-023" data-tick="SC-10-023" aria-describedby="note-SC-10-023">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (no production classified access without Information Owner approval) / Should (program cataloguing via a control unit; at least two generations of releases)</span><span class="id-code">SC-10-023</span></div>
-      <label for="tick-SC-10-023">Do not permit application development and system support staff to access classified information in production systems unless approval from the Information Owner is obtained. Enforce program cataloguing so that development or maintenance staff cannot introduce any program source or object into the production library or copy from it; such activities should be performed by a control unit. Maintain version control and at least two generations of software releases to facilitate fallback.</label>
-      <p class="item-note clause-line" id="note-SC-10-023"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s16.html#c-16-2">S17 §16.2.7</a>; <a class="clause-ref" href="../core4/g3/s16.html#c-16-2">G3 §16.2(f)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Maintenance and production protection. Refer also to Guidelines on System Maintenance Cycle (G22).</p>
-    </div>
-  </div>
-</li>
-</ul></section><section class="scenario-sub" id="10-7-decommissioning-source-supported-actions-only"><h2>10.7  Decommissioning (source-supported actions only)</h2><p>S17/G3 Section 16 does not set out a dedicated decommissioning stage. The following items are the related controls from asset management and outsourcing termination.</p><ul class="items">
-<li class="item" id="SC-10-024" data-id="SC-10-024" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-10-024" data-tick="SC-10-024" aria-describedby="note-SC-10-024">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-10-024</span></div>
-      <label for="tick-SC-10-024">When a system or equipment is decommissioned or no longer used, remove all government data and system disks, and completely clear or destroy classified information from storage media before disposal or reuse, in accordance with G3 §10.3(b).</label>
-      <p class="item-note clause-line" id="note-SC-10-024"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/g3/s10.html#c-10-2">G3 §10.2(b)</a>; <a class="clause-ref" href="../core4/s17/s10.html#c-10-3-3">S17 §10.3.3</a>; <a class="clause-ref" href="../core4/g3/s10.html#c-10-3">G3 §10.3(b)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Section 16 does not set out a dedicated decommissioning stage. These controls are the source-supported decommissioning actions from asset management. See section 4.2.</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-10-014" data-id="SC-10-014" data-modality="should" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-10-014" data-tick="SC-10-014" aria-label="Mark item 14">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-should">Should</span><span class="id-code">SC-10-014</span></div>
+    <label for="tick-SC-10-014"><span class="row-num">14.</span> Have the user department carry out user acceptance testing, preparing the test plan and test data and examining all outputs in detail. Cover valid and invalid combinations, data and cases that violate editing and control rules, rounding/truncation/overflow cases, and unexpected input. Document each test record and expected results, and use the same files for regression comparison after changes.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/s16.html#c-16-1">G3 §16.1(f)</a></td>
+  <td class="col-remarks">Also useful: unit, interface, system, stress or load, and regression tests (guidance).</td>
+</tr>
 
-<li class="item" id="SC-10-025" data-id="SC-10-025" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-10-025" data-tick="SC-10-025" aria-describedby="note-SC-10-025">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-10-025</span></div>
-      <label for="tick-SC-10-025">At expiry or termination of an outsourced service, ensure all government data in external services or facilities are cleared or destroyed according to government security requirements and the data classification, and that external service provider staff return all government assets in their possession. Define and document the termination process.</label>
-      <p class="item-note clause-line" id="note-SC-10-025"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s17.html#c-17-2">S17 §17.2.3</a>; <a class="clause-ref" href="../core4/g3/s17.html#c-17-2">G3 §17.2(b)</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Decommissioning of outsourced services. See also the outsourcing checklist.</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="SC-10-015" data-id="SC-10-015" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-10-015" data-tick="SC-10-015" aria-label="Mark item 15">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (where those circulars apply as invoked by G3)</span><span class="id-code">SC-10-015</span></div>
+    <label for="tick-SC-10-015"><span class="row-num">15.</span> For information systems supporting large-scale public-facing digital services selected by DPO, complete the additional tests stipulated in OGCIO Circular No. 5/2023. For “Specified IT Systems”, complete the additional tests by independent third parties prior to rollout as stipulated in General Circular No. 6/2024.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/s16.html#c-16-1">G3 §16.1(f)</a></td>
+  <td class="col-remarks">Only where the system is in the DPO-selected large-scale public-facing category or is a Specified IT System under the cited circulars.</td>
+</tr>
 
-<li class="item" id="SC-10-026" data-id="SC-10-026" data-modality="shall" data-flag="0">
-  <div class="item-row">
-    <input type="checkbox" id="tick-SC-10-026" data-tick="SC-10-026" aria-describedby="note-SC-10-026">
-    <div>
-      <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-10-026</span></div>
-      <label for="tick-SC-10-026">Update the inventory of information systems and hardware and software assets, including Internet-facing services, when a system is withdrawn, and review system classifications if residual or replacement systems remain.</label>
-      <p class="item-note clause-line" id="note-SC-10-026"><strong>Clause references:</strong> <a class="clause-ref" href="../core4/s17/s10.html#c-10-1">S17 §10.1.1</a>; <a class="clause-ref" href="../core4/g3/s10.html#c-10-1">G3 §10.1(a)</a>; <a class="clause-ref" href="../core4/s17/s07.html#c-7-2">S17 §7.2.2</a></p>
-      <p class="item-note"><strong>Applicability / notes:</strong> Inventory shall be periodically reviewed and kept current. Notify DPO within 30 days of changes to the submitted Tier 2/3 list (G3 Appendix D item 2).</p>
-    </div>
-  </div>
-</li>
-</ul></section>
+<tr class="item" id="SC-10-016" data-id="SC-10-016" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-10-016" data-tick="SC-10-016" aria-label="Mark item 16">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (select, protect and control test data; do not use production data; if classified production data is genuinely required, review, document and obtain Information Owner approval) / Should (avoid operational databases with personal or classified information; de-personalise; remove or modify classified information; clear after testing)</span><span class="id-code">SC-10-016</span></div>
+    <label for="tick-SC-10-016"><span class="row-num">16.</span> Select, protect and control test data commensurate with its classification. Do not use production data for testing purposes. Avoid using operational databases containing personal or classified information for testing. If use of classified or operational data from production is genuinely required, review, document and obtain approval from the Information Owner. De-personalise personal data and remove or modify classified information beyond recognition before use, and clear all such data immediately after testing.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s16.html#c-16-3">S17 §16.3.1</a>; <a class="clause-ref" href="../core4/g3/s16.html#c-16-3">G3 §16.3(a)</a></td>
+  <td class="col-remarks">G3 states production data shall not be used for testing, and personal data shall be de-personalised before use if it cannot be avoided. S17 requires Information Owner approval if classified production data is genuinely required.</td>
+</tr>
+
+<tr class="item" id="SC-10-017" data-id="SC-10-017" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-10-017" data-tick="SC-10-017" aria-label="Mark item 17">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-10-017</span></div>
+    <label for="tick-SC-10-017"><span class="row-num">17.</span> Do not copy classified information to the testing environment unless approved by the Information Owner and equivalent security controls are implemented in the testing system.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/s16.html#c-16-2">G3 §16.2(d)</a></td>
+  <td class="col-remarks">Environment separation.</td>
+</tr>
+
+    </tbody>
+  </table>
+</div>
+</section><section class="scenario-sub" id="10-5-deployment-and-release"><h2>10.5  Deployment and release</h2>
+<div class="checklist-table-wrap">
+  <table class="checklist-table">
+    <caption>10.5  Deployment and release — checklist items</caption>
+    <thead>
+      <tr>
+        <th scope="col" class="col-tick">Tick</th>
+        <th scope="col" class="col-desc">Description</th>
+        <th scope="col" class="col-clauses">Clauses</th>
+        <th scope="col" class="col-remarks">Remarks</th>
+      </tr>
+    </thead>
+    <tbody>
+
+<tr class="item" id="SC-10-018" data-id="SC-10-018" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-10-018" data-tick="SC-10-018" aria-label="Mark item 18">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-10-018</span></div>
+    <label for="tick-SC-10-018"><span class="row-num">18.</span> Use the pre-production security risk assessment (and, where personal data is involved, a privacy impact assessment) to verify that necessary security measures and controls, including follow-up of design-stage security and code reviews, are implemented before production rollout. Also perform these assessments prior to major enhancements and changes.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s20.html#c-20-2">S17 §20.2.1</a>; <a class="clause-ref" href="../core4/g3/s16.html#c-16-1">G3 §16.1(a)</a>; <a class="clause-ref" href="../core4/g3/s20.html#c-20-2">G3 §20.2(a)</a></td>
+  <td class="col-remarks">All information systems before production rollout. Tier 2/3 additional verification is in section 1.2.</td>
+</tr>
+
+<tr class="item" id="SC-10-019" data-id="SC-10-019" data-modality="should" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-10-019" data-tick="SC-10-019" aria-label="Mark item 19">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-should">Should</span><span class="id-code">SC-10-019</span></div>
+    <label for="tick-SC-10-019"><span class="row-num">19.</span> Perform hardening of the program or system before production rollout, and use the hardened program or system as a baseline for any further changes.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/s16.html#c-16-2">G3 §16.2(f)</a></td>
+  <td class="col-remarks">Shall for Tier 2 and Tier 3 — section 1.2.</td>
+</tr>
+
+<tr class="item" id="SC-10-020" data-id="SC-10-020" data-modality="should" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-10-020" data-tick="SC-10-020" aria-label="Mark item 20">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-should">Should</span><span class="id-code">SC-10-020</span></div>
+    <label for="tick-SC-10-020"><span class="row-num">20.</span> Define and document rules for the movement of data and applications from development to operational status. Run development and operational software on different systems and in different domains. Test changes to operational systems and applications in system and acceptance testing environments before production rollout. Restrict access to testing and development systems from unauthorised persons and unnecessary network connections such as the Internet, and avoid system names that attract attention for systems exposed to the Internet. Restrict unauthorised access to system utilities such as compilers on operational systems unless technically or operationally necessary. Have users use different accounts for testing and operational systems, with appropriate identification displayed.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/s16.html#c-16-2">G3 §16.2(d)</a></td>
+  <td class="col-remarks">Deployment and environment separation. Classified data copy restriction is Shall — see the testing subsection.</td>
+</tr>
+
+<tr class="item" id="SC-10-021" data-id="SC-10-021" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-10-021" data-tick="SC-10-021" aria-label="Mark item 21">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (formally advise staff of the impact of security changes and usage) / Should (appropriate training)</span><span class="id-code">SC-10-021</span></div>
+    <label for="tick-SC-10-021"><span class="row-num">21.</span> Formally advise staff of the impact of security changes and usage on information systems, and provide appropriate training so they are aware of their security responsibilities.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s16.html#c-16-2-6">S17 §16.2.6</a>; <a class="clause-ref" href="../core4/g3/s16.html#c-16-2">G3 §16.2(e)</a></td>
+  <td class="col-remarks">Deployment and change.</td>
+</tr>
+
+    </tbody>
+  </table>
+</div>
+</section><section class="scenario-sub" id="10-6-maintenance-and-change"><h2>10.6  Maintenance and change</h2>
+<div class="checklist-table-wrap">
+  <table class="checklist-table">
+    <caption>10.6  Maintenance and change — checklist items</caption>
+    <thead>
+      <tr>
+        <th scope="col" class="col-tick">Tick</th>
+        <th scope="col" class="col-desc">Description</th>
+        <th scope="col" class="col-clauses">Clauses</th>
+        <th scope="col" class="col-remarks">Remarks</th>
+      </tr>
+    </thead>
+    <tbody>
+
+<tr class="item" id="SC-10-022" data-id="SC-10-022" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-10-022" data-tick="SC-10-022" aria-label="Mark item 22">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (document request and approval procedures) / Should (approval process, security-control changes, notification, and related document updates)</span><span class="id-code">SC-10-022</span></div>
+    <label for="tick-SC-10-022"><span class="row-num">22.</span> Document change control procedures for requesting and approving program or system changes. Process changes only after formal approval commensurate with the extent of the changes, through a change coordinator who ensures quality and completeness of requests. Identify, document, test and review all changes related to security controls. Provide timely notification of changes. Update operational and administrative procedures, business continuity plans, and audit trails as applicable to reflect changes.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s16.html#c-16-2-5">S17 §16.2.5</a>; <a class="clause-ref" href="../core4/g3/s16.html#c-16-2">G3 §16.2(e)</a></td>
+  <td class="col-remarks">Covers changes to operating systems, databases and middleware platforms as well as applications. Avoid changes to vendor-supplied packages as far as possible, considering the points in G3 §16.2(e) (Should).</td>
+</tr>
+
+<tr class="item" id="SC-10-023" data-id="SC-10-023" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-10-023" data-tick="SC-10-023" aria-label="Mark item 23">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (no production classified access without Information Owner approval) / Should (program cataloguing via a control unit; at least two generations of releases)</span><span class="id-code">SC-10-023</span></div>
+    <label for="tick-SC-10-023"><span class="row-num">23.</span> Do not permit application development and system support staff to access classified information in production systems unless approval from the Information Owner is obtained. Enforce program cataloguing so that development or maintenance staff cannot introduce any program source or object into the production library or copy from it; such activities should be performed by a control unit. Maintain version control and at least two generations of software releases to facilitate fallback.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s16.html#c-16-2">S17 §16.2.7</a>; <a class="clause-ref" href="../core4/g3/s16.html#c-16-2">G3 §16.2(f)</a></td>
+  <td class="col-remarks">Maintenance and production protection. Refer also to Guidelines on System Maintenance Cycle (G22).</td>
+</tr>
+
+    </tbody>
+  </table>
+</div>
+</section><section class="scenario-sub" id="10-7-decommissioning-source-supported-actions-only"><h2>10.7  Decommissioning (source-supported actions only)</h2><p>S17/G3 Section 16 does not set out a dedicated decommissioning stage. The following items are the related controls from asset management and outsourcing termination.</p>
+<div class="checklist-table-wrap">
+  <table class="checklist-table">
+    <caption>10.7  Decommissioning (source-supported actions only) — checklist items</caption>
+    <thead>
+      <tr>
+        <th scope="col" class="col-tick">Tick</th>
+        <th scope="col" class="col-desc">Description</th>
+        <th scope="col" class="col-clauses">Clauses</th>
+        <th scope="col" class="col-remarks">Remarks</th>
+      </tr>
+    </thead>
+    <tbody>
+
+<tr class="item" id="SC-10-024" data-id="SC-10-024" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-10-024" data-tick="SC-10-024" aria-label="Mark item 24">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-10-024</span></div>
+    <label for="tick-SC-10-024"><span class="row-num">24.</span> When a system or equipment is decommissioned or no longer used, remove all government data and system disks, and completely clear or destroy classified information from storage media before disposal or reuse, in accordance with G3 §10.3(b).</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/s10.html#c-10-2">G3 §10.2(b)</a>; <a class="clause-ref" href="../core4/s17/s10.html#c-10-3-3">S17 §10.3.3</a>; <a class="clause-ref" href="../core4/g3/s10.html#c-10-3">G3 §10.3(b)</a></td>
+  <td class="col-remarks">Section 16 does not set out a dedicated decommissioning stage. These controls are the source-supported decommissioning actions from asset management. See section 4.2.</td>
+</tr>
+
+<tr class="item" id="SC-10-025" data-id="SC-10-025" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-10-025" data-tick="SC-10-025" aria-label="Mark item 25">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-10-025</span></div>
+    <label for="tick-SC-10-025"><span class="row-num">25.</span> At expiry or termination of an outsourced service, ensure all government data in external services or facilities are cleared or destroyed according to government security requirements and the data classification, and that external service provider staff return all government assets in their possession. Define and document the termination process.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s17.html#c-17-2">S17 §17.2.3</a>; <a class="clause-ref" href="../core4/g3/s17.html#c-17-2">G3 §17.2(b)</a></td>
+  <td class="col-remarks">Decommissioning of outsourced services. See also the outsourcing checklist.</td>
+</tr>
+
+<tr class="item" id="SC-10-026" data-id="SC-10-026" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-10-026" data-tick="SC-10-026" aria-label="Mark item 26">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-10-026</span></div>
+    <label for="tick-SC-10-026"><span class="row-num">26.</span> Update the inventory of information systems and hardware and software assets, including Internet-facing services, when a system is withdrawn, and review system classifications if residual or replacement systems remain.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s10.html#c-10-1">S17 §10.1.1</a>; <a class="clause-ref" href="../core4/g3/s10.html#c-10-1">G3 §10.1(a)</a>; <a class="clause-ref" href="../core4/s17/s07.html#c-7-2">S17 §7.2.2</a></td>
+  <td class="col-remarks">Inventory shall be periodically reviewed and kept current. Notify DPO within 30 days of changes to the submitted Tier 2/3 list (G3 Appendix D item 2).</td>
+</tr>
+
+    </tbody>
+  </table>
+</div>
+</section>
 </div>
 <p class="scenario-nav fine"><a href="../scenario-checklists.html">All scenarios</a> · <a href="s09.html">Previous · 9</a> · <a href="s11.html">Next · 11</a></p>
 <p class="copy-notice">copied/distributed with the permission of the Government of the Hong Kong Special Administrative Region of the People's Republic of China. All rights reserved.</p>

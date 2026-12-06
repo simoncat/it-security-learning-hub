@@ -916,6 +916,12 @@ def scenario_count(scenario):
     return len(scenario["items"]) + sum(len(sub["items"]) for sub in scenario["subsections"])
 
 
+def scenario_item_row_number(item):
+    """Local row number from SC-NN-XXX id (sequential within the scenario)."""
+    match = re.search(r"-(\d+)$", item["id"])
+    return int(match.group(1)) if match else item.get("n", 0)
+
+
 def scenario_checklist_item_html(item):
     flag = "1" if item["flag"] else "0"
     badges = (
@@ -927,18 +933,43 @@ def scenario_checklist_item_html(item):
     if obligation.strip().lower() != item["modality"]:
         badges += f' <span class="obligation-detail">{esc(obligation)}</span>'
     clauses = clause_ref_html(item["clauses"], href, esc)
+    row_n = scenario_item_row_number(item)
     return f"""
-<li class="item" id="{esc(item["id"])}" data-id="{esc(item["id"])}" data-modality="{esc(item["modality"])}" data-flag="{flag}">
-  <div class="item-row">
-    <input type="checkbox" id="tick-{esc(item["id"])}" data-tick="{esc(item["id"])}" aria-describedby="note-{esc(item["id"])}">
-    <div>
-      <div class="item-meta">{badges}<span class="id-code">{esc(item["id"])}</span></div>
-      <label for="tick-{esc(item["id"])}">{esc(item["text"])}</label>
-      <p class="item-note clause-line" id="note-{esc(item["id"])}"><strong>Clause references:</strong> {clauses}</p>
-      <p class="item-note"><strong>Applicability / notes:</strong> {esc(item["notes"])}</p>
-    </div>
-  </div>
-</li>
+<tr class="item" id="{esc(item["id"])}" data-id="{esc(item["id"])}" data-modality="{esc(item["modality"])}" data-flag="{flag}">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-{esc(item["id"])}" data-tick="{esc(item["id"])}" aria-label="Mark item {row_n}">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta">{badges}<span class="id-code">{esc(item["id"])}</span></div>
+    <label for="tick-{esc(item["id"])}"><span class="row-num">{row_n}.</span> {esc(item["text"])}</label>
+  </td>
+  <td class="col-clauses clause-line">{clauses}</td>
+  <td class="col-remarks">{esc(item["notes"])}</td>
+</tr>
+"""
+
+
+def scenario_items_table_html(items, caption):
+    if not items:
+        return ""
+    rows = "".join(scenario_checklist_item_html(item) for item in items)
+    return f"""
+<div class="checklist-table-wrap">
+  <table class="checklist-table">
+    <caption>{esc(caption)}</caption>
+    <thead>
+      <tr>
+        <th scope="col" class="col-tick">Tick</th>
+        <th scope="col" class="col-desc">Description</th>
+        <th scope="col" class="col-clauses">Clauses</th>
+        <th scope="col" class="col-remarks">Remarks</th>
+      </tr>
+    </thead>
+    <tbody>
+{rows}
+    </tbody>
+  </table>
+</div>
 """
 
 
@@ -947,16 +978,21 @@ def scenario_body_html(scenario):
     blocks = []
     if scenario["items"]:
         blocks.append(
-            f'<ul class="items">{"".join(scenario_checklist_item_html(item) for item in scenario["items"])}</ul>'
+            scenario_items_table_html(
+                scenario["items"],
+                f"Scenario {scenario['number']} checklist items",
+            )
         )
     for sub in scenario["subsections"]:
         # Source titles already carry hierarchical ids (e.g. 1.1); do not re-number.
         sub_intro = "".join(f"<p>{esc(para)}</p>" for para in sub["intro"])
-        items = "".join(scenario_checklist_item_html(item) for item in sub["items"])
+        table = scenario_items_table_html(
+            sub["items"],
+            f"{sub['title']} — checklist items",
+        )
         blocks.append(
             f'<section class="scenario-sub" id="{esc(sub["id"])}">'
-            f'<h2>{esc(sub["title"])}</h2>{sub_intro}'
-            f'<ul class="items">{items}</ul></section>'
+            f'<h2>{esc(sub["title"])}</h2>{sub_intro}{table}</section>'
         )
     return intro + "".join(blocks)
 
