@@ -111,12 +111,12 @@ def side_groups(rel):
         ("start/new-joiners.html", "New joiners"),
         ("start/current-staff.html", "Current staff"),
         ("core1/index.html", "Decision aids"),
+        ("scenario-checklists.html", "Checklist"),
         ("core2/index.html", "Quizzes"),
         ("core3/index.html", "Q&A"),
         ("core4/index.html", "Source"),
         ("core4/g3/appendix-c.html", "Appendix C"),
         ("gap-template.html", "Gap template"),
-        ("scenario-checklists.html", "Checklist"),
         ("cheatsheets/index.html", "Cheat sheets"),
         ("walkthroughs/index.html", "Walkthroughs"),
         ("glossary.html", "Glossary"),
@@ -295,7 +295,7 @@ def home_page(h, esc, legend, guide):
   <li class="flow-appc">App C<small>Tier 2 and Tier 3 only</small></li>
 </ol>
 {legend}
-<p class="fine">Also: <a href="{h("core4/g3/appendix-c.html")}">Appendix C</a> · <a href="{h("gap-template.html")}">Gap template</a> · <a href="{h("scenario-checklists.html")}">Checklist</a> · <a href="{h("cheatsheets/index.html")}">Cheat sheets</a> · <a href="{h("walkthroughs/index.html")}">Walkthroughs</a></p>
+<p class="fine">Also: <a href="{h("core1/index.html")}">Aids</a> · <a href="{h("scenario-checklists.html")}">Checklist</a> · <a href="{h("core4/g3/appendix-c.html")}">Appendix C</a> · <a href="{h("gap-template.html")}">Gap template</a> · <a href="{h("cheatsheets/index.html")}">Cheat sheets</a> · <a href="{h("walkthroughs/index.html")}">Walkthroughs</a></p>
 """
 
 

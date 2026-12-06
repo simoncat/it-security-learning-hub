@@ -135,6 +135,7 @@ TOP = [
     ("start/new-joiners.html", "New joiners"),
     ("start/current-staff.html", "Current staff"),
     ("core1/index.html", "Aids"),
+    ("scenario-checklists.html", "Checklist"),
     ("core2/index.html", "Quizzes"),
     ("core3/index.html", "Q&A"),
     ("core4/index.html", "Source"),
