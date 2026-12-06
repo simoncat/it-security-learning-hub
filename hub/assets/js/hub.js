@@ -520,6 +520,106 @@
     });
   });
 
+  // Checklist pages: Current-staff-style filters for scenario cards and table rows.
+  (function checklistFilters() {
+    var checklistForm = document.getElementById("checklist-launcher");
+    if (!checklistForm && !document.querySelector("[data-checklist-index]") && !document.querySelector(".scenario-page-body")) {
+      return;
+    }
+    if (checklistForm) {
+      ["role", "sdlc", "need", "tier", "mod"].forEach(function (name) {
+        var field = checklistForm.querySelector('[name="' + name + '"]');
+        if (field && filters[name]) field.value = filters[name];
+      });
+    }
+
+    function listed(values, selected) {
+      if (!selected) return true;
+      if (!values || !values.length) return false;
+      return values.indexOf("all") !== -1 || values.indexOf(selected) !== -1;
+    }
+
+    function tokens(value) {
+      return String(value || "").trim().split(/\s+/).filter(Boolean);
+    }
+
+    function activeFilter() {
+      return !!(filters.role || filters.sdlc || filters.need || filters.tier || filters.mod);
+    }
+
+    function appendFilters(href) {
+      try {
+        var url = new URL(href, location.href);
+        ["role", "sdlc", "need", "tier", "mod"].forEach(function (name) {
+          if (filters[name]) url.searchParams.set(name, filters[name]);
+          else url.searchParams.delete(name);
+        });
+        return url.pathname + url.search + url.hash;
+      } catch (err) {
+        return href;
+      }
+    }
+
+    var readout = document.querySelector("[data-checklist-filter-readout]");
+    var cards = Array.prototype.slice.call(document.querySelectorAll("[data-checklist-index] .checklist-card"));
+    if (cards.length) {
+      var shown = 0;
+      cards.forEach(function (card) {
+        var ok = listed(tokens(card.getAttribute("data-roles")), filters.role)
+          && listed(tokens(card.getAttribute("data-sdlc")), filters.sdlc)
+          && listed(tokens(card.getAttribute("data-needs")), filters.need)
+          && listed(tokens(card.getAttribute("data-tiers")), filters.tier);
+        if (filters.mod) {
+          ok = ok && tokens(card.getAttribute("data-mods")).indexOf(filters.mod) !== -1;
+        }
+        card.hidden = !ok;
+        card.classList.toggle("is-filtered-out", !ok);
+        if (ok) {
+          shown += 1;
+          card.setAttribute("href", appendFilters(card.getAttribute("href")));
+        }
+      });
+      if (readout) {
+        readout.textContent = activeFilter()
+          ? ("Showing " + shown + " of " + cards.length + " scenarios for this filter.")
+          : ("Showing all " + cards.length + " scenarios. Choose filters and Show matches to narrow the list.");
+      }
+    }
+
+    var checklistRoot = document.querySelector("[data-checklist].scenario-page-body");
+    if (checklistRoot) {
+      var rows = Array.prototype.slice.call(checklistRoot.querySelectorAll("tr.item"));
+      var visible = 0;
+      rows.forEach(function (row) {
+        var ok = true;
+        if (filters.mod && row.getAttribute("data-modality") !== filters.mod) ok = false;
+        // Tier 1: hide Appendix C-only extras. Tier 2/3 and unset: keep all rows.
+        if (filters.tier === "1" && row.getAttribute("data-flag") === "1") ok = false;
+        row.hidden = !ok;
+        row.classList.toggle("is-filtered-out", !ok);
+        if (ok) visible += 1;
+      });
+      if (readout) {
+        readout.textContent = activeFilter()
+          ? ("Showing " + visible + " of " + rows.length + " items for this filter. Tier 1 hides Appendix C extras.")
+          : ("Showing all " + rows.length + " items. Choose filters and Show matches to narrow the table.");
+      }
+      // Hide empty subsection tables when every row is filtered out.
+      checklistRoot.querySelectorAll(".checklist-table-wrap").forEach(function (wrap) {
+        var any = wrap.querySelector("tr.item:not([hidden])");
+        wrap.hidden = !any;
+        var section = wrap.closest(".scenario-sub");
+        if (section) section.hidden = !any;
+      });
+    }
+
+    document.querySelectorAll(".scenario-nav a, a[href*='scenario-checklists']").forEach(function (link) {
+      var href = link.getAttribute("href");
+      if (!href || href.indexOf("scenario-checklists") === -1) return;
+      link.setAttribute("href", appendFilters(href));
+    });
+  })();
+
   var launcherNode = document.getElementById("launcher-data");
   var launcherRoot = document.getElementById("launcher-results");
   if (launcherNode && launcherRoot) {
@@ -532,13 +632,12 @@
     }
     var cssHref = document.querySelector('link[rel="stylesheet"]').getAttribute("href") || "";
     var prefix = cssHref.replace(/assets\/css\/hub\.css.*$/, "");
-    var form = document.getElementById("staff-launcher");
-    if (form) {
+    document.querySelectorAll("form.launcher").forEach(function (form) {
       ["role", "sdlc", "need", "tier", "mod"].forEach(function (name) {
         var field = form.querySelector('[name="' + name + '"]');
         if (field && filters[name]) field.value = filters[name];
       });
-    }
+    });
     function listed(values, selected) {
       if (!selected) return true;
       if (!values || !values.length) return false;

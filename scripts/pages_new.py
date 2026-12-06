@@ -142,10 +142,11 @@ def option_list(pairs, blank, selected=""):
     return "".join(bits)
 
 
-def launcher_form(h, include_tier=True):
+def launcher_form(h, include_tier=True, action=None, form_id="staff-launcher"):
     role_opts = option_list(ROLES, "Any role")
     sdlc_opts = option_list(SDLC, "Any stage")
     need_opts = option_list(NEEDS, "Any need")
+    target = action if action is not None else h("start/current-staff.html")
     tier = ""
     if include_tier:
         tier = """
@@ -166,7 +167,7 @@ def launcher_form(h, include_tier=True):
           </select>
         </label>"""
     return f"""
-<form class="launcher" id="staff-launcher" action="{h("start/current-staff.html")}" method="get">
+<form class="launcher" id="{form_id}" action="{target}" method="get">
   <div class="filter-grid">
     <label>Role
       <select name="role">{role_opts}</select>

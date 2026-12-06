@@ -39,6 +39,7 @@ from pages_new import (
     gov_page,
     home_page,
     hub_glossary_terms,
+    launcher_form,
     load_infosec_glossary,
     need_index,
     new_joiners_page,
@@ -997,30 +998,65 @@ def scenario_body_html(scenario):
     return intro + "".join(blocks)
 
 
+def scenario_filter_query(scenario):
+    """Build query string that preserves filters when opening a scenario page."""
+    # Links keep current page query via JS; href itself is the page path.
+    return href(scenario["file"])
+
+
+def scenario_card_attrs(scenario):
+    roles = " ".join(scenario.get("roles") or ["all"])
+    sdlc = " ".join(scenario.get("sdlc") or ["all"])
+    needs = " ".join(scenario.get("needs") or [])
+    tiers = " ".join(scenario.get("tiers") or ["1", "2", "3"])
+    mods = sorted({item["modality"] for item in scenario["items"]} | {
+        item["modality"] for sub in scenario["subsections"] for item in sub["items"]
+    })
+    has_appc = any(item["flag"] for item in scenario["items"]) or any(
+        item["flag"] for sub in scenario["subsections"] for item in sub["items"]
+    )
+    return (
+        f'data-roles="{esc(roles)}" data-sdlc="{esc(sdlc)}" data-needs="{esc(needs)}" '
+        f'data-tiers="{esc(tiers)}" data-mods="{esc(" ".join(mods))}" '
+        f'data-appc="{"1" if has_appc else "0"}"'
+    )
+
+
 def scenario_checklists_index_main():
     data = parse_checklist()
     cards = []
     for scenario in data["scenarios"]:
         count = scenario_count(scenario)
         cards.append(
-            f'<a class="info-card" href="{href(scenario["file"])}">'
+            f'<a class="info-card checklist-card" href="{scenario_filter_query(scenario)}" '
+            f'{scenario_card_attrs(scenario)} data-scenario="{scenario["number"]}">'
             f'<h3><span class="scenario-num">{scenario["number"]}</span> {esc(scenario["title"])}</h3>'
             f'<p>{count} checklist items</p></a>'
         )
+    form = launcher_form(
+        href,
+        include_tier=True,
+        action=href(CHECKLIST_INDEX),
+        form_id="checklist-launcher",
+    )
     return f"""
 <h1>Checklist</h1>
 <p class="lede">Scenario-based IT Security Checklists — {data["total"]} checkbox items across 14 scenarios, derived from Baseline IT Security Policy [S17] Version 8.2 and IT Security Guidelines [G3] Version 10.2 (April 2025), Digital Policy Office, HKSAR Government. Document date: 2 December 2026 (Hong Kong Time, UTC+8).</p>
 <p class="copy-notice">{esc(data["permission"])}</p>
 <p class="copy-notice"><strong>{esc(data["prevails"])}</strong></p>
-<p>Use the Word file as the working, printable checklist. Open a scenario page to browse controls with clause deep-links into hub Source pages where those pages exist. Appendix A/B/D wording stays in the official PDFs. The markdown file is the review mirror.</p>
+<p>Use the Word file as the working, printable checklist. Filter by role, lifecycle stage, need, tier, and modality — the same pattern as Current staff — then open a scenario page. Clause references deep-link into hub Source pages where those pages exist. Appendix A/B/D wording stays in the official PDFs.</p>
 <div class="toolbar no-print download-toolbar">
   <a class="btn btn-primary" href="{href(data["docx"])}" download>Download Word checklist (.docx)</a>
   <a class="btn btn-ghost" href="{href(data["md"])}" download>Download markdown mirror (.md)</a>
 </div>
 {legend_html()}
+{form}
+<p class="fine" data-checklist-filter-readout></p>
 <h2>Scenarios</h2>
 <p class="fine">{len(data["scenarios"])} scenarios · {data["total"]} items. Each card opens one scenario checklist.</p>
-<div class="card-grid checklist-index">{"".join(cards)}</div>
+<div class="card-grid checklist-index" data-checklist-index>
+{"".join(cards)}
+</div>
 <p class="copy-notice">{esc(data["permission"])}</p>
 <p class="copy-notice"><strong>{esc(data["prevails"])}</strong></p>
 <p class="fine">Also: <a href="{href("core1/index.html")}">Aids</a> · <a href="{href("gap-template.html")}">Gap template</a> · <a href="{href("cheatsheets/index.html")}">Cheat sheets</a> · <a href="{href("core4/g3/appendix-c.html")}">Appendix C</a></p>
@@ -1037,6 +1073,12 @@ def scenario_checklist_page_main(scenario, scenarios, meta):
         nav_bits.append(f'<a href="{href(prev_s["file"])}">Previous · {prev_s["number"]}</a>')
     if next_s:
         nav_bits.append(f'<a href="{href(next_s["file"])}">Next · {next_s["number"]}</a>')
+    form = launcher_form(
+        href,
+        include_tier=True,
+        action=href(scenario["file"]),
+        form_id="checklist-launcher",
+    )
     return f"""
 <h1><span class="scenario-num">{number}</span> {esc(scenario["title"])}</h1>
 <p class="lede">Scenario {number} of 14 · {count} checklist items. Derived from S17 v8.2 and G3 v10.2 (April 2025). Document date: 2 December 2026 (Hong Kong Time, UTC+8).</p>
@@ -1046,10 +1088,12 @@ def scenario_checklist_page_main(scenario, scenarios, meta):
   <a class="btn btn-primary" href="{href(meta["docx"])}" download>Download Word checklist (.docx)</a>
   <a class="btn btn-ghost" href="{href(meta["md"])}" download>Download markdown mirror (.md)</a>
 </div>
+{form}
+<p class="fine" data-checklist-filter-readout></p>
 {toolbar("Print this scenario")}
 {legend_html()}
 <p class="scenario-nav fine">{" · ".join(nav_bits)}</p>
-<div data-checklist class="scenario-page-body">
+<div data-checklist class="scenario-page-body" {scenario_card_attrs(scenario)} data-scenario="{number}">
 {scenario_body_html(scenario)}
 </div>
 <p class="scenario-nav fine">{" · ".join(nav_bits)}</p>

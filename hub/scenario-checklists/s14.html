@@ -9,9 +9,9 @@
   <title>14. Compliance, legal and contractual requirements, and security reviews · HKSARG IT Security Learning Hub</title>
   <meta name="description" content="14. Compliance, legal and contractual requirements, and security reviews. Static learning aid for S17 v8.2 and G3 v10.2.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e2744'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='11' fill='white' font-family='Arial' font-weight='700'%3EGS%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="../assets/css/hub.css?v=2c8cb0c09a">
+  <link rel="stylesheet" href="../assets/css/hub.css?v=acdfe6c7ee">
 </head>
-<body data-page-id="P-CHECKLIST-14" data-page="P-CHECKLIST-14" data-hub-build="72ed42272c06" data-source-sections="S17/G3 scenario 14" data-last-reviewed="2026-10-26" data-owner-role="Hub Content Owner" data-glossary-page="../glossary.html" data-search-root="../">
+<body data-page-id="P-CHECKLIST-14" data-page="P-CHECKLIST-14" data-hub-build="e3edd9cf4756" data-source-sections="S17/G3 scenario 14" data-last-reviewed="2026-10-26" data-owner-role="Hub Content Owner" data-glossary-page="../glossary.html" data-search-root="../">
   <a class="skip" href="#main">Skip to content</a>
   <header class="mast">
     <div class="mast-inner">
@@ -59,6 +59,41 @@
   <a class="btn btn-ghost" href="../assets/downloads/G3-S17-Scenario-Checklists.md" download>Download markdown mirror (.md)</a>
 </div>
 
+<form class="launcher" id="checklist-launcher" action="s14.html" method="get">
+  <div class="filter-grid">
+    <label>Role
+      <select name="role"><option value="">Any role</option><option value="1">Elevated end user</option><option value="2">System / LAN administrator</option><option value="3">Application developer</option><option value="4">IT security administrator / unit</option><option value="5">Management support</option></select>
+    </label>
+    <label>SDLC stage
+      <select name="sdlc"><option value="">Any stage</option><option value="01">Project initiation</option><option value="02">Design</option><option value="03">Procurement</option><option value="04">Build/Implementation</option><option value="05">Testing</option><option value="06">Go-live</option><option value="07">Operations</option><option value="08">Change</option><option value="09">Decommissioning</option></select>
+    </label>
+    <label>Need
+      <select name="need"><option value="">Any need</option><option value="incident">I need to report a possible incident</option><option value="access">I need to grant, change, or remove access</option><option value="privileged">I need privileged access or an admin account</option><option value="mfa">I need to know if MFA applies</option><option value="patch">I need to patch or handle a vulnerability</option><option value="backup">I need a backup or restore answer</option><option value="sra">I need a security risk assessment, scan, or test</option><option value="tier">I need to know the tier or whether App C applies</option><option value="classify">I need to classify, label, or dispose of information</option><option value="email">I need to send or store information</option><option value="device">I need to use a device, USB, or remote access</option><option value="vendor">I need a vendor, outsourcing, or cloud answer</option><option value="design">I need a security requirement or design note</option><option value="procure">I need to buy or contract a system</option><option value="change">I need to change a live system</option><option value="retire">I need to retire a system or wipe media</option><option value="training">I need joiner, mover, or leaver steps</option><option value="crypto">I need to protect data in transit or at rest</option></select>
+    </label>
+    
+        <label>Tier
+          <select name="tier">
+            <option value="">Any tier</option>
+            <option value="1">Tier 1</option>
+            <option value="2">Tier 2</option>
+            <option value="3">Tier 3</option>
+          </select>
+        </label>
+        <label>Modality
+          <select name="mod">
+            <option value="">Any modality</option>
+            <option value="shall">Shall</option>
+            <option value="should">Should</option>
+            <option value="may">May</option>
+          </select>
+        </label>
+  </div>
+  <p><button class="btn btn-primary" type="submit">Show matches</button></p>
+  <p class="fine">The filter stays in the page link. Nothing is sent to a server.</p>
+</form>
+
+<p class="fine" data-checklist-filter-readout></p>
+
 <div class="toolbar no-print">
   <button type="button" class="btn btn-ghost" data-filter="all" aria-pressed="true">All items</button>
   <button type="button" class="btn btn-ghost" data-filter="flag" aria-pressed="false">Show only App C items</button>
@@ -84,7 +119,7 @@
 </details>
 
 <p class="scenario-nav fine"><a href="../scenario-checklists.html">All scenarios</a> · <a href="s13.html">Previous · 13</a></p>
-<div data-checklist class="scenario-page-body">
+<div data-checklist class="scenario-page-body" data-roles="3 4 5" data-sdlc="01 05 06 08" data-needs="sra classify" data-tiers="1 2 3" data-mods="shall should" data-appc="0" data-scenario="14">
 <p>Use this checklist for legal, regulatory and contractual compliance (including copyright and personal data), evidence of compliance, security risk assessments, privacy impact assessments, security audits, technical compliance reviews, and the government Information Security Compliance Monitoring and Audit Mechanism in G3 Appendix D. Additional Tier 2 and Tier 3 assessment and submission requirements are in sections 1.2 and 1.3.</p><section class="scenario-sub" id="14-1-legal-contractual-and-data-protection-requirements"><h2>14.1  Legal, contractual and data-protection requirements</h2>
 <div class="checklist-table-wrap">
   <table class="checklist-table">
@@ -383,7 +418,7 @@
       </div>
     </div>
   </div>
-  <script src="../assets/js/hub.js?v=c4dbd3db90"></script>
+  <script src="../assets/js/hub.js?v=ccdbcdeb93"></script>
 <script src="../assets/js/hub-search-data.js?v=d78d88c3cb"></script>
 <script src="../assets/js/hub-search.js?v=7b2f4ec58e"></script>
 <script src="../assets/js/source-search-data.js?v=99f5ed8594"></script>

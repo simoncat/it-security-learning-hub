@@ -837,6 +837,12 @@ h1 .scenario-num {
 .is-filtered-shall tr.item[data-modality="may"] {
   display: none;
 }
+.checklist-card[hidden],
+.checklist-table-wrap[hidden],
+.scenario-sub[hidden],
+tr.item[hidden] {
+  display: none !important;
+}
 @media (max-width: 720px) {
   .checklist-table { table-layout: auto; }
   .checklist-table .col-desc,

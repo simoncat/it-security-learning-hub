@@ -36,6 +36,95 @@ SCENARIO_COUNTS = (
     (14, "Compliance, legal and contractual requirements, and security reviews", 16),
 )
 
+# Filter facets for Current-staff-style launcher matching (roles / SDLC / needs / tiers).
+# Used only for discovery filtering — does not change checklist wording.
+SCENARIO_FILTERS = {
+    1: {
+        "roles": ["all"],
+        "sdlc": ["01", "02", "06", "08"],
+        "needs": ["tier", "classify", "account"],
+        "tiers": ["1", "2", "3"],
+    },
+    2: {
+        "roles": ["all"],
+        "sdlc": ["all"],
+        "needs": ["account", "training"],
+        "tiers": ["1", "2", "3"],
+    },
+    3: {
+        "roles": ["all"],
+        "sdlc": ["all"],
+        "needs": ["training", "access"],
+        "tiers": ["1", "2", "3"],
+    },
+    4: {
+        "roles": ["all"],
+        "sdlc": ["01", "04", "07", "09"],
+        "needs": ["classify", "retire", "device"],
+        "tiers": ["1", "2", "3"],
+    },
+    5: {
+        "roles": ["1", "2", "4"],
+        "sdlc": ["all"],
+        "needs": ["access", "privileged", "mfa", "device"],
+        "tiers": ["1", "2", "3"],
+    },
+    6: {
+        "roles": ["2", "3", "4"],
+        "sdlc": ["02", "04", "07"],
+        "needs": ["crypto", "email"],
+        "tiers": ["1", "2", "3"],
+    },
+    7: {
+        "roles": ["all"],
+        "sdlc": ["all"],
+        "needs": ["device", "classify"],
+        "tiers": ["1", "2", "3"],
+    },
+    8: {
+        "roles": ["2", "4", "5"],
+        "sdlc": ["06", "07", "08"],
+        "needs": ["patch", "backup"],
+        "tiers": ["1", "2", "3"],
+    },
+    9: {
+        "roles": ["all"],
+        "sdlc": ["02", "04", "07"],
+        "needs": ["email", "classify", "device", "design"],
+        "tiers": ["1", "2", "3"],
+    },
+    10: {
+        "roles": ["2", "3", "4", "5"],
+        "sdlc": ["01", "02", "03", "04", "05", "06", "08"],
+        "needs": ["design", "sra", "change"],
+        "tiers": ["1", "2", "3"],
+    },
+    11: {
+        "roles": ["2", "3", "4", "5"],
+        "sdlc": ["03", "07", "09"],
+        "needs": ["vendor", "procure"],
+        "tiers": ["1", "2", "3"],
+    },
+    12: {
+        "roles": ["all"],
+        "sdlc": ["all"],
+        "needs": ["incident"],
+        "tiers": ["1", "2", "3"],
+    },
+    13: {
+        "roles": ["2", "4", "5"],
+        "sdlc": ["01", "07"],
+        "needs": ["backup", "tier"],
+        "tiers": ["1", "2", "3"],
+    },
+    14: {
+        "roles": ["3", "4", "5"],
+        "sdlc": ["01", "05", "06", "08"],
+        "needs": ["sra", "classify"],
+        "tiers": ["1", "2", "3"],
+    },
+}
+
 PERMISSION = (
     "copied/distributed with the permission of the Government of the Hong Kong "
     "Special Administrative Region of the People's Republic of China. All rights reserved."
@@ -321,6 +410,12 @@ def parse_checklist(md: str | None = None) -> dict:
                 scenarios.append(current)
             number = int(h.group(1))
             title = h.group(2).strip()
+            facets = SCENARIO_FILTERS.get(number, {
+                "roles": ["all"],
+                "sdlc": ["all"],
+                "needs": [],
+                "tiers": ["1", "2", "3"],
+            })
             current = {
                 "number": number,
                 "title": title,
@@ -330,6 +425,10 @@ def parse_checklist(md: str | None = None) -> dict:
                 "subsections": [],
                 "items": [],
                 "_local_n": 0,
+                "roles": list(facets["roles"]),
+                "sdlc": list(facets["sdlc"]),
+                "needs": list(facets["needs"]),
+                "tiers": list(facets["tiers"]),
             }
             pending_intro = []
             subsection = None
