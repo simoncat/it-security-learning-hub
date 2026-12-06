@@ -745,11 +745,13 @@ main p { margin: 0.4rem 0 0.7rem; }
   font: inherit;
   cursor: pointer;
 }
-.btn, button.btn {
+.btn, button.btn, a.btn {
   border: 0;
   border-radius: 0.5rem;
   padding: 0.55rem 0.85rem;
   font-weight: 700;
+  text-decoration: none;
+  display: inline-block;
 }
 .btn-primary { background: var(--navy); color: #fff; }
 .btn-primary:hover { background: #123257; }
@@ -758,6 +760,45 @@ main p { margin: 0.4rem 0 0.7rem; }
   color: var(--navy);
   border: 1px solid var(--line);
 }
+.obligation-detail {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--navy);
+  background: #e8eef6;
+  border-radius: 0.35rem;
+  padding: 0.08rem 0.45rem;
+  max-width: 100%;
+}
+.scenario-toc {
+  margin: 0.55rem 0 0;
+  padding-left: 1.2rem;
+}
+.scenario-toc li { margin: 0.25rem 0; }
+.scenario-block {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  margin: 0.9rem 0;
+  padding: 0.85rem 0.95rem 1rem;
+}
+.scenario-block > h2 { margin-top: 0; }
+.scenario-sub { margin: 1rem 0 0.4rem; }
+.scenario-sub > h3 { margin-bottom: 0.35rem; }
+a.clause-ref {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 0.12em;
+  font-weight: 600;
+}
+a.clause-ref:hover { color: var(--navy); }
+.clause-ref-external {
+  color: var(--ink);
+  font-weight: 600;
+  border-bottom: 1px dotted var(--line);
+}
+.clause-pair { white-space: normal; }
+.clause-line { line-height: 1.55; }
 .toolbar {
   display: flex;
   flex-wrap: wrap;

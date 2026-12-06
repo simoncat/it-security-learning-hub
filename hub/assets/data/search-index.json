@@ -545,6 +545,11 @@
     "id": "P-GAP"
   },
   {
+    "href": "scenario-checklists.html",
+    "title": "Checklist",
+    "id": "P-SCENARIO-CHECKLISTS"
+  },
+  {
     "href": "cheatsheets/index.html",
     "title": "Cheat sheets",
     "id": "P-CHEAT-INDEX"

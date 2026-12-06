@@ -27,6 +27,7 @@ Or open `hub/index.html` directly. Links are relative. Core journeys do not call
 - S17 and G3 section pages, plus an Appendix C map
 - Role paths, nine stage packs, cheat sheets, and walkthroughs
 - Who-to-call card and gap template
+- Scenario-based IT Security Checklists (printable Word + hub page; 301 items / 14 scenarios)
 
 Optional ticks are stored in `localStorage` for that page. They are disposable and are not a sign-off.
 

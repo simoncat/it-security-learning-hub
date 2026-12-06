@@ -116,6 +116,7 @@ def side_groups(rel):
         ("core4/index.html", "Source"),
         ("core4/g3/appendix-c.html", "Appendix C"),
         ("gap-template.html", "Gap template"),
+        ("scenario-checklists.html", "Checklist"),
         ("cheatsheets/index.html", "Cheat sheets"),
         ("walkthroughs/index.html", "Walkthroughs"),
         ("glossary.html", "Glossary"),
@@ -294,7 +295,7 @@ def home_page(h, esc, legend, guide):
   <li class="flow-appc">App C<small>Tier 2 and Tier 3 only</small></li>
 </ol>
 {legend}
-<p class="fine">Also: <a href="{h("core4/g3/appendix-c.html")}">Appendix C</a> · <a href="{h("gap-template.html")}">Gap template</a> · <a href="{h("cheatsheets/index.html")}">Cheat sheets</a> · <a href="{h("walkthroughs/index.html")}">Walkthroughs</a></p>
+<p class="fine">Also: <a href="{h("core4/g3/appendix-c.html")}">Appendix C</a> · <a href="{h("gap-template.html")}">Gap template</a> · <a href="{h("scenario-checklists.html")}">Checklist</a> · <a href="{h("cheatsheets/index.html")}">Cheat sheets</a> · <a href="{h("walkthroughs/index.html")}">Walkthroughs</a></p>
 """
 
 
@@ -336,6 +337,7 @@ def new_joiners_page(h, esc, legend, guide):
         ("NJ7", "Apply (optional)", "Close a gap or finish one walkthrough.", [
             ("path/apply.html", "Apply"),
             ("gap-template.html", "Gap template"),
+            ("scenario-checklists.html", "Checklist"),
         ]),
     ]
     blocks = []
@@ -580,6 +582,10 @@ def core1_index(h, esc):
             )
         html.append(f"<h2>{esc(name)}</h2><div class=\"card-grid\">{''.join(cards)}</div>")
     html.append(f'<h2>By need</h2><p><a href="{h("core1/by-need.html")}">Open the “I need to…” index</a></p>')
+    html.append(
+        f'<h2>Printable checklists</h2>'
+        f'<p><a href="{h("scenario-checklists.html")}">Checklist</a> — 301 scenario-based S17/G3 controls with clause deep-links, plus Word download.</p>'
+    )
     return f"""
 <h1>Decision aids</h1>
 <p class="lede">One-glance answers. Each card states relevance, applicability, prerequisites, modality, and a section-level cite, and it links to the source text. Shall is listed first on every page.</p>
