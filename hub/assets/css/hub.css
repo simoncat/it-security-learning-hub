@@ -818,7 +818,7 @@ h1 .scenario-num {
 }
 .checklist-table .col-desc { width: 42%; }
 .checklist-table .col-clauses { width: 26%; }
-.checklist-table .col-remarks { width: 26%; color: var(--muted); font-size: 0.92rem; }
+.checklist-table .col-remarks { width: 26%; font-size: 0.92rem; }
 .checklist-table .row-num {
   font-variant-numeric: tabular-nums;
   font-weight: 700;
