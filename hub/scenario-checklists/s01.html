@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light">
+  <title>1. Baseline controls by system tier and data sensitivity · HKSARG IT Security Learning Hub</title>
+  <meta name="description" content="1. Baseline controls by system tier and data sensitivity. Static learning aid for S17 v8.2 and G3 v10.2.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e2744'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='11' fill='white' font-family='Arial' font-weight='700'%3EGS%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../assets/css/hub.css?v=d4d09d9a7a">
+</head>
+<body data-page-id="P-CHECKLIST-01" data-page="P-CHECKLIST-01" data-hub-build="2426be7439cd" data-source-sections="S17/G3 scenario 1" data-last-reviewed="2026-10-26" data-owner-role="Hub Content Owner" data-glossary-page="../glossary.html" data-search-root="../">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <div class="mast-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">GS</span>
+        <span>
+          <strong>HKSARG IT Security Learning Hub</strong>
+          <small>S17 + G3</small>
+        </span>
+      </a>
+    </div>
+  </header>
+  <div class="version" role="note">Hub v0.1-MVP · Content aligned to S17 v8.2 / G3 v10.2 · Last reviewed: 2026-10-26</div>
+  <nav class="topnav" aria-label="Primary">
+    <div class="topnav-inner">
+      <div class="topnav-links"><a href="../index.html">Home</a><a href="../spine.html">Overview</a><a href="../start/new-joiners.html">New joiners</a><a href="../start/current-staff.html">Current staff</a><a href="../core1/index.html">Aids</a><a href="../scenario-checklists.html">Checklist</a><a href="../core2/index.html">Quizzes</a><a href="../core3/index.html">Q&amp;A</a><a href="../core4/index.html">Source</a><a href="../glossary.html">Glossary</a></div>
+      <div class="topnav-actions no-print">
+        <button type="button" class="topnav-progress-trigger" data-progress-open aria-haspopup="dialog" aria-controls="hub-progress-modal">
+          Export progress
+        </button>
+        <div class="topnav-search">
+          <button type="button" class="topnav-search-trigger" data-hub-search-open aria-haspopup="dialog" aria-controls="hub-search-modal">
+            <span class="topnav-search-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" focusable="false" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="2"></circle><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></span>
+            <span class="topnav-search-label">Search</span>
+            <kbd class="topnav-search-kbd" data-search-shortcut-hint aria-hidden="true">Ctrl+K</kbd>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <nav class="crumb" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../scenario-checklists.html">Checklist</a></li><li aria-current="page">Scenario 1</li></ol></nav>
+  <div class="shell">
+    <details class="sidenav" open>
+      <summary>On this hub</summary>
+      <nav aria-label="Section"><p class="nav-label">Checklist</p><a href="../scenario-checklists.html">All scenarios</a><a href="s01.html" aria-current="page">1. Baseline controls by system tier and da…</a><a href="s02.html">2. Governance, roles and management respon…</a><a href="s03.html">3. Human resource security — joiner, durin…</a><a href="s04.html">4. Asset management and storage media hand…</a><a href="s05.html">5. Access control, including privileged ac…</a><a href="s06.html">6. Cryptographic controls</a><a href="s07.html">7. Physical and environmental security</a><a href="s08.html">8. Operations security</a><a href="s09.html">9. Communications security, network securi…</a><a href="s10.html">10. Security in the system development life…</a><a href="s11.html">11. Outsourcing, vendor compliance and clou…</a><a href="s12.html">12. Incident response and security incident…</a><a href="s13.html">13. Business continuity and resilience</a><a href="s14.html">14. Compliance, legal and contractual requi…</a></nav>
+    </details>
+    <main id="main">
+      
+<h1><span class="scenario-num">1</span> Baseline controls by system tier and data sensitivity</h1>
+<p class="lede">Scenario 1 of 14 · 55 checklist items. Derived from S17 v8.2 and G3 v10.2 (April 2025). Document date: 2 December 2026 (Hong Kong Time, UTC+8).</p>
+<p class="copy-notice">copied/distributed with the permission of the Government of the Hong Kong Special Administrative Region of the People's Republic of China. All rights reserved.</p>
+<p class="copy-notice"><strong>Checklist wording is a practical derivation for internal use. The official S17/G3 text prevails in case of conflict.</strong></p>
+<div class="toolbar no-print download-toolbar">
+  <a class="btn btn-primary" href="../assets/downloads/G3-S17-Scenario-Checklists.docx" download>Download Word checklist (.docx)</a>
+  <a class="btn btn-ghost" href="../assets/downloads/G3-S17-Scenario-Checklists.md" download>Download markdown mirror (.md)</a>
+</div>
+
+<form class="launcher" id="checklist-launcher" action="s01.html" method="get">
+  <div class="filter-grid">
+    <label>Role
+      <select name="role"><option value="">Any role</option><option value="1">Elevated end user</option><option value="2">System / LAN administrator</option><option value="3">Application developer</option><option value="4">IT security administrator / unit</option><option value="5">Management support</option></select>
+    </label>
+    <label>SDLC stage
+      <select name="sdlc"><option value="">Any stage</option><option value="01">Project initiation</option><option value="02">Design</option><option value="03">Procurement</option><option value="04">Build/Implementation</option><option value="05">Testing</option><option value="06">Go-live</option><option value="07">Operations</option><option value="08">Change</option><option value="09">Decommissioning</option></select>
+    </label>
+    <label>Need
+      <select name="need"><option value="">Any need</option><option value="incident">I need to report a possible incident</option><option value="access">I need to grant, change, or remove access</option><option value="privileged">I need privileged access or an admin account</option><option value="mfa">I need to know if MFA applies</option><option value="patch">I need to patch or handle a vulnerability</option><option value="backup">I need a backup or restore answer</option><option value="sra">I need a security risk assessment, scan, or test</option><option value="tier">I need to know the tier or whether App C applies</option><option value="classify">I need to classify, label, or dispose of information</option><option value="email">I need to send or store information</option><option value="device">I need to use a device, USB, or remote access</option><option value="vendor">I need a vendor, outsourcing, or cloud answer</option><option value="design">I need a security requirement or design note</option><option value="procure">I need to buy or contract a system</option><option value="change">I need to change a live system</option><option value="retire">I need to retire a system or wipe media</option><option value="training">I need joiner, mover, or leaver steps</option><option value="crypto">I need to protect data in transit or at rest</option></select>
+    </label>
+    
+        <label>Tier
+          <select name="tier">
+            <option value="">Any tier</option>
+            <option value="1">Tier 1</option>
+            <option value="2">Tier 2</option>
+            <option value="3">Tier 3</option>
+          </select>
+        </label>
+        <label>Modality
+          <select name="mod">
+            <option value="">Any modality</option>
+            <option value="shall">Shall</option>
+            <option value="should">Should</option>
+            <option value="may">May</option>
+          </select>
+        </label>
+  </div>
+  <p><button class="btn btn-primary" type="submit">Show matches</button></p>
+  <p class="fine">The filter stays in the page link. Nothing is sent to a server.</p>
+</form>
+
+<p class="fine" data-checklist-filter-readout></p>
+
+<div class="toolbar no-print">
+  <button type="button" class="btn btn-ghost" data-filter="all" aria-pressed="true">All items</button>
+  <button type="button" class="btn btn-ghost" data-filter="flag" aria-pressed="false">Show only App C items</button>
+  <button type="button" class="btn btn-ghost" data-filter="shall" aria-pressed="false">Shall only</button>
+  <button type="button" class="btn btn-ghost" data-action="expand" data-open="true">Expand sections</button>
+  <button type="button" class="btn btn-ghost" data-action="expand" data-open="false">Collapse sections</button>
+  <button type="button" class="btn btn-primary" data-action="print">Print this scenario</button>
+  <button type="button" class="btn btn-ghost" data-action="clear-ticks">Clear ticks in this browser</button>
+</div>
+<p class="storage-note">Optional self-progress. Stored only in this browser.</p>
+<p data-progress-readout></p>
+
+
+<details class="legend-bar" open>
+  <summary>Legend</summary>
+  <div class="legend-row">
+    <span><span class="badge badge-shall">Shall</span> mandatory — must do</span>
+    <span><span class="badge badge-should">Should</span> best practice — implement whenever possible</span>
+    <span><span class="badge badge-may">May</span> desirable best practice</span>
+    <span><span class="badge badge-appc">App C</span> extra controls for Tier 2 or Tier 3. Tier 3 includes every Tier 2 control.</span>
+    <span class="plain">Checkbox = optional self-progress tick. Stored only in this browser.</span>
+  </div>
+</details>
+
+<p class="scenario-nav fine"><a href="../scenario-checklists.html">All scenarios</a> · <a href="s02.html">Next · 2</a></p>
+<div data-checklist class="scenario-page-body" data-roles="all" data-sdlc="01 02 06 08" data-needs="tier classify account" data-tiers="1 2 3" data-mods="shall should" data-appc="1" data-scenario="1">
+<p>Use this section first to classify the information system and the information it handles, to apply classified protection of IT security, and to identify additional or varying controls. S17 and G3 define three system classifications — Tier 1, Tier 2 and Tier 3 Information Systems — and treat Classified Information as the categories classified in accordance with the Security Regulations. The official labels used in S17/G3 are RESTRICTED, CONFIDENTIAL, higher than CONFIDENTIAL, and information without any security classification. Later scenario checklists contain the baseline operational controls; this section captures the classification process, the additional Appendix C controls for Tier 2 and Tier 3, and the cross-cutting sensitivity rules so those later checklists need not repeat the full matrix.</p><section class="scenario-sub" id="1-1-system-classification-and-classified-protection"><h2>1.1  System classification and classified protection</h2><p>All information systems, including infrastructure facilities and departmental shared IT services and regardless of funding source, must be classified and protected according to their system classification. Ordinary (baseline) mandatory requirements in S17 and G3 apply to all systems. Tier 2 and Tier 3 systems shall additionally adopt the more stringent controls in G3 Appendix C. Appendix C states that the security controls for Tier 2 information systems shall also be adopted by Tier 3 information systems. Guidance on assessing Tier 2 and Tier 3 is in G3 Appendix B; the official definitions are in S17/G3 §4.1.</p>
+<div class="checklist-table-wrap">
+  <table class="checklist-table">
+    <caption>1.1  System classification and classified protection — checklist items</caption>
+    <thead>
+      <tr>
+        <th scope="col" class="col-tick">Tick</th>
+        <th scope="col" class="col-desc">Description</th>
+        <th scope="col" class="col-clauses">Clauses</th>
+        <th scope="col" class="col-remarks">Remarks</th>
+      </tr>
+    </thead>
+    <tbody>
+
+<tr class="item" id="SC-01-001" data-id="SC-01-001" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-01-001" data-tick="SC-01-001" aria-label="Mark item 1">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-01-001</span></div>
+    <label for="tick-SC-01-001"><span class="row-num">1.</span> Adopt a risk-based approach to information security so that confidentiality, integrity and availability of information assets and all other security aspects of information systems under the B/D’s control, including outsourced systems, are assured, and monitor compliance with security policies and guidelines by staff and contractors.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s07.html#c-7-2">S17 §7.2.1</a>; <a class="clause-ref" href="../core4/g3/s07.html#c-7-2">G3 §7.2(a)</a></td>
+  <td class="col-remarks">Applies to all information systems under the B/D’s control, including outsourced systems.</td>
+</tr>
+
+<tr class="item" id="SC-01-002" data-id="SC-01-002" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-01-002" data-tick="SC-01-002" aria-label="Mark item 2">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-01-002</span></div>
+    <label for="tick-SC-01-002"><span class="row-num">2.</span> Adopt classified protection of IT security: assess the classifications of all information systems (including infrastructure facilities and departmental shared IT services), regardless of funding source, and implement tiered security controls according to the system classifications (Tier 1, Tier 2 and Tier 3 Information Systems).</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s07.html#c-7-2">S17 §7.2.2</a>; <a class="clause-ref" href="../core4/g3/s07.html#c-7-2">G3 §7.2(b)</a></td>
+  <td class="col-remarks">System classifications must align with business objectives across the entire system life cycle.</td>
+</tr>
+
+<tr class="item" id="SC-01-003" data-id="SC-01-003" data-modality="shall" data-flag="1">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-01-003" data-tick="SC-01-003" aria-label="Mark item 3">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="badge badge-appc">App C</span><span class="id-code">SC-01-003</span></div>
+    <label for="tick-SC-01-003"><span class="row-num">3.</span> Adopt all mandatory security requirements set out in G3 for ordinary information systems, and additionally adopt the more stringent security requirements in G3 Appendix C for Tier 2 and Tier 3 information systems.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/s07.html#c-7-2">G3 §7.2(b)</a>; <a class="clause-ref" href="../core4/g3/appendix-c.html#inheritance">G3 Appendix C (intro)</a></td>
+  <td class="col-remarks">Appendix C controls for Tier 2 also apply to Tier 3.</td>
+</tr>
+
+<tr class="item" id="SC-01-004" data-id="SC-01-004" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-01-004" data-tick="SC-01-004" aria-label="Mark item 4">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-01-004</span></div>
+    <label for="tick-SC-01-004"><span class="row-num">4.</span> Determine the classification of each information system during the project initiation stage, making reference to the considerations in G3 Appendix B.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/s07.html#c-7-2">G3 §7.2(b)</a>; <span class="clause-ref clause-ref-external" title="Not published as a hub clause page; see the official PDF">G3 Appendix B</span></td>
+  <td class="col-remarks">Appendix B is guidance (Should) for the assessment factors; determining classification at project initiation is mandatory.</td>
+</tr>
+
+<tr class="item" id="SC-01-005" data-id="SC-01-005" data-modality="should" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-01-005" data-tick="SC-01-005" aria-label="Mark item 5">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-should">Should</span><span class="id-code">SC-01-005</span></div>
+    <label for="tick-SC-01-005"><span class="row-num">5.</span> When assessing whether a system is Tier 2, consider data classification and the consequences of service disruption, including defence/security risks, financial implications, government image and interdependency, and other aspects that apply to the system, having regard to scope, severity, downtime tolerance and the largest potential business impact.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/s07.html#c-7-2">G3 §7.2(b)</a>; <span class="clause-ref clause-ref-external" title="Not published as a hub clause page; see the official PDF">G3 Appendix B §1</span></td>
+  <td class="col-remarks">Tier 2: systems crucial to government or society operations whose failure or disruption will result in a serious impact on government operations or may cause public turmoil and catastrophes (S17/G3 §4.1(b)). In Appendix B, if one or more aspects is assessed as High, the overall impact should be treated as High and the system should be considered Tier 2.</td>
+</tr>
+
+<tr class="item" id="SC-01-006" data-id="SC-01-006" data-modality="should" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-01-006" data-tick="SC-01-006" aria-label="Mark item 6">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-should">Should</span><span class="id-code">SC-01-006</span></div>
+    <label for="tick-SC-01-006"><span class="row-num">6.</span> Identify the B/D’s essential services and, from among Tier 2 systems that are directly related to those services, determine any Tier 3 Information Systems.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/s07.html#c-7-2">G3 §7.2(b)</a>; <span class="clause-ref clause-ref-external" title="Not published as a hub clause page; see the official PDF">G3 Appendix B §2</span></td>
+  <td class="col-remarks">Tier 3: Tier 2 systems directly related to provision of the essential service concerned, whose disruption or destruction may cause serious harm to the economy, people’s livelihood, public safety, etc. (S17/G3 §4.1(c)–(d)). Essential services typically spread across sectors with significant societal impact (examples in Appendix B).</td>
+</tr>
+
+<tr class="item" id="SC-01-007" data-id="SC-01-007" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-01-007" data-tick="SC-01-007" aria-label="Mark item 7">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-01-007</span></div>
+    <label for="tick-SC-01-007"><span class="row-num">7.</span> Properly document the assessment details of system classification for all information systems.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s07.html#c-7-2">S17 §7.2.2</a>; <a class="clause-ref" href="../core4/g3/s07.html#c-7-2">G3 §7.2(b)</a></td>
+  <td class="col-remarks">Evidence: documented assessment against Appendix B considerations.</td>
+</tr>
+
+<tr class="item" id="SC-01-008" data-id="SC-01-008" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-01-008" data-tick="SC-01-008" aria-label="Mark item 8">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-01-008</span></div>
+    <label for="tick-SC-01-008"><span class="row-num">8.</span> Obtain endorsement of information system classifications from the Head of B/D or an explicitly delegated officer at directorate level.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s07.html#c-7-2">S17 §7.2.2</a>; <a class="clause-ref" href="../core4/g3/s07.html#c-7-2">G3 §7.2(b)</a></td>
+  <td class="col-remarks">Endorsement is required for all system classifications.</td>
+</tr>
+
+<tr class="item" id="SC-01-009" data-id="SC-01-009" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-01-009" data-tick="SC-01-009" aria-label="Mark item 9">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-01-009</span></div>
+    <label for="tick-SC-01-009"><span class="row-num">9.</span> Submit to DPO the list of Tier 2 and Tier 3 information systems and the assessment details of system classification, with endorsement from the Head of B/D or an explicitly delegated officer at directorate level; notify DPO within 30 days of any change to the submitted list, including a change in system classification.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/s20.html#c-20-2">G3 §20.2(d)</a>; <span class="clause-ref clause-ref-external" title="Not published as a hub clause page; see the official PDF">G3 Appendix D item 2</span></td>
+  <td class="col-remarks">DPO may require further information to confirm the assessment aligns with classified protection in G3 §7.2(b).</td>
+</tr>
+
+<tr class="item" id="SC-01-010" data-id="SC-01-010" data-modality="should" data-flag="1">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-01-010" data-tick="SC-01-010" aria-label="Mark item 10">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-should">Should</span> <span class="badge badge-appc">App C</span> <span class="obligation-detail">Should (all B/Ds) / Shall (Tier 3)</span><span class="id-code">SC-01-010</span></div>
+    <label for="tick-SC-01-010"><span class="row-num">10.</span> Adopt the IT security risk management framework in G3 §7.2(c) (departmental context, risk assessment, risk treatment, correlation/aggregation/normalisation into a departmental risk register, and monitoring and reporting to DITSO and other relevant parties).</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/s07.html#c-7-2">G3 §7.2(c)</a>; <a class="clause-ref" href="../core4/g3/appendix-c.html#area-7">G3 Appendix C (§7)(a)</a></td>
+  <td class="col-remarks">Mandatory for B/Ds with Tier 3 information systems. Other B/Ds: best practice whenever possible. See also Practice Guide for IT Security Risk Management.</td>
+</tr>
+
+<tr class="item" id="SC-01-011" data-id="SC-01-011" data-modality="shall" data-flag="1">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-01-011" data-tick="SC-01-011" aria-label="Mark item 11">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="badge badge-appc">App C</span><span class="id-code">SC-01-011</span></div>
+    <label for="tick-SC-01-011"><span class="row-num">11.</span> Maintain risk registers for Tier 3 information systems that at least document the IT security risks identified, likelihood and severity, risk mitigation measures, and monitoring required.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/appendix-c.html#area-7">G3 Appendix C (§7)(a)</a></td>
+  <td class="col-remarks">Applies to B/Ds with Tier 3 information systems.</td>
+</tr>
+
+    </tbody>
+  </table>
+</div>
+</section><section class="scenario-sub" id="1-2-additional-appendix-c-controls-tier-2-also-required-for-tier-3"><h2>1.2  Additional Appendix C controls — Tier 2 (also required for Tier 3)</h2><p>These more stringent controls shall be adopted by Tier 2 information systems. G3 Appendix C states that they shall also be adopted by Tier 3 information systems. They sit on top of the baseline mandatory controls in the later scenario checklists. Where a related baseline control uses Should for all systems, Appendix C raises it to Shall for Tier 2 and above.</p>
+<div class="checklist-table-wrap">
+  <table class="checklist-table">
+    <caption>1.2  Additional Appendix C controls — Tier 2 (also required for Tier 3) — checklist items</caption>
+    <thead>
+      <tr>
+        <th scope="col" class="col-tick">Tick</th>
+        <th scope="col" class="col-desc">Description</th>
+        <th scope="col" class="col-clauses">Clauses</th>
+        <th scope="col" class="col-remarks">Remarks</th>
+      </tr>
+    </thead>
+    <tbody>
+
+<tr class="item" id="SC-01-012" data-id="SC-01-012" data-modality="shall" data-flag="1">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-01-012" data-tick="SC-01-012" aria-label="Mark item 12">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="badge badge-appc">App C</span><span class="id-code">SC-01-012</span></div>
+    <label for="tick-SC-01-012"><span class="row-num">12.</span> Conduct a regular check or audit by an independent party on the use of privileged accounts at least once every six months, to confirm that use is for legitimate purposes.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/appendix-c.html#area-11">G3 Appendix C (§11)(a)</a>; <a class="clause-ref" href="../core4/g3/s11.html#c-11-2">G3 §11.2(a)</a></td>
+  <td class="col-remarks">Tier 2 and Tier 3. Baseline G3 §11.2(a) says this independent check Should be performed; Appendix C makes it mandatory at least every six months for Tier 2 and above.</td>
+</tr>
+
+<tr class="item" id="SC-01-013" data-id="SC-01-013" data-modality="shall" data-flag="1">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-01-013" data-tick="SC-01-013" aria-label="Mark item 13">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="badge badge-appc">App C</span><span class="id-code">SC-01-013</span></div>
+    <label for="tick-SC-01-013"><span class="row-num">13.</span> Where there is no technical solution to limit access to data in systems and applications through privileged accounts, adopt administrative procedures to manage that access (for example, obtaining passwords from a sealed envelope kept by another designated person, or login by two staff members using a split password).</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/appendix-c.html#area-11">G3 Appendix C (§11)(b)</a></td>
+  <td class="col-remarks">Tier 2 and Tier 3, where technical limitation of privileged access is not available.</td>
+</tr>
+
+<tr class="item" id="SC-01-014" data-id="SC-01-014" data-modality="shall" data-flag="1">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-01-014" data-tick="SC-01-014" aria-label="Mark item 14">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="badge badge-appc">App C</span><span class="id-code">SC-01-014</span></div>
+    <label for="tick-SC-01-014"><span class="row-num">14.</span> Enforce the strong password policy specified in G3 §11.4(b). Also enforce it on any information system which, if compromised, could affect the security of a Tier 2 information system (for example, a system on the same network segment, or a machine allowed to perform administrative functions on the Tier 2 system).</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/appendix-c.html#area-11">G3 Appendix C (§11)(c)</a>; <a class="clause-ref" href="../core4/g3/s11.html#c-11-4">G3 §11.4(b)</a></td>
+  <td class="col-remarks">Tier 2 and Tier 3, plus specified connected or administrative systems. G3 §11.4(b) already requires the strong password policy for all systems containing classified data (and systems that could affect those). If a control cannot be implemented, DITSO explicit approval and documented rationale are required (G3 §11.4(b)).</td>
+</tr>
+
+<tr class="item" id="SC-01-015" data-id="SC-01-015" data-modality="shall" data-flag="1">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-01-015" data-tick="SC-01-015" aria-label="Mark item 15">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="badge badge-appc">App C</span><span class="id-code">SC-01-015</span></div>
+    <label for="tick-SC-01-015"><span class="row-num">15.</span> Implement multi-factor authentication for any interactive logon to privileged accounts of Tier 2 information systems where technically feasible.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/appendix-c.html#area-11">G3 Appendix C (§11)(d)</a></td>
+  <td class="col-remarks">Tier 2 and Tier 3; privileged interactive logon; where technically feasible.</td>
+</tr>
+
+<tr class="item" id="SC-01-016" data-id="SC-01-016" data-modality="shall" data-flag="1">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-01-016" data-tick="SC-01-016" aria-label="Mark item 16">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="badge badge-appc">App C</span><span class="id-code">SC-01-016</span></div>
+    <label for="tick-SC-01-016"><span class="row-num">16.</span> Maintain local and off-site backups, and store off-site data backup at a secure and safe location remote from the site of the equipment.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/appendix-c.html#area-14">G3 Appendix C (§14)(a)</a>; <a class="clause-ref" href="../core4/s17/s14.html#c-14-3">S17 §14.3.5</a></td>
+  <td class="col-remarks">Tier 2 and Tier 3. S17 §14.3.5 already requires remote siting for backup media containing business essential and/or crucial information, plus a copy disconnected from information systems.</td>
+</tr>
+
+<tr class="item" id="SC-01-017" data-id="SC-01-017" data-modality="shall" data-flag="1">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-01-017" data-tick="SC-01-017" aria-label="Mark item 17">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="badge badge-appc">App C</span><span class="id-code">SC-01-017</span></div>
+    <label for="tick-SC-01-017"><span class="row-num">17.</span> Have a documented capacity management plan in place.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/appendix-c.html#area-14">G3 Appendix C (§14)(b)</a>; <a class="clause-ref" href="../core4/g3/s14.html#c-14-1">G3 §14.1(d)</a></td>
+  <td class="col-remarks">Tier 2 and Tier 3. For other systems, a capacity management plan is Should (G3 §14.1(d)).</td>
+</tr>
+
+<tr class="item" id="SC-01-018" data-id="SC-01-018" data-modality="shall" data-flag="1">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-01-018" data-tick="SC-01-018" aria-label="Mark item 18">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="badge badge-appc">App C</span><span class="id-code">SC-01-018</span></div>
+    <label for="tick-SC-01-018"><span class="row-num">18.</span> To mitigate end-of-support issues, have a migration plan in place at least six months before the end-of-support date, and have the associated security measures in place no later than that date.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/appendix-c.html#area-14">G3 Appendix C (§14)(c)</a>; <a class="clause-ref" href="../core4/g3/s14.html#c-14-6">G3 §14.6(g)</a></td>
+  <td class="col-remarks">Tier 2 and Tier 3 (Shall). For other systems, G3 §14.6(g) uses Should for the same timing.</td>
+</tr>
+
+<tr class="item" id="SC-01-019" data-id="SC-01-019" data-modality="shall" data-flag="1">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-01-019" data-tick="SC-01-019" aria-label="Mark item 19">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="badge badge-appc">App C</span><span class="id-code">SC-01-019</span></div>
+    <label for="tick-SC-01-019"><span class="row-num">19.</span> Fix all known vulnerabilities as soon as possible, typically within a month after the release of security patches. Perform and document a risk assessment of the mitigation approach and schedule, considering potential impact and the possibility of exploitation. If a vulnerability cannot be mitigated within one month, inform the DITSO of the rationale, associated risks, and mitigation approach and schedule, and provide monthly interim updates to the DITSO until the vulnerability is mitigated.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/appendix-c.html#area-14">G3 Appendix C (§14)(d)</a></td>
+  <td class="col-remarks">Tier 2 and Tier 3. Related baseline: Internet-facing systems Should fix known vulnerabilities within a month (G3 §14.6(g)); Internet-facing servers Shall be subject to stringent patch management (S17 §14.6.2; G3 §14.6(g)).</td>
+</tr>
+
+<tr class="item" id="SC-01-020" data-id="SC-01-020" data-modality="shall" data-flag="1">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-01-020" data-tick="SC-01-020" aria-label="Mark item 20">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="badge badge-appc">App C</span><span class="id-code">SC-01-020</span></div>
+    <label for="tick-SC-01-020"><span class="row-num">20.</span> Adopt a security shift-left approach, including secure coding practices and the security reviews specified in G3 §16.1(a), in the system design stage. Use the pre-production security risk assessment to verify follow-up actions of the security review so that necessary security measures and controls are implemented before production rollout.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/appendix-c.html#area-16">G3 Appendix C (§16)(a)</a>; <a class="clause-ref" href="../core4/g3/s16.html#c-16-1">G3 §16.1(a)</a></td>
+  <td class="col-remarks">Tier 2 and Tier 3. For other systems, security shift-left and a design-stage security review are Should (G3 §16.1(a)).</td>
+</tr>
+
+<tr class="item" id="SC-01-021" data-id="SC-01-021" data-modality="shall" data-flag="1">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-01-021" data-tick="SC-01-021" aria-label="Mark item 21">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="badge badge-appc">App C</span><span class="id-code">SC-01-021</span></div>
+    <label for="tick-SC-01-021"><span class="row-num">21.</span> Perform system hardening before production rollout, and use the hardened system as the baseline for any further changes.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/appendix-c.html#area-16">G3 Appendix C (§16)(b)</a>; <a class="clause-ref" href="../core4/g3/s16.html#c-16-2">G3 §16.2(f)</a></td>
+  <td class="col-remarks">Tier 2 and Tier 3 (Shall). G3 §16.2(f) states hardening should be performed before production rollout for systems generally.</td>
+</tr>
+
+<tr class="item" id="SC-01-022" data-id="SC-01-022" data-modality="shall" data-flag="1">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-01-022" data-tick="SC-01-022" aria-label="Mark item 22">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="badge badge-appc">App C</span><span class="id-code">SC-01-022</span></div>
+    <label for="tick-SC-01-022"><span class="row-num">22.</span> Develop an IT contingency plan to enable sustained execution of the Tier 2 information system in the event of a disastrous disruption or emergency situation. Fully document disaster recovery plans, test them regularly, and tie them in with the business continuity plan.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/appendix-c.html#area-19">G3 Appendix C (§19)(a)</a>; <a class="clause-ref" href="../core4/s17/s19.html#c-19-1-1">S17 §19.1.1</a>; <a class="clause-ref" href="../core4/g3/s19.html#c-19-1">G3 §19.1</a></td>
+  <td class="col-remarks">Tier 2 and Tier 3. Examples in Appendix C include fire, floods, terrorism, mass demonstrations or bomb threats requiring site evacuation.</td>
+</tr>
+
+<tr class="item" id="SC-01-023" data-id="SC-01-023" data-modality="shall" data-flag="1">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-01-023" data-tick="SC-01-023" aria-label="Mark item 23">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="badge badge-appc">App C</span><span class="id-code">SC-01-023</span></div>
+    <label for="tick-SC-01-023"><span class="row-num">23.</span> Conduct vulnerability scanning for the Tier 2 information system at least once a year, before production rollout, and prior to major enhancements and changes associated with the system.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/appendix-c.html#area-20">G3 Appendix C (§20)(a)</a>; <a class="clause-ref" href="../core4/g3/s20.html#c-20-2">G3 §20.2(c)</a></td>
+  <td class="col-remarks">Tier 2 and Tier 3. G3 §20.2(c) already requires at least annual vulnerability scanning for all Internet-facing information systems (and before rollout and major changes).</td>
+</tr>
+
+<tr class="item" id="SC-01-024" data-id="SC-01-024" data-modality="shall" data-flag="1">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-01-024" data-tick="SC-01-024" aria-label="Mark item 24">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="badge badge-appc">App C</span><span class="id-code">SC-01-024</span></div>
+    <label for="tick-SC-01-024"><span class="row-num">24.</span> Include penetration testing in the security risk assessment exercises for all Tier 2 information systems. For Internet-facing Tier 2 information systems, ensure penetration testing is conducted at least once a year.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/appendix-c.html#area-20">G3 Appendix C (§20)(b)</a>; <a class="clause-ref" href="../core4/g3/s20.html#c-20-2">G3 §20.2(c)</a></td>
+  <td class="col-remarks">Tier 2 and Tier 3. G3 §20.2(c) already requires penetration testing in SRA exercises for all Internet-facing information systems.</td>
+</tr>
+
+    </tbody>
+  </table>
+</div>
+</section><section class="scenario-sub" id="1-3-additional-appendix-c-and-appendix-d-controls-tier-3"><h2>1.3  Additional Appendix C and Appendix D controls — Tier 3</h2><p>These controls apply to B/Ds that have Tier 3 information systems, or to the Tier 3 systems themselves, in addition to all Tier 2 Appendix C controls in section 1.2 and the baseline controls in later checklists.</p>
+<div class="checklist-table-wrap">
+  <table class="checklist-table">
+    <caption>1.3  Additional Appendix C and Appendix D controls — Tier 3 — checklist items</caption>
+    <thead>
+      <tr>
+        <th scope="col" class="col-tick">Tick</th>
+        <th scope="col" class="col-desc">Description</th>
+        <th scope="col" class="col-clauses">Clauses</th>
+        <th scope="col" class="col-remarks">Remarks</th>
+      </tr>
+    </thead>
+    <tbody>
+
+<tr class="item" id="SC-01-025" data-id="SC-01-025" data-modality="shall" data-flag="1">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-01-025" data-tick="SC-01-025" aria-label="Mark item 25">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="badge badge-appc">App C</span><span class="id-code">SC-01-025</span></div>
+    <label for="tick-SC-01-025"><span class="row-num">25.</span> Set up an information security steering committee with the participation of senior management and the DITSO; hold regular meetings; document outcomes, including management directives on information security issues, to facilitate follow-up; and document the committee’s structure and roles and responsibilities.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/appendix-c.html#area-5">G3 Appendix C (§5)(a)</a>; <a class="clause-ref" href="../core4/g3/s05.html#c-5-2-2">G3 §5.2.2</a></td>
+  <td class="col-remarks">B/Ds with Tier 3 information systems. For other B/Ds, senior management Should consider setting up such a committee or including information security as a regular management-meeting item; if no committee is set up, the DITSO should undertake the committee’s responsibilities (G3 §5.2.2).</td>
+</tr>
+
+<tr class="item" id="SC-01-026" data-id="SC-01-026" data-modality="shall" data-flag="1">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-01-026" data-tick="SC-01-026" aria-label="Mark item 26">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="badge badge-appc">App C</span><span class="id-code">SC-01-026</span></div>
+    <label for="tick-SC-01-026"><span class="row-num">26.</span> Ensure that at least one member of the IT security management unit possesses at least one industry-recognised IT security certification (for example CISA, CISSP, CISP).</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/appendix-c.html#area-5">G3 Appendix C (§5)(b)</a></td>
+  <td class="col-remarks">B/Ds with Tier 3 information systems.</td>
+</tr>
+
+<tr class="item" id="SC-01-027" data-id="SC-01-027" data-modality="shall" data-flag="1">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-01-027" data-tick="SC-01-027" aria-label="Mark item 27">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="badge badge-appc">App C</span><span class="id-code">SC-01-027</span></div>
+    <label for="tick-SC-01-027"><span class="row-num">27.</span> Formulate an IT security training programme that provides targeted and structured IT security awareness activities to staff, and that ensures all personnel involved in the support and operation of Tier 3 information systems — including vendors, contractors and service providers — are familiar with IT security requirements and prevailing threats, impacts and mitigation measures. If it is infeasible to formulate or provide training programmes for vendors, contractors or service providers, impose contractual obligations on those parties to provide relevant IT security training to their staff.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/appendix-c.html#area-9">G3 Appendix C (§9)(a)</a>; <a class="clause-ref" href="../core4/g3/s09.html#c-9-1">G3 §9.1(c)</a></td>
+  <td class="col-remarks">B/Ds with Tier 3 information systems. For other B/Ds, formulating such a programme is Should (G3 §9.1(c)).</td>
+</tr>
+
+<tr class="item" id="SC-01-028" data-id="SC-01-028" data-modality="shall" data-flag="1">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-01-028" data-tick="SC-01-028" aria-label="Mark item 28">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="badge badge-appc">App C</span><span class="id-code">SC-01-028</span></div>
+    <label for="tick-SC-01-028"><span class="row-num">28.</span> Establish information security monitoring processes that include 24 × 7 information security surveillance, consolidate data from multiple sources (for example firewalls, IDS/IPS, EDR/NDR), facilitate monitoring of network and system activities, and provide continuous threat detection, monitoring and incident response capabilities, including use of SIEM tools to analyse and correlate security event data from multiple sources.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/appendix-c.html#area-14">G3 Appendix C (§14)(e)</a></td>
+  <td class="col-remarks">B/Ds with Tier 3 information systems.</td>
+</tr>
+
+<tr class="item" id="SC-01-029" data-id="SC-01-029" data-modality="shall" data-flag="1">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-01-029" data-tick="SC-01-029" aria-label="Mark item 29">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="badge badge-appc">App C</span><span class="id-code">SC-01-029</span></div>
+    <label for="tick-SC-01-029"><span class="row-num">29.</span> Implement sufficient resilience to prevent disruption of the essential services provisioned, and test that resilience regularly to ensure component failover works as intended.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/appendix-c.html#area-19">G3 Appendix C (§19)(b)</a>; <a class="clause-ref" href="../core4/s17/s19.html#c-19-2-1">S17 §19.2.1</a>; <a class="clause-ref" href="../core4/g3/s19.html#c-19-2">G3 §19.2(a)</a></td>
+  <td class="col-remarks">Tier 3 information systems. Baseline S17 §19.2.1 requires adequate resilience to meet availability requirements of IT services and facilities generally.</td>
+</tr>
+
+<tr class="item" id="SC-01-030" data-id="SC-01-030" data-modality="shall" data-flag="1">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-01-030" data-tick="SC-01-030" aria-label="Mark item 30">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="badge badge-appc">App C</span><span class="id-code">SC-01-030</span></div>
+    <label for="tick-SC-01-030"><span class="row-num">30.</span> Conduct security risk assessments for Tier 3 information systems at least annually, before production rollout, and prior to major enhancements and changes. Include vulnerability scanning, penetration testing, configuration reviews and source code reviews. Have the penetration testing conducted by an independent service provider with professional accreditations or certifications (examples given in Appendix C include CISP-PTE, CREST CCT APP, GPEN, OSCP). After completion, obtain DITSO endorsement of the SRA reports, including risk registers, vulnerability scanning reports, penetration testing reports, and rectification plans for vulnerabilities.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/appendix-c.html#area-20">G3 Appendix C (§20)(c)</a></td>
+  <td class="col-remarks">Tier 3 information systems. This is more frequent and more extensive than the baseline once-every-two-years SRA in S17 §20.2.1 / G3 §20.2(a).</td>
+</tr>
+
+<tr class="item" id="SC-01-031" data-id="SC-01-031" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-01-031" data-tick="SC-01-031" aria-label="Mark item 31">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-01-031</span></div>
+    <label for="tick-SC-01-031"><span class="row-num">31.</span> Submit to DPO the establishment, reporting mechanism, and roles and responsibilities of the IT security management unit; clarify on request; and notify DPO within 30 days of any material change.</label>
+  </td>
+  <td class="col-clauses clause-line"><span class="clause-ref clause-ref-external" title="Not published as a hub clause page; see the official PDF">G3 Appendix D item 1</span>; <a class="clause-ref" href="../core4/g3/s20.html#c-20-2">G3 §20.2(d)</a></td>
+  <td class="col-remarks">B/Ds with Tier 3 information systems.</td>
+</tr>
+
+<tr class="item" id="SC-01-032" data-id="SC-01-032" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-01-032" data-tick="SC-01-032" aria-label="Mark item 32">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-01-032</span></div>
+    <label for="tick-SC-01-032"><span class="row-num">32.</span> Submit the incident response plan of Tier 3 information systems to DPO for inspection and review upon request.</label>
+  </td>
+  <td class="col-clauses clause-line"><span class="clause-ref clause-ref-external" title="Not published as a hub clause page; see the official PDF">G3 Appendix D item 3</span></td>
+  <td class="col-remarks">Tier 3 information systems, upon DPO request.</td>
+</tr>
+
+<tr class="item" id="SC-01-033" data-id="SC-01-033" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-01-033" data-tick="SC-01-033" aria-label="Mark item 33">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-01-033</span></div>
+    <label for="tick-SC-01-033"><span class="row-num">33.</span> Submit reports of security risk assessments for Tier 3 information systems — including risk registers, vulnerability scanning reports, penetration testing reports, and rectification plans — to DPO within 30 days after assessment completion.</label>
+  </td>
+  <td class="col-clauses clause-line"><span class="clause-ref clause-ref-external" title="Not published as a hub clause page; see the official PDF">G3 Appendix D item 5</span></td>
+  <td class="col-remarks">Tier 3 information systems.</td>
+</tr>
+
+<tr class="item" id="SC-01-034" data-id="SC-01-034" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-01-034" data-tick="SC-01-034" aria-label="Mark item 34">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-01-034</span></div>
+    <label for="tick-SC-01-034"><span class="row-num">34.</span> Submit security audit reports for Tier 3 information systems to DPO within 30 days after audit completion, and submit rectification plans within 30 days after submission of the audit report in case of non-compliance.</label>
+  </td>
+  <td class="col-clauses clause-line"><span class="clause-ref clause-ref-external" title="Not published as a hub clause page; see the official PDF">G3 Appendix D item 6</span></td>
+  <td class="col-remarks">Tier 3 information systems.</td>
+</tr>
+
+    </tbody>
+  </table>
+</div>
+</section><section class="scenario-sub" id="1-4-information-classification-and-sensitivity-specific-controls"><h2>1.4  Information classification and sensitivity-specific controls</h2><p>Classified Information refers to the categories of information classified in accordance with the Security Regulations (S17/G3 §4.1(i)). S17 and G3 use the official labels RESTRICTED, CONFIDENTIAL, higher than CONFIDENTIAL, and information without any security classification (sometimes called unclassified). This checklist gathers the cross-cutting sensitivity rules. Operational scenario checklists later in this document repeat the items that belong naturally in those scenarios so each checklist can be used on its own; use the applicability column and this section to see the full sensitivity picture.</p>
+<div class="checklist-table-wrap">
+  <table class="checklist-table">
+    <caption>1.4  Information classification and sensitivity-specific controls — checklist items</caption>
+    <thead>
+      <tr>
+        <th scope="col" class="col-tick">Tick</th>
+        <th scope="col" class="col-desc">Description</th>
+        <th scope="col" class="col-clauses">Clauses</th>
+        <th scope="col" class="col-remarks">Remarks</th>
+      </tr>
+    </thead>
+    <tbody>
+
+<tr class="item" id="SC-01-035" data-id="SC-01-035" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-01-035" data-tick="SC-01-035" aria-label="Mark item 35">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-01-035</span></div>
+    <label for="tick-SC-01-035"><span class="row-num">35.</span> Comply with government security requirements on information classification, labelling and handling, including markings of classifications and regrading or downgrading of documents.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s10.html#c-10-2-1">S17 §10.2.1</a>; <a class="clause-ref" href="../core4/g3/s10.html#c-10-2">G3 §10.2(a)</a></td>
+  <td class="col-remarks">All classified information. B/Ds Should develop procedures for labelling and handling in accordance with the classification (G3 §10.2(a)).</td>
+</tr>
+
+<tr class="item" id="SC-01-036" data-id="SC-01-036" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-01-036" data-tick="SC-01-036" aria-label="Mark item 36">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-01-036</span></div>
+    <label for="tick-SC-01-036"><span class="row-num">36.</span> Apply the general principle that classified messages, data and documents in whatever form bear the same classification as the paper equivalent and are protected in accordance with government security requirements.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/s10.html#c-10-2">G3 §10.2(b)</a></td>
+  <td class="col-remarks">All classified information, including interim material produced in the course of processing.</td>
+</tr>
+
+<tr class="item" id="SC-01-037" data-id="SC-01-037" data-modality="should" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-01-037" data-tick="SC-01-037" aria-label="Mark item 37">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-should">Should</span> <span class="obligation-detail">Should (classify as RESTRICTED or above) / May (higher classification)</span><span class="id-code">SC-01-037</span></div>
+    <label for="tick-SC-01-037"><span class="row-num">37.</span> Classify all personal data as RESTRICTED or above. Consider a higher classification and appropriate security measures depending on the nature and sensitivity of the personal data and the harm that could result from unauthorised or accidental access, processing, erasure or other use.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s20.html#c-20-1">S17 §20.1.4</a>; <a class="clause-ref" href="../core4/g3/s20.html#c-20-1">G3 §20.1(d)</a></td>
+  <td class="col-remarks">Personal data. Observing the Personal Data (Privacy) Ordinance when handling personal data is Shall (S17 §20.1.4; G3 §20.1(d)).</td>
+</tr>
+
+<tr class="item" id="SC-01-038" data-id="SC-01-038" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-01-038" data-tick="SC-01-038" aria-label="Mark item 38">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-01-038</span></div>
+    <label for="tick-SC-01-038"><span class="row-num">38.</span> Alert users given access to classified information on information systems of the type(s) of classified information they are accessing or going to access.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/s10.html#c-10-2">G3 §10.2(a)</a></td>
+  <td class="col-remarks">Classified information on information systems.</td>
+</tr>
+
+<tr class="item" id="SC-01-039" data-id="SC-01-039" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-01-039" data-tick="SC-01-039" aria-label="Mark item 39">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-01-039</span></div>
+    <label for="tick-SC-01-039"><span class="row-num">39.</span> Include the classification category of a classified electronic mail document in the Subject field.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/s10.html#c-10-2">G3 §10.2(a)</a></td>
+  <td class="col-remarks">Classified email.</td>
+</tr>
+
+<tr class="item" id="SC-01-040" data-id="SC-01-040" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-01-040" data-tick="SC-01-040" aria-label="Mark item 40">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-01-040</span></div>
+    <label for="tick-SC-01-040"><span class="row-num">40.</span> Fix clearly legible identification and conspicuous classification markings on labels firmly attached to removable media storing classified information, and on their protective containers (except removable media that store a key and are not used for backup, which need not have the classification marked on a fixed label).</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/s10.html#c-10-2">G3 §10.2(a)</a></td>
+  <td class="col-remarks">Removable media with classified information. Exception as stated for certain key-storage media.</td>
+</tr>
+
+<tr class="item" id="SC-01-041" data-id="SC-01-041" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-01-041" data-tick="SC-01-041" aria-label="Mark item 41">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-01-041</span></div>
+    <label for="tick-SC-01-041"><span class="row-num">41.</span> Encrypt all stored information classified as RESTRICTED or above, irrespective of the storage media. If a system contains both RESTRICTED and unclassified information, meet the requirement by encrypting the RESTRICTED information at field, database, file or disk storage level (or by other means including the application).</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s10.html#c-10-2-2">S17 §10.2.2</a>; <a class="clause-ref" href="../core4/g3/s10.html#c-10-2">G3 §10.2(b)</a></td>
+  <td class="col-remarks">RESTRICTED or above. For devices that cannot encrypt configurations, rule sets or logs, implement complementary measures such as strengthened access control and obtain approval from the Head of B/D (G3 §10.2(b)).</td>
+</tr>
+
+<tr class="item" id="SC-01-042" data-id="SC-01-042" data-modality="should" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-01-042" data-tick="SC-01-042" aria-label="Mark item 42">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-should">Should</span><span class="id-code">SC-01-042</span></div>
+    <label for="tick-SC-01-042"><span class="row-num">42.</span> Protect information without any security classification from unintentional disclosure, and control its release outside the Government in line with the Code on Access to Information.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s20.html#c-20-1">S17 §20.1.3</a>; <a class="clause-ref" href="../core4/g3/s10.html#c-10-2">G3 §10.2(b)</a></td>
+  <td class="col-remarks">Unclassified information. S17 §20.1.3: information without any security classification should also be protected from unintentional disclosure.</td>
+</tr>
+
+<tr class="item" id="SC-01-043" data-id="SC-01-043" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-01-043" data-tick="SC-01-043" aria-label="Mark item 43">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-01-043</span></div>
+    <label for="tick-SC-01-043"><span class="row-num">43.</span> Do not allow access to classified information without appropriate authentication, and restrict access to information systems containing classified information by logical access control.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s11.html#c-11-1-3">S17 §11.1.3</a>, <a class="clause-ref" href="../core4/s17/s11.html#c-11-1-4">S17 §11.1.4</a>; <a class="clause-ref" href="../core4/g3/s11.html#c-11-1">G3 §11.1(c)</a></td>
+  <td class="col-remarks">Classified information. Authentication may include passwords, smartcards, tokens, biometrics and one-time passwords.</td>
+</tr>
+
+<tr class="item" id="SC-01-044" data-id="SC-01-044" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-01-044" data-tick="SC-01-044" aria-label="Mark item 44">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-01-044</span></div>
+    <label for="tick-SC-01-044"><span class="row-num">44.</span> Use multi-factor authentication for accessing an information system that stores information classified as CONFIDENTIAL or above.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/s11.html#c-11-1">G3 §11.1(c)</a></td>
+  <td class="col-remarks">Systems storing CONFIDENTIAL or above.</td>
+</tr>
+
+<tr class="item" id="SC-01-045" data-id="SC-01-045" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-01-045" data-tick="SC-01-045" aria-label="Mark item 45">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (classified-data systems and systems that could affect them) / Should (all other systems)</span><span class="id-code">SC-01-045</span></div>
+    <label for="tick-SC-01-045"><span class="row-num">45.</span> Enforce the strong password policy in G3 §11.4(b) on all information systems containing classified data, and on any information system which, if compromised, could affect the security of those systems. Obtain DITSO explicit approval and document the adjusted policy and rationale if any control cannot be implemented. Adopt the same strong password policy on all other information systems as far as possible.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/s11.html#c-11-4">G3 §11.4(b)</a></td>
+  <td class="col-remarks">Strong password policy: complexity and length of at least eight characters with upper-case, lower-case, numbers and special characters, or at least ten characters from at least three character categories; password history of at least eight remembered; account lockout after five or fewer invalid logon attempts; regular password change every six months or more frequent.</td>
+</tr>
+
+<tr class="item" id="SC-01-046" data-id="SC-01-046" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-01-046" data-tick="SC-01-046" aria-label="Mark item 46">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-01-046</span></div>
+    <label for="tick-SC-01-046"><span class="row-num">46.</span> Do not store or process classified information in any computer, IoT device, mobile device or removable media that is privately owned.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s11.html#c-11-6">S17 §11.6.2</a>; <a class="clause-ref" href="../core4/g3/s11.html#c-11-5">G3 §11.5(b)</a>; <a class="clause-ref" href="../core4/g3/s11.html#c-11-6">G3 §11.6(c)</a></td>
+  <td class="col-remarks">All classified information; privately-owned equipment. Viewing or interacting with RESTRICTED information using privately-owned IT equipment through VDI should generally not be allowed; exceptional access requires Head of B/D approval and specified controls (G3 §11.5(b)).</td>
+</tr>
+
+<tr class="item" id="SC-01-047" data-id="SC-01-047" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-01-047" data-tick="SC-01-047" aria-label="Mark item 47">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (CONFIDENTIAL or above) / Should (RESTRICTED key length and upgrade plan)</span><span class="id-code">SC-01-047</span></div>
+    <label for="tick-SC-01-047"><span class="row-num">47.</span> For information classified as CONFIDENTIAL or above, use a symmetric encryption key length of at least 128-bit for AES or equivalent (SM4 may be used subject to operational needs), and an asymmetric key length of at least 2048-bit for RSA, or ECC of at least 224-bit or equivalent (SM2 may be used subject to operational needs). Adopt the same key lengths for RESTRICTED information, with a plan to upgrade existing RESTRICTED systems and regular review of that plan. Store keys used for CONFIDENTIAL or above separately from the corresponding encrypted information.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/s12.html#c-12-1">G3 §12.1(b)</a></td>
+  <td class="col-remarks">Key length and key separation as specified.</td>
+</tr>
+
+<tr class="item" id="SC-01-048" data-id="SC-01-048" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-01-048" data-tick="SC-01-048" aria-label="Mark item 48">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-01-048</span></div>
+    <label for="tick-SC-01-048"><span class="row-num">48.</span> Transmit information classified as higher than CONFIDENTIAL only under encryption and inside an isolated wired LAN approved by the Government Security Officer with the technical endorsement of DPO.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s15.html#c-15-2">S17 §15.2.1</a>; <a class="clause-ref" href="../core4/g3/s15.html#c-15-2">G3 §15.2(a)</a></td>
+  <td class="col-remarks">Higher than CONFIDENTIAL. An isolated LAN is a LAN in a single controlled environment with no connection to any other network, including other government networks, the Internet, or remote access (G3 §15.2(a)). Wireless transmission of this category is not allowed (G3 §15.1(g) table).</td>
+</tr>
+
+<tr class="item" id="SC-01-049" data-id="SC-01-049" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-01-049" data-tick="SC-01-049" aria-label="Mark item 49">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (un-trusted networks) / Should (any network)</span><span class="id-code">SC-01-049</span></div>
+    <label for="tick-SC-01-049"><span class="row-num">49.</span> Encrypt CONFIDENTIAL and RESTRICTED information when transmitted over an un-trusted communication network, and encrypt it during transmission in any communication network as far as practicable.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s15.html#c-15-2">S17 §15.2.2</a>; <a class="clause-ref" href="../core4/g3/s15.html#c-15-2">G3 §15.2(a)</a></td>
+  <td class="col-remarks">Un-trusted examples in G3 §15.2(a): Internet; networks using a public telecommunication line; wireless communication; Metro Ethernet.</td>
+</tr>
+
+<tr class="item" id="SC-01-050" data-id="SC-01-050" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-01-050" data-tick="SC-01-050" aria-label="Mark item 50">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-01-050</span></div>
+    <label for="tick-SC-01-050"><span class="row-num">50.</span> Transmit classified information by email only on an information system approved by the Government Security Officer, subject to the technical endorsement of DPO (S17). Do not assume that exchange of email over the Internet, whether signed or encrypted, is of equivalent security status to CMS or CMMP.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s15.html#c-15-2">S17 §15.2.3</a>; <a class="clause-ref" href="../core4/g3/s15.html#c-15-2">G3 §15.2(b)</a></td>
+  <td class="col-remarks">Classified email. Designated systems for CONFIDENTIAL internal communication include CMS, CMSG, MCMS, and approved sub-systems of CMMP (G3 §15.2(b)).</td>
+</tr>
+
+<tr class="item" id="SC-01-051" data-id="SC-01-051" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-01-051" data-tick="SC-01-051" aria-label="Mark item 51">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (category rules) / Should (VPN and recommended RESTRICTED encryption level)</span><span class="id-code">SC-01-051</span></div>
+    <label for="tick-SC-01-051"><span class="row-num">51.</span> Apply the G3 §15.1(g) wireless transmission rules: higher than CONFIDENTIAL — not allowed; CONFIDENTIAL — only on a designated device with Head of B/D approval, sufficient authentication and transmission encryption meeting the CONFIDENTIAL encryption level (VPN should be used; wireless keyboards are excepted from Head of B/D approval if they meet industry security standards and DITSO confirms compliance); RESTRICTED — allowed with sufficient authentication and encryption at the RESTRICTED level (same level as CONFIDENTIAL is recommended); unclassified — allowed with sufficient authentication and encryption where appropriate.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/s15.html#c-15-1">G3 §15.1(g)</a>; <a class="clause-ref" href="../core4/s17/s15.html#c-15-1">S17 §15.1.8</a></td>
+  <td class="col-remarks">See the official applicability table in G3 §15.1(g). Treat wireless access as un-trusted; grant access to internal systems via a designated gateway with proper authentication, encryption, user-level network access control and logging (G3 §15.1(b)).</td>
+</tr>
+
+<tr class="item" id="SC-01-052" data-id="SC-01-052" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-01-052" data-tick="SC-01-052" aria-label="Mark item 52">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-01-052</span></div>
+    <label for="tick-SC-01-052"><span class="row-num">52.</span> Enable an audit trail on all shared access to data in systems containing information classified as CONFIDENTIAL or above, and enable audit trail and logging features on a standalone PC or workstation when classified data is stored on its hard drive, with sufficient disk space for the defined retention period.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/s14.html#c-14-4">G3 §14.4(a)</a></td>
+  <td class="col-remarks">CONFIDENTIAL or above (shared-access audit trail); any classified data on a standalone workstation hard drive.</td>
+</tr>
+
+<tr class="item" id="SC-01-053" data-id="SC-01-053" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-01-053" data-tick="SC-01-053" aria-label="Mark item 53">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (particle sizes) / Should (additional physical destruction after sanitisation for higher than CONFIDENTIAL)</span><span class="id-code">SC-01-053</span></div>
+    <label for="tick-SC-01-053"><span class="row-num">53.</span> When physically destroying optical storage media: shred or disintegrate into particles with nominal edge dimensions of 0.5 mm or less and surface area of 0.25 mm² or less if the media stored information classified as higher than CONFIDENTIAL; or into particles with nominal edge dimensions of 2 mm or less if the media stored CONFIDENTIAL or RESTRICTED information. For media that stored information classified as higher than CONFIDENTIAL, also physically destroy the media before disposal after sanitisation.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/g3/s10.html#c-10-3">G3 §10.3(b)</a></td>
+  <td class="col-remarks">Classification-specific destruction standards. Flash memory devices shall be shredded or disintegrated into particles of 2 mm or less. Cryptographic erasure shall not be used alone as a sanitisation method for classified information.</td>
+</tr>
+
+<tr class="item" id="SC-01-054" data-id="SC-01-054" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-01-054" data-tick="SC-01-054" aria-label="Mark item 54">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span><span class="id-code">SC-01-054</span></div>
+    <label for="tick-SC-01-054"><span class="row-num">54.</span> Do not store or process information classified as RESTRICTED or above in public cloud services.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s17.html#c-17-3-1">S17 §17.3.1</a></td>
+  <td class="col-remarks">RESTRICTED or above; public cloud. G3 §17.3 elaborates shared responsibilities but does not repeat this prohibition; the S17 mandatory requirement still applies.</td>
+</tr>
+
+<tr class="item" id="SC-01-055" data-id="SC-01-055" data-modality="shall" data-flag="0">
+  <td class="col-tick">
+    <input type="checkbox" id="tick-SC-01-055" data-tick="SC-01-055" aria-label="Mark item 55">
+  </td>
+  <td class="col-desc">
+    <div class="item-meta"><span class="badge badge-shall">Shall</span> <span class="obligation-detail">Shall (civil servant integrity check) / Should (other staff verification)</span><span class="id-code">SC-01-055</span></div>
+    <label for="tick-SC-01-055"><span class="row-num">55.</span> Civil servants authorised to access classified information higher than RESTRICTED shall undergo an integrity check as stipulated by the Secretary for the Civil Service. For staff other than civil servants, carry out appropriate background verification checks commensurate with business requirements, the classification of the information the staff will handle, and the perceived risks.</label>
+  </td>
+  <td class="col-clauses clause-line"><a class="clause-ref" href="../core4/s17/s09.html#c-9-1">S17 §9.1.4</a>; <a class="clause-ref" href="../core4/g3/s09.html#c-9-1">G3 §9.1(d)</a></td>
+  <td class="col-remarks">Access to classified information higher than RESTRICTED is restricted to civil servants who have undergone appropriate integrity checks (G3 §9.1(d)).</td>
+</tr>
+
+    </tbody>
+  </table>
+</div>
+</section>
+</div>
+<p class="scenario-nav fine"><a href="../scenario-checklists.html">All scenarios</a> · <a href="s02.html">Next · 2</a></p>
+<p class="copy-notice">copied/distributed with the permission of the Government of the Hong Kong Special Administrative Region of the People's Republic of China. All rights reserved.</p>
+<p class="copy-notice"><strong>Checklist wording is a practical derivation for internal use. The official S17/G3 text prevails in case of conflict.</strong></p>
+
+    </main>
+  </div>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <p>Learning aid only. Authoritative text remains S17, G3, Security Regulations, and B/D local policies.</p>
+      <nav aria-label="Footer">
+        <a href="../glossary.html">Glossary</a>
+        <a href="../governance.html">Content governance</a>
+        <a href="../start/new-joiners.html">New joiners</a>
+      </nav>
+      <p class="progress-transfer-note fine no-print">Optional ticks, gap notes, and quiz scores stay in this browser. Use <strong>Export progress</strong> in the top bar to download or import JSON. Not a sign-off.</p>
+    </div>
+  </footer>
+  <div id="hub-progress-modal" class="hub-progress-modal" hidden>
+    <div class="hub-progress-backdrop" data-progress-close tabindex="-1"></div>
+    <div class="hub-progress-dialog" role="dialog" aria-modal="true" aria-labelledby="hub-progress-title" data-progress-dialog>
+      <header class="hub-progress-header">
+        <h2 id="hub-progress-title">Export progress</h2>
+        <button type="button" class="hub-progress-close" data-progress-close aria-label="Close">×</button>
+      </header>
+      <div class="hub-progress-body">
+        <section class="hub-progress-section" aria-labelledby="hub-progress-export-heading">
+          <h3 id="hub-progress-export-heading">Choose what to download</h3>
+          <p class="fine">Only items stored in this browser are listed. Not a sign-off.</p>
+          <div class="hub-progress-toolbar">
+            <button type="button" class="btn btn-ghost" data-progress-select-all>Select all</button>
+            <button type="button" class="btn btn-ghost" data-progress-select-none>Clear</button>
+          </div>
+          <div class="hub-progress-choices" data-progress-choices></div>
+          <p class="hub-progress-empty fine" data-progress-empty hidden>No optional ticks, gap notes, or quiz results are stored in this browser yet.</p>
+          <button type="button" class="btn btn-primary" data-progress-download>Download JSON</button>
+        </section>
+        <section class="hub-progress-section hub-progress-import" aria-labelledby="hub-progress-import-heading">
+          <h3 id="hub-progress-import-heading">Import progress</h3>
+          <p class="fine">Importing replaces the optional ticks, gap notes, and quiz results stored in this browser.</p>
+          <div class="hub-progress-import-row">
+            <input type="file" accept="application/json,.json" data-progress-import>
+            <button type="button" class="btn btn-ghost" data-progress-import-run>Import file</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+  <div id="hub-search-modal" class="hub-search-modal" hidden>
+    <div class="hub-search-backdrop" data-hub-search-close tabindex="-1"></div>
+    <div class="hub-search-dialog" role="dialog" aria-modal="true" aria-labelledby="hub-search-title" data-hub-search-dialog>
+      <div class="hub-search-bar">
+        <span class="hub-search-bar-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" focusable="false" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="2"></circle><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></span>
+        <input id="hub-search-input" class="hub-search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search aids, quizzes, Q&amp;A, source, glossary…" data-hub-search-input aria-controls="hub-search-results">
+        <button type="button" class="hub-search-clear" data-hub-search-clear hidden aria-label="Clear search">×</button>
+        <kbd class="hub-search-esc" aria-hidden="true">Esc</kbd>
+      </div>
+      <div id="hub-search-results" class="hub-search-body" data-hub-search-body tabindex="-1">
+        <h2 id="hub-search-title" class="hub-search-lead">Search decision aids, quizzes, Q&amp;A, source sections, and glossary terms</h2>
+        <p class="hub-search-try-label">Try searching for</p>
+        <div class="hub-search-try" data-hub-search-suggestions></div>
+      </div>
+      <div class="hub-search-footer">
+        <p class="hub-search-hints">
+          <kbd aria-hidden="true">↑</kbd><kbd aria-hidden="true">↓</kbd> navigate
+          <kbd aria-hidden="true">↵</kbd> open
+        </p>
+        <a class="hub-search-full" href="../core4/index.html" data-hub-search-full>Full site search</a>
+      </div>
+    </div>
+  </div>
+  <script src="../assets/js/hub.js?v=ccdbcdeb93"></script>
+<script src="../assets/js/hub-search-data.js?v=d78d88c3cb"></script>
+<script src="../assets/js/hub-search.js?v=7b2f4ec58e"></script>
+<script src="../assets/js/source-search-data.js?v=99f5ed8594"></script>
+<script src="../assets/js/source-search.js?v=581a02128f"></script>
+<script src="../assets/js/glossary-terms-data.js?v=b82effc57e"></script>
+<script src="../assets/js/glossary-terms.js?v=8b612809e3"></script>
+</body>
+</html>

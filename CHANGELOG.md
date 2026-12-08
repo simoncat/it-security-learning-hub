@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Added scenario-based IT Security Checklists (301 items across 14 scenarios) as a printable Word download under Aids, with a hub page mirror and markdown review copy. Derived from S17 v8.2 / G3 v10.2; official text prevails in conflict.
+
 ## 0.1-MVP — 2026-10-26
 
 Rebuilt the hub around four cores, the management spine, a new-joiners path, and current-staff filters for role, life-cycle stage, and need. Core 4 holds S17 and G3 section text. Core 3 is still placeholder enquiry text. Policy versions are marked assumed because the PDFs were not re-checked for this build.

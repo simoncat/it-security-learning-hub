@@ -9,6 +9,7 @@ from pathlib import Path
 from content_decisions import NEEDS, PAGES, all_cards, cards_sorted
 from content_qa import PACKS
 from content_quizzes import QUIZZES
+from content_scenario_checklists import CHECKLIST_INDEX, SCENARIO_COUNTS, scenario_page_path
 from content_sdlc import STAGES
 from content_static import CHEATS, WALKS
 from search_glossary import EQUIVALENTS
@@ -105,12 +106,19 @@ def side_groups(rel):
             ("glossary.html#glossary-az", "Glossary A–Z"),
             ("glossary.html#related-aids", "Related aids"),
         ])]
+    if rel == CHECKLIST_INDEX or rel.startswith("scenario-checklists/"):
+        links = [(CHECKLIST_INDEX, "All scenarios")]
+        for number, title, _count in SCENARIO_COUNTS:
+            short = title if len(title) <= 42 else title[:39] + "…"
+            links.append((scenario_page_path(number), f"{number}. {short}"))
+        return [("Checklist", links)]
     return [("On this hub", [
         ("index.html", "Home"),
         ("spine.html", "Overview"),
         ("start/new-joiners.html", "New joiners"),
         ("start/current-staff.html", "Current staff"),
         ("core1/index.html", "Decision aids"),
+        ("scenario-checklists.html", "Checklist"),
         ("core2/index.html", "Quizzes"),
         ("core3/index.html", "Q&A"),
         ("core4/index.html", "Source"),
@@ -134,10 +142,11 @@ def option_list(pairs, blank, selected=""):
     return "".join(bits)
 
 
-def launcher_form(h, include_tier=True):
+def launcher_form(h, include_tier=True, action=None, form_id="staff-launcher"):
     role_opts = option_list(ROLES, "Any role")
     sdlc_opts = option_list(SDLC, "Any stage")
     need_opts = option_list(NEEDS, "Any need")
+    target = action if action is not None else h("start/current-staff.html")
     tier = ""
     if include_tier:
         tier = """
@@ -158,7 +167,7 @@ def launcher_form(h, include_tier=True):
           </select>
         </label>"""
     return f"""
-<form class="launcher" id="staff-launcher" action="{h("start/current-staff.html")}" method="get">
+<form class="launcher" id="{form_id}" action="{target}" method="get">
   <div class="filter-grid">
     <label>Role
       <select name="role">{role_opts}</select>
@@ -294,7 +303,7 @@ def home_page(h, esc, legend, guide):
   <li class="flow-appc">App C<small>Tier 2 and Tier 3 only</small></li>
 </ol>
 {legend}
-<p class="fine">Also: <a href="{h("core4/g3/appendix-c.html")}">Appendix C</a> · <a href="{h("gap-template.html")}">Gap template</a> · <a href="{h("cheatsheets/index.html")}">Cheat sheets</a> · <a href="{h("walkthroughs/index.html")}">Walkthroughs</a></p>
+<p class="fine">Also: <a href="{h("core1/index.html")}">Aids</a> · <a href="{h("scenario-checklists.html")}">Checklist</a> · <a href="{h("core4/g3/appendix-c.html")}">Appendix C</a> · <a href="{h("gap-template.html")}">Gap template</a> · <a href="{h("cheatsheets/index.html")}">Cheat sheets</a> · <a href="{h("walkthroughs/index.html")}">Walkthroughs</a></p>
 """
 
 
@@ -336,6 +345,7 @@ def new_joiners_page(h, esc, legend, guide):
         ("NJ7", "Apply (optional)", "Close a gap or finish one walkthrough.", [
             ("path/apply.html", "Apply"),
             ("gap-template.html", "Gap template"),
+            ("scenario-checklists.html", "Checklist"),
         ]),
     ]
     blocks = []
@@ -580,6 +590,10 @@ def core1_index(h, esc):
             )
         html.append(f"<h2>{esc(name)}</h2><div class=\"card-grid\">{''.join(cards)}</div>")
     html.append(f'<h2>By need</h2><p><a href="{h("core1/by-need.html")}">Open the “I need to…” index</a></p>')
+    html.append(
+        f'<h2>Printable checklists</h2>'
+        f'<p><a href="{h("scenario-checklists.html")}">Checklist</a> — 301 scenario-based S17/G3 controls with clause deep-links, plus Word download.</p>'
+    )
     return f"""
 <h1>Decision aids</h1>
 <p class="lede">One-glance answers. Each card states relevance, applicability, prerequisites, modality, and a section-level cite, and it links to the source text. Shall is listed first on every page.</p>

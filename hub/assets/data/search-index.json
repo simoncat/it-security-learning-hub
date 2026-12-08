@@ -545,6 +545,81 @@
     "id": "P-GAP"
   },
   {
+    "href": "scenario-checklists.html",
+    "title": "Checklist",
+    "id": "P-CHECKLIST-INDEX"
+  },
+  {
+    "href": "scenario-checklists/s01.html",
+    "title": "1. Baseline controls by system tier and data sensitivity",
+    "id": "P-CHECKLIST-01"
+  },
+  {
+    "href": "scenario-checklists/s02.html",
+    "title": "2. Governance, roles and management responsibilities",
+    "id": "P-CHECKLIST-02"
+  },
+  {
+    "href": "scenario-checklists/s03.html",
+    "title": "3. Human resource security — joiner, during employment, and leaver",
+    "id": "P-CHECKLIST-03"
+  },
+  {
+    "href": "scenario-checklists/s04.html",
+    "title": "4. Asset management and storage media handling",
+    "id": "P-CHECKLIST-04"
+  },
+  {
+    "href": "scenario-checklists/s05.html",
+    "title": "5. Access control, including privileged access, passwords, mobile and remote access, and IoT",
+    "id": "P-CHECKLIST-05"
+  },
+  {
+    "href": "scenario-checklists/s06.html",
+    "title": "6. Cryptographic controls",
+    "id": "P-CHECKLIST-06"
+  },
+  {
+    "href": "scenario-checklists/s07.html",
+    "title": "7. Physical and environmental security",
+    "id": "P-CHECKLIST-07"
+  },
+  {
+    "href": "scenario-checklists/s08.html",
+    "title": "8. Operations security",
+    "id": "P-CHECKLIST-08"
+  },
+  {
+    "href": "scenario-checklists/s09.html",
+    "title": "9. Communications security, network security and information transfer",
+    "id": "P-CHECKLIST-09"
+  },
+  {
+    "href": "scenario-checklists/s10.html",
+    "title": "10. Security in the system development life cycle",
+    "id": "P-CHECKLIST-10"
+  },
+  {
+    "href": "scenario-checklists/s11.html",
+    "title": "11. Outsourcing, vendor compliance and cloud computing security",
+    "id": "P-CHECKLIST-11"
+  },
+  {
+    "href": "scenario-checklists/s12.html",
+    "title": "12. Incident response and security incident management",
+    "id": "P-CHECKLIST-12"
+  },
+  {
+    "href": "scenario-checklists/s13.html",
+    "title": "13. Business continuity and resilience",
+    "id": "P-CHECKLIST-13"
+  },
+  {
+    "href": "scenario-checklists/s14.html",
+    "title": "14. Compliance, legal and contractual requirements, and security reviews",
+    "id": "P-CHECKLIST-14"
+  },
+  {
     "href": "cheatsheets/index.html",
     "title": "Cheat sheets",
     "id": "P-CHEAT-INDEX"
